@@ -2,7 +2,7 @@ import { type AffinityMatrix, approval, buildAffinity } from "./approval.ts";
 import { type Assortment, chooseAssortment } from "./assortment.ts";
 import { type Belief, uniformBelief, update } from "./belief.ts";
 import { type Calibration, defaultCalibration } from "./calibration.ts";
-import { attributeIndex, capsules, profileValue } from "./catalog.ts";
+import { capsuleIndex, capsules, profileValue } from "./catalog.ts";
 import { type QuestionValue, valueQuestions } from "./questioning.ts";
 import { buildLikelihoods, type LikelihoodTable, questionIndex, questions } from "./questions.ts";
 
@@ -41,15 +41,11 @@ export function allowedCapsules(restrictions: Restrictions): boolean[] {
   );
 }
 
-/** Uma preferência lida em texto livre: a pessoa quer este atributo perto deste valor. */
-export interface Reading {
-  readonly attribute: string;
-  readonly target: number;
-}
-
 export type Evidence =
+  /** Resposta a uma pergunta. Pular (null) não muda a conta, mas a pergunta não volta. */
   | { readonly kind: "answer"; readonly question: string; readonly option: string | null }
-  | { readonly kind: "text"; readonly readings: readonly Reading[] };
+  /** A pessoa provou a cápsula e contou se gostou. */
+  | { readonly kind: "tasting"; readonly capsule: string; readonly liked: boolean };
 
 /**
  * Tudo o que o teste sabe sobre a pessoa. O resto é calculado a partir daqui, e por isso o mesmo
@@ -64,7 +60,7 @@ export const emptySession: Session = { restrictions: noRestrictions, evidence: [
 
 export interface Stage {
   readonly belief: Belief;
-  /** Chance de cada cápsula agradar. Fora das restrições, zero. */
+  /** Chance de cada cápsula agradar. Fora das restrições, zero. Já provada, 1 ou 0. */
   readonly approval: Float64Array;
   /** Índice da cápsula com maior chance de agradar. */
   readonly best: number;
@@ -92,16 +88,23 @@ export interface Survey {
 export function runSurvey(session: Session, { likelihoods, affinity, calibration }: Engine = engine): Survey {
   const allowed = allowedCapsules(session.restrictions);
   let belief = uniformBelief(allowed);
+  const asked = new Set<number>();
+  const tasted = new Map<number, boolean>();
   const describe = (state: Belief): Stage => {
-    const chances = approval(state, affinity).map((chance, c) => (allowed[c] ? chance : 0));
+    const chances = approval(state, affinity).map((chance, c) => {
+      if (!allowed[c]) return 0;
+      const verdict = tasted.get(c);
+      return verdict === undefined ? chance : Number(verdict);
+    });
     return { belief: state, approval: chances, best: highest(chances) };
   };
 
   const stages = [describe(belief)];
-  const asked = new Set<number>();
   for (const evidence of session.evidence) {
-    if (evidence.kind === "text") {
-      for (const reading of evidence.readings) belief = update(belief, readingLikelihood(reading, calibration)).belief;
+    if (evidence.kind === "tasting") {
+      const capsule = capsuleIndex(evidence.capsule);
+      tasted.set(capsule, evidence.liked);
+      belief = update(belief, tastingLikelihood(affinity[capsule], evidence.liked, calibration)).belief;
     } else {
       const question = questionIndex(evidence.question);
       asked.add(question);
@@ -130,12 +133,16 @@ function optionIndex(question: number, option: string): number {
   return index;
 }
 
-/** Uma frase vale como a resposta a uma pergunta sobre o mesmo atributo, com o mesmo ruído. */
-export function readingLikelihood(reading: Reading, calibration: Calibration): Float64Array {
-  const d = attributeIndex(reading.attribute);
-  return Float64Array.from(capsules, ({ profile }) => {
-    const gap = (profile[d] - reading.target) / calibration.answerNoise;
-    return (1 - calibration.lapse) * Math.exp(-(gap ** 2) / 2) + calibration.lapse;
+/**
+ * Chance de a pessoa contar que gostou (ou não) da cápsula provada, para cada favorita possível.
+ *
+ * É a mesma chance de agradar que o motor já calcula. A distração entra aqui também: uma xícara mal
+ * tirada ou um toque no botão errado não pode eliminar uma favorita de vez.
+ */
+export function tastingLikelihood(row: Float64Array, liked: boolean, { lapse }: Calibration): Float64Array {
+  return row.map((chance) => {
+    const saysLiked = (1 - lapse) * chance + lapse / 2;
+    return liked ? saysLiked : 1 - saysLiked;
   });
 }
 

@@ -81,6 +81,11 @@
    0.8918
   ]
  },
+ "secondTry": {
+  "people": 2332,
+  "listening": 0.6025,
+  "ignoring": 0.4751
+ },
  "reliability": [
   {
    "people": 414,

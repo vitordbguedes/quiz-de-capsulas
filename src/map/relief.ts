@@ -19,7 +19,7 @@ export interface Projection {
 
 const TURN = (-24 * Math.PI) / 180;
 const FLATTEN = 0.6;
-const RISE = 0.36;
+const RISE = 0.44;
 const SLAB = 0.03;
 const LIGHT = { x: -0.8, y: -0.6 };
 
@@ -43,7 +43,7 @@ export function project({ tilt, width, height }: Camera): Projection {
   const top = Math.min(...ys);
   const spanX = Math.max(...xs) - left;
   const spanY = Math.max(...ys) - top;
-  const headroom = mix(0, RISE * columns * 0.62, tilt);
+  const headroom = mix(0, RISE * columns * 0.58, tilt);
   const slab = mix(0, SLAB * columns, tilt);
   const scale = Math.min(width / spanX, height / (spanY + headroom + slab));
   const offsetX = (width - spanX * scale) / 2 - left * scale;
@@ -77,6 +77,8 @@ export function drawRelief(
   heights: Float32Array,
   camera: Camera,
   colors: ReliefColors,
+  /** O que vai impresso na folha, por baixo do relevo. */
+  print?: (projection: Projection) => void,
 ): Projection {
   const projection = project(camera);
   const { plane, rise } = projection;
@@ -87,6 +89,7 @@ export function drawRelief(
 
   drawSlab(context, at, camera, colors);
   drawGraticule(context, at, colors);
+  print?.(projection);
 
   const step = CONTOUR_INTERVAL * rise;
   contourLines(heights).forEach((rings, index) => {

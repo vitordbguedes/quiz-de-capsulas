@@ -1,0 +1,263 @@
+:root {
+  /* Papel cor de café cru; tinta cor de café torrado. */
+  --paper: #e4e8dc;
+  --ink: #1d120c;
+  --ink-soft: #4a3a2e;
+  --line: rgb(29 18 12 / 0.2);
+  /* A folha do mapa. */
+  --sheet: #ced5c1;
+  --sheet-side: #abb49a;
+  --sheet-grid: rgb(29 18 12 / 0.09);
+  --sheet-words: rgb(29 18 12 / 0.62);
+  /* Cereja madura de café amarelo. Só marca o que o motor decidiu. */
+  --ripe: #ffc61a;
+
+  --edge: clamp(1rem, 3.2vw, 3rem);
+  --top: 3.25rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: calc(var(--top) + 1rem);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    400 1.0625rem / 1.55 "Bitter Variable",
+    Georgia,
+    serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.link {
+  padding: 0.35rem 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+.link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 0;
+  background: none;
+  font-weight: 600;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.button:disabled {
+  opacity: 0.6;
+}
+
+.top {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: var(--top);
+  padding: 0 var(--edge);
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 0.9375rem;
+}
+
+.top a {
+  text-decoration: none;
+}
+
+.top a:hover {
+  text-decoration: underline;
+}
+
+.top-name {
+  display: flex;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.top-name a {
+  font-weight: 700;
+}
+
+.top-name span {
+  overflow: hidden;
+  margin-left: 0.75rem;
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--line);
+  text-overflow: ellipsis;
+}
+
+.top-tools {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.top-language {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2rem;
+}
+
+.top-language::after {
+  width: 0.4rem;
+  height: 0.4rem;
+  border: solid currentcolor;
+  border-width: 0 1.5px 1.5px 0;
+  margin-top: -0.25rem;
+  content: "";
+  transform: rotate(45deg);
+}
+
+.top-language:focus-within {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* O seletor nativo fica por cima, invisível: o texto curto cabe no celular e a lista é a do sistema. */
+.top-language select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.top-tools option {
+  color: #1d120c;
+  background: #fff;
+}
+
+.top-skip {
+  border: 0;
+  position: absolute;
+  top: -5rem;
+  left: var(--edge);
+  padding: 0.5rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.top-skip:focus {
+  top: 0.35rem;
+}
+
+@media (max-width: 40rem) {
+  body {
+    font-size: 1rem;
+  }
+
+  .top {
+    font-size: 0.875rem;
+  }
+
+  .top-name span {
+    margin-left: 0.5rem;
+    padding-left: 0.5rem;
+  }
+
+  .top-tools {
+    gap: 0.75rem;
+  }
+}
