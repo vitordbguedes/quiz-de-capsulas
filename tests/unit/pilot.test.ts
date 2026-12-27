@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { readParticipant, summarize } from "../../evaluation/pilot.ts";
+import { compare, readParticipant, summarize } from "../../evaluation/pilot.ts";
 import { capsules } from "../../src/engine/catalog.ts";
 import { runSurvey } from "../../src/engine/engine.ts";
+import { createRandom } from "../../src/population/random.ts";
 import { decodeAddress } from "../../src/site/session-url.ts";
 
 const page = "https://exemplo.org/quiz/#";
@@ -49,5 +50,29 @@ describe("o leitor do piloto", () => {
 
   it("recusa uma cápsula de controle que não existe", () => {
     expect(() => summarize([], "inexistente")).toThrow("Cápsula desconhecida");
+  });
+
+  /** Repete o piloto muitas vezes com gosto sorteado e conta quantos passam na regra. */
+  function shareThatPasses(recommended: number, control: number, people: number, pilots = 4000): number {
+    const random = createRandom(11);
+    let passed = 0;
+    for (let pilot = 0; pilot < pilots; pilot++) {
+      const participants = Array.from({ length: people }, () => ({
+        recommended: "espresso",
+        shown: recommended,
+        likedRecommended: random.next() < recommended,
+        likedControl: random.next() < control,
+      }));
+      if (compare(participants).passed) passed++;
+    }
+    return passed / pilots;
+  }
+
+  it("com cem pessoas, enxerga 20 pontos de diferença em pelo menos 80% dos pilotos", () => {
+    expect(shareThatPasses(0.62, 0.42, 100)).toBeGreaterThan(0.8);
+  });
+
+  it("aprova por sorte no máximo 3% dos pilotos em que as duas agradam igual", () => {
+    expect(shareThatPasses(0.42, 0.42, 100)).toBeLessThan(0.03);
   });
 });

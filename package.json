@@ -11,7 +11,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && node scripts/prerender.ts",
-    "preview": "vite preview",
+    "preview": "vite preview --base /quiz-de-capsulas/",
     "typecheck": "tsc -p .",
     "lint": "biome check .",
     "format": "biome check --write .",
