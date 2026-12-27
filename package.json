@@ -23,7 +23,8 @@
     "paths": "node evaluation/paths.ts",
     "shelf": "node evaluation/shelf.ts",
     "pilot": "node evaluation/pilot.ts",
-    "check": "npm run typecheck && npm run lint && npm test && npm run build"
+    "check": "npm run typecheck && npm run lint && npm test && npm run build",
+    "screens": "node scripts/screens.ts"
   },
   "dependencies": {
     "d3-contour": "^4.0.3",

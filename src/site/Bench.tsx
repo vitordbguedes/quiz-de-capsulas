@@ -140,7 +140,7 @@ export function Bench({ state, survey }: Props) {
             <input
               type="checkbox"
               checked={session.restrictions.noMilk}
-              onChange={(event) => restrict({ noMilk: event.target.checked })}
+              onChange={(event) => restrict({ noMilk: event.target.checked }, finished)}
             />
             {copy.quiz.milk}
           </label>
@@ -148,7 +148,7 @@ export function Bench({ state, survey }: Props) {
             <input
               type="checkbox"
               checked={session.restrictions.noCaffeine}
-              onChange={(event) => restrict({ noCaffeine: event.target.checked })}
+              onChange={(event) => restrict({ noCaffeine: event.target.checked }, finished)}
             />
             {copy.quiz.caffeine}
           </label>

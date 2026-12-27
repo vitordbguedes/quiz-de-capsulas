@@ -56,10 +56,12 @@ export function useAddress() {
     [address],
   );
 
+  /** Quem já está no resultado continua nele: a restrição troca a indicação, não reabre as perguntas. */
   const restrict = useCallback(
-    (change: Partial<Restrictions>) => {
-      const { session } = address;
-      go({ ...address, session: { ...session, restrictions: { ...session.restrictions, ...change } } }, true);
+    (change: Partial<Restrictions>, finished: boolean) => {
+      const { session, early } = address;
+      const restrictions = { ...session.restrictions, ...change };
+      go({ early: early || finished, session: { ...session, restrictions } }, true);
     },
     [address],
   );

@@ -55,10 +55,10 @@ export const pt = {
     download: "Baixar a carta de sabor",
     preparing: "Preparando…",
     more: "Responder mais uma",
-    moreText: (points: string, stopped: boolean) =>
-      stopped
-        ? `A chance subiria ${points} ponto em média. Por isso o teste parou aqui.`
-        : `A chance subiria ${points} pontos em média.`,
+    moreText: (points: string | null, stopped: boolean) =>
+      (points
+        ? `A chance subiria ${points} ${stopped ? "ponto" : "pontos"} em média.`
+        : "Mais uma resposta não mudaria a chance.") + (stopped ? " Por isso o teste parou aqui." : ""),
     trio: "Prove três antes de comprar a caixa",
     trioText: (chance: string) =>
       `${chance} de chance de pelo menos uma agradar. A segunda e a terceira cobrem o que a primeira deixa de fora, por isso não são as mais parecidas com ela.`,

@@ -31,6 +31,8 @@ interface Props {
 }
 
 const TRANSITION = 950;
+/** Num mapa estreito, mais etiquetas do que isto cobririam o relevo. */
+const NARROW = { width: 480, extraLabels: 2 };
 const none: readonly number[] = [];
 const noTrail: readonly Point[] = [];
 
@@ -84,11 +86,12 @@ export function ReliefMap({
       const byHeight = capsules.map((_, c) => c).filter((c) => allowed[c]);
       byHeight.sort((a, b) => heights[b] - heights[a]);
       const guaranteed = focused === null ? featured : [focused, ...featured];
+      const extra = width < NARROW.width ? Math.min(extraLabels, NARROW.extraLabels) : extraLabels;
       const stems = placeLabels({
         tags: tags.current,
         anchors: anchors.current,
-        priority: extraLabels === 0 ? guaranteed : [...new Set([...guaranteed, ...byHeight])],
-        limit: new Set(guaranteed).size + extraLabels,
+        priority: extra === 0 ? guaranteed : [...new Set([...guaranteed, ...byHeight])],
+        limit: new Set(guaranteed).size + extra,
         width,
         height,
         gap: 10 + 14 * shown.current.tilt,

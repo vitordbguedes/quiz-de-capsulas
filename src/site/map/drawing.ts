@@ -123,7 +123,10 @@ interface SheetWords {
   readonly south: string;
 }
 
-/** O que cresce para cada lado, impresso na própria folha: acompanha a inclinação dela. */
+/**
+ * O que cresce para cada lado, impresso na própria folha: acompanha a inclinação dela. Fica nos
+ * trechos da borda que o relevo não cobre quando a folha é vista de lado.
+ */
 export function drawSheetWords(
   context: CanvasRenderingContext2D,
   { plane }: Projection,
@@ -131,15 +134,18 @@ export function drawSheetWords(
   words: SheetWords,
 ): void {
   const MARGIN = 3;
+  const CORNER = 5;
   context.save();
   context.transform(...plane);
   context.fillStyle = colors.words;
   context.font = "600 3.4px 'Bitter Variable', serif";
   context.textBaseline = "middle";
   context.textAlign = "center";
-  context.fillText(words.north, columns / 2, MARGIN);
   context.fillText(words.south, columns / 2, rows - MARGIN);
-  context.translate(MARGIN, rows / 2);
+  context.textAlign = "right";
+  context.fillText(words.north, columns - CORNER, MARGIN);
+  context.textAlign = "left";
+  context.translate(MARGIN, rows - CORNER);
   context.rotate(-Math.PI / 2);
   context.fillText(words.west, 0, 0);
   context.fillText(words.east, 0, columns - 2 * MARGIN);

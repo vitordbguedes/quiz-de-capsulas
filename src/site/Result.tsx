@@ -5,6 +5,9 @@ import { descriptionOf, formatNumber, formatPercent, nameOf, useCopy } from "./c
 import { ChangeList, PathList } from "./Path.tsx";
 import type { useAddress } from "./useAddress.ts";
 
+/** Abaixo disto o ganho apareceria como 0,0 ponto. */
+const NOTICEABLE = 0.0005;
+
 interface Props {
   readonly state: ReturnType<typeof useAddress>;
   readonly survey: Survey;
@@ -25,6 +28,7 @@ export function Result({ state, survey, answered, onMore }: Props) {
   const confirmed = verdicts.get(capsule.id) === true;
   const { trio, best: firstPick } = recommend(answered);
   const another = survey.remaining[0];
+  const gain = another && another.decision >= NOTICEABLE ? formatNumber(copy, another.decision * 100, 1) : null;
 
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
@@ -57,7 +61,7 @@ export function Result({ state, survey, answered, onMore }: Props) {
           <button type="button" className="link" onClick={onMore}>
             {copy.result.more}
           </button>{" "}
-          {copy.result.moreText(formatNumber(copy, another.decision * 100, 1), answered.next === null)}
+          {copy.result.moreText(gain, answered.next === null)}
         </p>
       )}
 

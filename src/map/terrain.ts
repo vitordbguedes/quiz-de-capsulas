@@ -20,6 +20,15 @@ const ANCHOR_REACH = 3;
 const ANCHOR_SLACK = 0.35;
 const anchor = (gap: number) => Math.exp(-((gap / ANCHOR_REACH) ** 2));
 
+/** O relevo desce até o chão antes da borda, no trecho da folha em que não há cápsulas. */
+const EDGE = { ground: 0.6, untouched: 4.2 };
+
+function nearEdge({ x, y }: Point): number {
+  const margin = Math.min(x - sheet.left, sheet.right - x, y - sheet.bottom, sheet.top - y);
+  const share = Math.min(1, Math.max(0, (margin - EDGE.ground) / (EDGE.untouched - EDGE.ground)));
+  return share * share * (3 - 2 * share);
+}
+
 const gapBetween = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
 
 /**
@@ -47,7 +56,7 @@ function buildSurfaces(): readonly Float32Array[] {
         const point = cellCenter(column, row);
         let height = flat(point);
         for (let c = 0; c < positions.length; c++) height += correction[c] * anchor(gapBetween(point, positions[c]));
-        surface[row * columns + column] = height;
+        surface[row * columns + column] = height * nearEdge(point);
       }
     }
     return surface;
