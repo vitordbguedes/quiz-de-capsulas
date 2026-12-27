@@ -75,6 +75,173 @@ export const pt = {
     change: (option: string, capsule: string) => [`${option}`, `daria ${capsule}`] as const,
     stable: "Nenhuma troca de uma resposta só mudaria a indicação.",
   },
+  problem: {
+    title: "Em casa, errar o café custa uma caixa inteira",
+    body: [
+      "Na cafeteria, quem pede errado perde uma xícara. Com máquina em casa, o erro vem em caixa fechada. A prateleira tem dezenas de sabores, e a embalagem fala em intensidade 9 e notas de cacau, palavras que só ajudam quem já sabe do que gosta.",
+      "Quem não sabe repete a caixa de sempre ou não leva nenhuma. Essa parte é hipótese minha, e a prova descrita no fim da página existe para testá-la. Por isso dei três obrigações ao quiz: perguntar pouco, dizer o quanto tem certeza e mostrar a conta.",
+    ],
+    research:
+      "O que a pesquisa já mostra: ter muitas opções atrapalha mais quando a pessoa ainda não formou a própria preferência.",
+    source: "Chernev, Böckenholt e Goodman, 2015",
+  },
+  decision: {
+    title: "O motor decide o que perguntar, o que indicar e quando parar",
+    intro:
+      "Não há modelo de linguagem respondendo aqui. É estatística, roda no seu navegador e dá sempre o mesmo resultado para as mesmas respostas. Escolhi assim porque quem indica um produto precisa conseguir explicar por quê.",
+    rules: (paths: string) => [
+      {
+        title: "O que perguntar",
+        text: `Antes de cada pergunta, o motor calcula quanto ela tiraria de dúvida, em média, e faz a que tira mais. A sequência muda de pessoa para pessoa: são ${paths} caminhos possíveis, todos verificados.`,
+      },
+      {
+        title: "O que indicar",
+        text: "A cápsula com maior chance de agradar, que nem sempre é a mais provável de ser a favorita. Entre um sabor que a pessoa ama ou detesta e um vizinho que agrada em quase todos os cenários, ele fica com o segundo.",
+      },
+      {
+        title: "Quando parar",
+        text: "Quando a melhor pergunta que resta subiria a chance de agradar em menos de 2 pontos. Perguntar mais cansaria a pessoa sem melhorar a indicação.",
+      },
+      {
+        title: "O que não se negocia",
+        text: "Leite e cafeína são restrição, não gosto. Quem deixa o leite de fora não recebe cápsula com leite, por mais que ela combine com o resto.",
+      },
+    ],
+    log: "O registro do seu teste",
+    sampleLog: "O registro de um teste de exemplo",
+    sampleNote: "Responda ao quiz e esta tabela passa a ser a sua.",
+    step: "Nº",
+    question: "Pergunta e resposta",
+    doubt: "Dúvida que tira",
+    gain: "Ganho esperado",
+    leader: "Na frente depois",
+    points: (value: string) => `${value} pt`,
+    stopped: (points: string) =>
+      `Parou aqui. A melhor pergunta restante subiria a chance em ${points} ponto, abaixo do limite de 2.`,
+    limited: "Parou no limite de 8 perguntas.",
+    early: "A indicação saiu antes de o motor parar.",
+    running: "O teste ainda está em andamento.",
+    link: "A matemática e o código do motor",
+  },
+  evidence: {
+    title: "Testei o motor em 20 mil pessoas simuladas",
+    intro:
+      "Ainda não há dado de gente de verdade. Então criei pessoas que discordam do motor de propósito: cada uma tem pesos próprios, uma parte do gosto que nenhum atributo explica e 8% das respostas marcadas ao acaso. Agradar quer dizer estar entre as 5 cápsulas preferidas dela, de 25.",
+    compare: "Quantas pessoas gostam da cápsula que recebem",
+    random: "Sorteando uma cápsula",
+    same: "Dando a mesma a todo mundo",
+    quiz: "Com o quiz",
+    trio: "Provando as três indicadas",
+    curve: "Três perguntas bem escolhidas valem sete em ordem fixa",
+    curveText:
+      "Pessoas que gostam da indicada depois de cada pergunta, e quantas perguntas cada método precisa para chegar a 80%.",
+    adaptive: "Escolhidas pelo motor",
+    fixed: "Sempre na mesma ordem",
+    shuffled: "Ao acaso",
+    axis: "perguntas respondidas",
+    reference: (share: string) => `${share} das pessoas`,
+    before: "A versão antiga, medida do mesmo jeito",
+    beforeText: (old: string, now: string, questions: string) =>
+      `A primeira versão deste quiz fazia 7 perguntas iguais para todos e acertava ${old}. Nas mesmas 12 cápsulas e com as mesmas pessoas, o motor novo acerta ${now} com ${questions} perguntas em média.`,
+    promise: "O número do resultado promete menos do que entrega",
+    promiseText: (shown: string, observed: string) =>
+      `Entre as pessoas para quem o quiz mostrou cerca de ${shown}, ${observed} gostaram da cápsula. Prefiro errar para menos: quem compra uma caixa por causa do número não pode se decepcionar com ele.`,
+    shown: "Chance mostrada",
+    observed: "O que aconteceu",
+    second: "Ouvir quem provou melhora a próxima indicação",
+    secondText: (listening: string, ignoring: string) =>
+      `Quando a primeira cápsula não agrada e a pessoa conta, a segunda acerta ${listening}. Sem ouvir a pessoa, seriam ${ignoring}.`,
+    attention: "O teste depende de atenção",
+    attentionText: (lapse: string, from: string, to: string) =>
+      `Com ${lapse} das respostas marcadas sem pensar, o acerto cai de ${from} para ${to}.`,
+    reproduce: "A semente é fixa: npm run evaluate refaz todos estes números.",
+    link: "Como a avaliação funciona",
+  },
+  shelf: {
+    title: "As mesmas respostas montam a prateleira",
+    intro:
+      "Quando muita gente responde, o mapa deixa de mostrar o gosto de uma pessoa e passa a mostrar o de um público. A loja pode então fazer outra pergunta: com poucos lugares, quais cápsulas deixam menos gente sem opção?",
+    audience: "Público",
+    audiences: {
+      market: "Mercado de bairro",
+      office: "Escritório",
+      bakery: "Padaria",
+      restaurant: "Restaurante",
+    } as Record<string, string>,
+    slots: "Lugares na prateleira",
+    chosen: "Cápsulas que se completam",
+    popular: "Mais votadas",
+    result: "Pessoas que encontram algo de que gostam",
+    reach: (complementary: number, popular: number) =>
+      `Para atender 9 em cada 10 pessoas deste público, bastam ${complementary} cápsulas que se completam. Com as mais votadas, seriam ${popular}.`,
+    why: "As mais votadas costumam ser parecidas entre si, e a segunda atende quase a mesma gente que a primeira.",
+    note: "Públicos simulados. A proporção de perfis em cada loja é hipótese minha. Numa operação real, viria das respostas dos clientes.",
+    map: (names: string) => `Mapa da demanda do público. Cápsulas escolhidas: ${names}.`,
+  },
+  limits: {
+    title: "O que este projeto ainda não prova",
+    items: (favorite: string, recommended: string, distortion: string, liked: string) => [
+      {
+        title: "Simulação não é gente",
+        text: `Os ${liked} valem para pessoas inventadas por mim. Servem para comparar versões do motor, não para prometer resultado em loja.`,
+      },
+      {
+        title: "Os perfis são leitura minha",
+        text: "As 25 cápsulas são genéricas e as notas de 0 a 10 de cada atributo foram dadas por mim, não por um painel de provadores. Usar um catálogo real é trocar um arquivo.",
+      },
+      {
+        title: "O motor puxa para o centro",
+        text: `Cápsulas extremas aparecem menos do que deveriam. O Ristretto é o favorito de ${favorite} das pessoas e foi indicado a ${recommended}. Numa loja isso é viés de exposição e precisa ser vigiado.`,
+      },
+      {
+        title: "O mapa aproxima",
+        text: `Pôr 14 atributos num plano distorce as distâncias em cerca de ${distortion}. A conta usa os 14. O mapa ilustra.`,
+      },
+      {
+        title: "Não serve para alergia",
+        text: "Descafeinado ainda tem traços de cafeína, e uma linha de produção pode ter leite. O quiz fala de gosto, não de saúde.",
+      },
+    ],
+  },
+  next: {
+    title: "O próximo passo é uma prova às cegas",
+    body: [
+      "Pensei o quiz para uma bancada de degustação dentro da loja, que chamei de O Provador. A pessoa responde, recebe a carta de sabor com um QR code e prova sem saber qual xícara é qual.",
+      "Cada participante prova duas cápsulas: a que o motor indicou e a mais vendida da loja. Depois abre o link da carta e conta do que gostou.",
+    ],
+    plan: [
+      ["O que mede", "Quantas pessoas gostam da indicada e quantas gostam da mais vendida."],
+      ["Quantas pessoas", "Cem. Dá para enxergar uma diferença de 20 pontos, com 80% de poder e 5% de erro."],
+      ["Quando avança", "Se o intervalo de 95% da diferença ficar inteiro acima de zero."],
+      ["Se não passar", "Recalibro o motor com as respostas reais antes de tentar de novo."],
+      ["O que acompanhar depois", "Recompra da cápsula em 30 dias, caixas devolvidas e tempo até decidir."],
+    ] as readonly (readonly [string, string])[],
+    tool: "A ferramenta já existe. Cada link guarda respostas e provas, sem nome nem email, e npm run pilot lê a lista de links e calcula o resultado.",
+    link: "O protocolo do piloto",
+  },
+  sheet: {
+    title: "Ficha do projeto",
+    rows: [
+      ["Estado", "Protótipo público. Nenhuma loja usa."],
+      ["Período", "Agosto a dezembro de 2026."],
+      ["Papel", "Ideia, regra de negócio, perfis das cápsulas, avaliação e decisão de produto."],
+      ["Stack", "TypeScript, React, Vite e Canvas. Sem servidor, sem chave e sem modelo de IA em uso."],
+      ["Dados", "Cápsulas fictícias, com perfis dados por mim. Pessoas simuladas."],
+      ["Testes", "Regra, simulação, idiomas e tela, a cada mudança no código."],
+      [
+        "Versões",
+        "Agosto: conceito com 7 perguntas fixas e 1.024 combinações. Dezembro: motor novo, catálogo genérico e avaliação.",
+      ],
+    ] as readonly (readonly [string, string])[],
+    code: "Código",
+    codeText: "Repositório no GitHub, com a arquitetura e as decisões.",
+  },
+  footer: {
+    signature:
+      "Projeto autoral de Vitor Guedes. Construído com Claude Code; a regra de negócio, a decisão de produto e a validação são minhas.",
+    back: "Voltar ao portfólio",
+    top: "Voltar ao teste",
+  },
   capsules: {
     ristretto: ["Ristretto", "Curtíssimo e denso. O mais concentrado do catálogo."],
     espresso: ["Espresso", "Curto, forte e equilibrado. A referência dos outros."],

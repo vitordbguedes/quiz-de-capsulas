@@ -1,0 +1,676 @@
+.section {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0 clamp(1rem, 2.5vw, 2.5rem);
+  max-width: 88rem;
+  margin: 0 auto;
+  padding: clamp(3.5rem, 8vw, 7rem) var(--edge) 0;
+}
+
+.section h2 {
+  grid-column: 1 / span 8;
+  font-size: clamp(1.875rem, 1.1rem + 2.6vw, 3.25rem);
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.section h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.section .lead {
+  grid-column: 1 / span 7;
+  margin-top: 1.25rem;
+  font-size: 1.1875rem;
+}
+
+.section .aside {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+/* Problema */
+.problem {
+  padding-top: clamp(3rem, 6vw, 5rem);
+}
+
+.problem h2 {
+  grid-column: 1 / span 5;
+}
+
+.problem > div {
+  grid-column: 7 / span 6;
+  font-size: 1.1875rem;
+}
+
+.problem p + p {
+  margin-top: 1rem;
+}
+
+.problem .aside {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+/* Decisão */
+.rules {
+  grid-column: 1 / span 4;
+  margin-top: 2.5rem;
+}
+
+.rules div + div {
+  margin-top: 1.5rem;
+}
+
+.rules dt {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.rules dd {
+  margin-top: 0.2rem;
+  color: var(--ink-soft);
+}
+
+.log {
+  grid-column: 5 / -1;
+  align-self: start;
+  margin-top: 2.5rem;
+  padding: 1.5rem 1.75rem 1.25rem;
+  background: var(--sheet);
+}
+
+.log h3 + p {
+  color: var(--ink-soft);
+}
+
+.log .aside {
+  margin-top: 0.75rem;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  margin-top: 1rem;
+}
+
+.log table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.log th {
+  padding: 0 1rem 0.5rem 0;
+  font-weight: 600;
+  text-align: left;
+  vertical-align: bottom;
+}
+
+.log td {
+  padding: 0.7rem 1rem 0.7rem 0;
+  border-top: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.log td:first-child {
+  color: var(--ink-soft);
+}
+
+.log td:nth-child(2) {
+  min-width: 14rem;
+}
+
+.log td b {
+  display: block;
+}
+
+.log td:nth-child(n + 4) {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.log-doubt {
+  min-width: 8.5rem;
+}
+
+.log-doubt i {
+  display: inline-block;
+  height: 0.7rem;
+  margin-right: 0.5rem;
+  border-radius: 0 3px 3px 0;
+  background: #7a3f12;
+}
+
+.log tfoot td {
+  border-top: 2px solid var(--ink);
+  color: var(--ink);
+}
+
+/* Evidência */
+.evidence figure,
+.evidence-notes {
+  margin-top: 3rem;
+}
+
+.evidence figcaption p {
+  margin-top: 0.35rem;
+  color: var(--ink-soft);
+}
+
+.evidence-curve {
+  grid-column: 1 / span 7;
+}
+
+.evidence-compare {
+  grid-column: 9 / -1;
+}
+
+.evidence-promise {
+  grid-column: 1 / span 6;
+}
+
+.evidence-notes {
+  grid-column: 8 / -1;
+}
+
+.evidence-notes p {
+  margin-top: 0.35rem;
+  color: var(--ink-soft);
+}
+
+.evidence-notes h3:not(:first-child) {
+  margin-top: 1.6rem;
+}
+
+.evidence-notes .aside {
+  margin-top: 1.6rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.bars {
+  width: 100%;
+  margin-top: 1.25rem;
+  border-spacing: 0;
+}
+
+.bars th,
+.bars td {
+  display: block;
+  padding: 0;
+  font-weight: 400;
+  text-align: left;
+}
+
+.bars th {
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.bars td {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.2rem 3rem 1rem 0;
+}
+
+.bars i {
+  flex: none;
+  height: 1.25rem;
+  border-radius: 0 4px 4px 0;
+  background: #96a183;
+}
+
+.bars tr[data-strong="true"] i {
+  background: #7a3f12;
+}
+
+.bars tr[data-strong="true"] th {
+  font-weight: 700;
+}
+
+.curve {
+  position: relative;
+  margin-top: 1rem;
+}
+
+.curve svg {
+  display: block;
+  overflow: visible;
+  touch-action: pan-y;
+}
+
+.curve text {
+  fill: var(--ink-soft);
+  font-size: 0.8125rem;
+}
+
+.curve-grid line {
+  stroke: var(--line);
+}
+
+.curve-reference line {
+  stroke: var(--ink-soft);
+  stroke-dasharray: 6 4;
+  stroke-width: 1.5;
+}
+
+.curve-cursor {
+  stroke: var(--ink);
+}
+
+.curve-line path {
+  fill: none;
+  stroke: #7f8b6b;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.curve-line circle {
+  fill: #7f8b6b;
+  stroke: var(--paper);
+  stroke-width: 2;
+}
+
+.curve-line[data-strong="true"] path {
+  stroke: #7a3f12;
+  stroke-width: 3;
+}
+
+.curve-line[data-strong="true"] circle {
+  fill: #7a3f12;
+}
+
+.curve .curve-name {
+  font-size: 0.9375rem;
+}
+
+.curve .curve-name[data-strong="true"] {
+  fill: var(--ink);
+  font-weight: 700;
+}
+
+.curve-crossing line {
+  stroke: #7f8b6b;
+}
+
+.curve-crossing[data-strong="true"] line {
+  stroke: #7a3f12;
+}
+
+.curve .curve-crossing text {
+  font-size: 0.9375rem;
+}
+
+.curve-crossing tspan {
+  fill: var(--ink);
+  font-weight: 700;
+}
+
+.curve-crossing[data-strong="true"] text {
+  fill: var(--ink);
+  font-weight: 700;
+}
+
+.curve-tip {
+  position: absolute;
+  top: 0;
+  display: grid;
+  gap: 0.1rem;
+  margin-left: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.curve-tip[data-flip="true"] {
+  margin-left: -0.75rem;
+  transform: translateX(-100%);
+}
+
+.curve-tip span {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.promise {
+  width: 100%;
+  margin-top: 1rem;
+  border-spacing: 0;
+}
+
+.promise th,
+.promise td {
+  padding: 0.35rem 0;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.promise thead th {
+  padding-bottom: 0.6rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  line-height: 1.25;
+}
+
+.promise th {
+  width: 5.5rem;
+  text-align: left;
+}
+
+.promise td:last-child,
+.promise thead th:last-child {
+  width: 6rem;
+  font-weight: 700;
+  text-align: right;
+}
+
+.promise thead th:last-child {
+  font-weight: 400;
+}
+
+.promise span {
+  position: relative;
+  display: block;
+  height: 1px;
+  margin: 0 0.75rem;
+  background: var(--line);
+}
+
+.promise i {
+  position: absolute;
+  top: -1px;
+  height: 3px;
+  background: #7a3f12;
+}
+
+.promise span b {
+  position: absolute;
+  top: 0;
+  width: 13px;
+  height: 13px;
+  border: 2.5px solid #7a3f12;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.promise .promise-shown {
+  background: var(--paper);
+}
+
+.promise .promise-observed {
+  background: #7a3f12;
+}
+
+/* Prateleira: uma faixa em tom de folha, para o mapa trocar de dono. */
+.shelf {
+  --sheet: #e4e8dc;
+  --sheet-side: #b4bda3;
+  --line: rgb(29 18 12 / 0.24);
+
+  position: relative;
+  z-index: 0;
+  margin-top: clamp(3.5rem, 8vw, 7rem);
+  padding-top: clamp(3rem, 6vw, 5rem);
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.shelf::before {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  background: #cdd4c0;
+  content: "";
+  transform: translateX(-50%);
+}
+
+.shelf-controls {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1.25rem 3rem;
+  margin-top: 2rem;
+}
+
+.shelf-controls legend,
+.slots span {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.9375rem;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.choices button {
+  min-height: 2.75rem;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--ink);
+  margin: 0 -1px -1px 0;
+  background: none;
+}
+
+.choices button:hover {
+  background: var(--sheet);
+}
+
+.choices button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.slots input {
+  width: min(20rem, 100%);
+  height: 2.75rem;
+  accent-color: var(--ink);
+}
+
+.shelf-map {
+  position: relative;
+  display: grid;
+  grid-column: 1 / span 7;
+  height: clamp(24rem, 62vh, 40rem);
+  margin-top: 1.5rem;
+}
+
+.shelf-map .switch {
+  top: 0;
+}
+
+.shelf-result {
+  grid-column: 8 / -1;
+  align-self: center;
+  margin-top: 1.5rem;
+}
+
+.shelf-lists {
+  display: grid;
+  gap: 0.6rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.shelf-lists dt {
+  color: var(--ink-soft);
+}
+
+.shelf-reach {
+  padding: 0.75rem 0;
+  border-top: 2px solid var(--ink);
+  margin-top: 1.1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.shelf-note {
+  grid-column: 1 / span 7;
+  margin-top: 1.5rem;
+}
+
+/* Limites e próximo passo */
+.limits dl {
+  grid-column: 4 / -1;
+  margin-top: 2.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.limits dl div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 0 2rem;
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.limits dt {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.next h2 {
+  grid-column: 1 / span 6;
+}
+
+.next-text {
+  grid-column: 1 / span 5;
+  margin-top: 1.5rem;
+}
+
+.next-text p + p {
+  margin-top: 1rem;
+}
+
+.protocol {
+  grid-row: 1 / span 3;
+  grid-column: 7 / -1;
+  align-self: start;
+  padding: 0.5rem 1.75rem;
+  background: var(--sheet);
+}
+
+.protocol div {
+  padding: 1rem 0;
+}
+
+.protocol div + div {
+  border-top: 1px solid var(--line);
+}
+
+.protocol dt {
+  font-weight: 700;
+}
+
+/* Ficha: a legenda da carta. */
+.sheet h2 {
+  font-size: 1.5rem;
+  letter-spacing: -0.01em;
+}
+
+.sheet dl {
+  grid-column: 1 / -1;
+  border: 2px solid var(--ink);
+  margin-top: 1rem;
+  columns: 2;
+  column-gap: 0;
+  column-rule: 1px solid var(--ink);
+}
+
+.sheet dl div {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  gap: 1rem;
+  padding: 0.7rem 1.1rem;
+  break-inside: avoid;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.sheet dt {
+  color: var(--ink-soft);
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+  max-width: 88rem;
+  margin: clamp(3rem, 6vw, 5rem) auto 0;
+  padding: 1.5rem var(--edge) 2.5rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.9375rem;
+}
+
+.bottom p:first-child {
+  max-width: 46rem;
+}
+
+@media (max-width: 60rem) {
+  .section {
+    display: block;
+  }
+
+  .section .lead,
+  .problem > div {
+    font-size: 1.0625rem;
+  }
+
+  .problem > div {
+    margin-top: 1.25rem;
+  }
+
+  .log,
+  .protocol {
+    padding-right: 1.1rem;
+    padding-left: 1.1rem;
+    margin-right: -0.25rem;
+    margin-left: -0.25rem;
+  }
+
+  .protocol {
+    margin-top: 1.75rem;
+  }
+
+  .shelf-map {
+    height: 22rem;
+  }
+
+  .slots,
+  .slots input {
+    width: 100%;
+  }
+
+  .limits dl div {
+    display: block;
+  }
+
+  .limits dd {
+    margin-top: 0.25rem;
+  }
+
+  .sheet dl {
+    columns: 1;
+  }
+
+  .sheet dl div {
+    grid-template-columns: 5rem 1fr;
+    padding: 0.6rem 0.8rem;
+  }
+}
