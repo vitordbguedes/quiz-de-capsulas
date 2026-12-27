@@ -85,7 +85,7 @@ export function drawCard(canvas: HTMLCanvasElement, { copy, survey, session, lin
     heights: survey.current.approval,
     colors,
   });
-  [...trio.chosen.entries()].reverse().forEach(([index, c]) => badge(points[c].x, points[c].y, index + 1));
+  for (const [index, c] of [...trio.chosen.entries()].reverse()) badge(points[c].x, points[c].y, index + 1);
   context.restore();
 
   let y = 1074;
