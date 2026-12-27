@@ -75,7 +75,7 @@ interface ActionsProps {
   readonly onBack: () => void;
 }
 
-function Actions({ survey, onRestart, onBack }: ActionsProps) {
+function Actions({ address, survey, onRestart, onBack }: ActionsProps) {
   const copy = useCopy();
   const [status, setStatus] = useState<"idle" | "copied" | "drawing">("idle");
 
@@ -89,7 +89,7 @@ function Actions({ survey, onRestart, onBack }: ActionsProps) {
     setStatus("drawing");
     try {
       const { downloadCard } = await import("./card.ts");
-      await downloadCard(copy, survey, location.href);
+      await downloadCard({ copy, survey, session: address.session, link: location.href });
     } finally {
       setStatus("idle");
     }

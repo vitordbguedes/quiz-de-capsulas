@@ -75,6 +75,11 @@ export const pt = {
     change: (option: string, capsule: string) => [`${option}`, `daria ${capsule}`] as const,
     stable: "Nenhuma troca de uma resposta só mudaria a indicação.",
   },
+  card: {
+    title: "Carta de sabor",
+    scan: "Provou? Abra o código e conte do que gostou.",
+    file: "carta-de-sabor",
+  },
   problem: {
     title: "Em casa, errar o café custa uma caixa inteira",
     body: [

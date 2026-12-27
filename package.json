@@ -22,6 +22,7 @@
     "evaluate": "node evaluation/evaluate.ts",
     "paths": "node evaluation/paths.ts",
     "shelf": "node evaluation/shelf.ts",
+    "pilot": "node evaluation/pilot.ts",
     "check": "npm run typecheck && npm run lint && npm test && npm run build"
   },
   "dependencies": {

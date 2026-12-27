@@ -87,7 +87,7 @@ export function ReliefMap({
       const stems = placeLabels({
         tags: tags.current,
         anchors: anchors.current,
-        priority: [...new Set([...guaranteed, ...byHeight])],
+        priority: extraLabels === 0 ? guaranteed : [...new Set([...guaranteed, ...byHeight])],
         limit: new Set(guaranteed).size + extraLabels,
         width,
         height,

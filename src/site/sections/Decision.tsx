@@ -105,12 +105,12 @@ function Log({ address }: { readonly address: Address }) {
                 {questionText(copy, step.question)}{" "}
                 <b>{step.option ? optionText(copy, step.question, step.option) : copy.quiz.skipped}</b>
               </td>
-              <td className="log-doubt">
+              <td className="log-doubt" data-label={decision.doubt}>
                 <i style={{ width: `${(step.doubt / widest) * 60}%` }} aria-hidden="true" />
                 <span>{formatPercent(copy, step.doubt)}</span>
               </td>
-              <td>{points(step.gain)}</td>
-              <td>
+              <td data-label={decision.gain}>{points(step.gain)}</td>
+              <td data-label={decision.leader}>
                 {nameOf(copy, capsules[step.leader])} <span>{formatPercent(copy, step.chance)}</span>
               </td>
             </tr>
