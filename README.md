@@ -24,12 +24,12 @@ O resultado aparece como uma carta topográfica: a altura de cada ponto é a cha
 
 Não há modelo de linguagem em uso. O motor é estatística, roda no navegador e dá sempre o mesmo resultado para as mesmas respostas.
 
-| Decisão | Regra |
-|---|---|
-| O que perguntar | A pergunta que, em média, tira mais dúvida. A ordem muda de pessoa para pessoa. |
-| O que indicar | A cápsula com maior chance de agradar, que nem sempre é a mais provável de ser a favorita. |
-| Quando parar | Quando a melhor pergunta que resta subiria essa chance em menos de 2 pontos. |
-| O que não se negocia | Leite e cafeína são restrição. Quem deixa o leite de fora não recebe cápsula com leite. |
+| Decisão              | Regra                                                                                      |
+| -------------------- | ------------------------------------------------------------------------------------------ |
+| O que perguntar      | A pergunta que, em média, tira mais dúvida. A ordem muda de pessoa para pessoa.            |
+| O que indicar        | A cápsula com maior chance de agradar, que nem sempre é a mais provável de ser a favorita. |
+| Quando parar         | Quando a melhor pergunta que resta subiria essa chance em menos de 2 pontos.               |
+| O que não se negocia | Leite e cafeína são restrição. Quem deixa o leite de fora não recebe cápsula com leite.    |
 
 A matemática está em [docs/arquitetura.md](docs/arquitetura.md) e o motivo de cada escolha em [docs/decisoes](docs/decisoes).
 
@@ -37,14 +37,14 @@ A matemática está em [docs/arquitetura.md](docs/arquitetura.md) e o motivo de 
 
 Ainda não há dado de gente de verdade. Medi o motor em 20 mil pessoas simuladas que discordam dele de propósito. "Gostar" quer dizer estar entre as 5 cápsulas preferidas da pessoa, de 25.
 
-| Medida | Resultado | Para comparar |
-|---|---|---|
-| Gostam da cápsula indicada | 88,3% | 20% num sorteio, 42,1% dando a mesma a todo mundo |
-| Gostam de pelo menos uma das três | 98,1% | |
-| Perguntas até a indicação | 5,3 em média | 7 em ordem fixa para chegar a 80% de acerto, contra 3 escolhidas pelo motor |
-| Versão nova, nas 12 cápsulas da antiga | 89,3% com 4,5 perguntas | 76,8% com 7 perguntas na versão antiga |
-| Segunda indicação, depois de um erro | 60,3% | 47,5% sem ouvir quem provou |
-| Com 30% das respostas marcadas ao acaso | 68,1% | |
+| Medida                                  | Resultado               | Para comparar                                                               |
+| --------------------------------------- | ----------------------- | --------------------------------------------------------------------------- |
+| Gostam da cápsula indicada              | 88,3%                   | 20% num sorteio, 42,1% dando a mesma a todo mundo                           |
+| Gostam de pelo menos uma das três       | 98,1%                   |                                                                             |
+| Perguntas até a indicação               | 5,3 em média            | 7 em ordem fixa para chegar a 80% de acerto, contra 3 escolhidas pelo motor |
+| Versão nova, nas 12 cápsulas da antiga  | 89,3% com 4,5 perguntas | 76,8% com 7 perguntas na versão antiga                                      |
+| Segunda indicação, depois de um erro    | 60,3%                   | 47,5% sem ouvir quem provou                                                 |
+| Com 30% das respostas marcadas ao acaso | 68,1%                   |                                                                             |
 
 Esses números comparam versões do motor. Não prometem resultado em loja. O método, as tabelas completas e o que a simulação não prova estão em [docs/avaliacao.md](docs/avaliacao.md).
 
@@ -64,16 +64,16 @@ A semente é fixa: a avaliação refeita dá os mesmos números.
 
 ## Onde está cada coisa
 
-| Pasta | O que tem |
-|---|---|
-| `data/` | Catálogo, perguntas, calibração e resultados das avaliações |
-| `src/engine/` | A regra de negócio, sem interface |
-| `src/map/` | O relevo: posições, curvas de nível e desenho |
-| `src/population/` | As pessoas simuladas |
-| `src/site/` | Telas, estilos e textos em cinco idiomas |
-| `evaluation/` | Calibração, avaliação, prateleira e leitor do piloto |
-| `tests/` | Testes de regra e de tela |
-| `docs/` | Arquitetura, avaliação, piloto e decisões |
+| Pasta             | O que tem                                                   |
+| ----------------- | ----------------------------------------------------------- |
+| `data/`           | Catálogo, perguntas, calibração e resultados das avaliações |
+| `src/engine/`     | A regra de negócio, sem interface                           |
+| `src/map/`        | O relevo: posições, curvas de nível e desenho               |
+| `src/population/` | As pessoas simuladas                                        |
+| `src/site/`       | Telas, estilos e textos em cinco idiomas                    |
+| `evaluation/`     | Calibração, avaliação, prateleira e leitor do piloto        |
+| `tests/`          | Testes de regra e de tela                                   |
+| `docs/`           | Arquitetura, avaliação, piloto e decisões                   |
 
 ## Limites
 

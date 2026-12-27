@@ -14,11 +14,13 @@ const tastings: fc.Arbitrary<Evidence[]> = fc.uniqueArray(
   { selector: (item) => item.capsule, maxLength: 3 },
 );
 
+const controls = fc.constantFrom(null, ...capsules.map((capsule) => capsule.id));
+
 describe("o endereço", () => {
   it("guarda o teste inteiro e devolve igual", async () => {
     await fc.assert(
-      fc.property(sessions, tastings, fc.boolean(), (session, tasted, early) => {
-        const address = { session: { ...session, evidence: [...session.evidence, ...tasted] }, early };
+      fc.property(sessions, tastings, fc.boolean(), controls, (session, tasted, early, control) => {
+        const address = { session: { ...session, evidence: [...session.evidence, ...tasted] }, early, control };
         expect(decodeAddress(`#${encodeAddress(address)}`)).toEqual(address);
       }),
     );
@@ -30,7 +32,9 @@ describe("o endereço", () => {
         expect(() => decodeAddress(`#${garbage}`)).not.toThrow();
       }),
     );
-    expect(decodeAddress("#milk.azul_cor.verde_prova.nada.sim_prova.latte.talvez")).toEqual(blankAddress);
+    expect(decodeAddress("#milk.azul_cor.verde_prova.nada.sim_prova.latte.talvez_controle.chuva")).toEqual(
+      blankAddress,
+    );
   });
 
   it("fica com a primeira resposta quando a pergunta se repete", () => {

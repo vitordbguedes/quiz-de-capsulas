@@ -15,12 +15,15 @@ export function collectAnswers(tasters: readonly Taster[], seed: number, behavio
   return tasters.map((taster, index) => answerAll(taster, createRandom(seed + index), behaviour));
 }
 
-export type Strategy = "adaptive" | "fixed" | "random";
+/** `adaptive` é a do site: a pergunta que mais tira dúvida. `gain` escolhe a que mais melhora a indicação. */
+export type Strategy = "adaptive" | "gain" | "fixed" | "random";
 
 export interface Walk {
   /** Estado depois de n perguntas; o primeiro é o estado inicial. */
   readonly beliefs: readonly Belief[];
   readonly asked: readonly number[];
+  /** Antes de cada pergunta, quanto a melhor delas renderia. Só nas estratégias que fazem essa conta. */
+  readonly gains: readonly number[];
 }
 
 /**
@@ -46,16 +49,18 @@ export function createWalker(engine: Engine, allowed: readonly boolean[] = every
     let path = "";
     const beliefs = [belief];
     const asked: number[] = [];
+    const gains: number[] = [];
     const limit = questionLimit === "stop" ? stopping.maximum : questionLimit;
 
     while (asked.length < limit && remaining.length > 0) {
       let question = remaining[0];
-      if (strategy === "adaptive") {
+      if (strategy === "adaptive" || strategy === "gain") {
+        const criterion = strategy === "adaptive" ? "information" : "decision";
         const values = valuesAt(path, belief, remaining);
-        if (questionLimit === "stop" && asked.length >= stopping.minimum) {
-          if (values.every((value) => value.decision < stopping.worthwhileGain)) break;
-        }
-        question = values.reduce((a, b) => (b.information > a.information ? b : a)).question;
+        const gain = Math.max(...values.map((value) => value.decision));
+        if (questionLimit === "stop" && asked.length >= stopping.minimum && gain < stopping.worthwhileGain) break;
+        gains.push(gain);
+        question = values.reduce((a, b) => (b[criterion] > a[criterion] ? b : a)).question;
       }
       const answer = answers[question];
       belief = update(belief, engine.likelihoods[question][answer]).belief;
@@ -64,7 +69,7 @@ export function createWalker(engine: Engine, allowed: readonly boolean[] = every
       asked.push(question);
       beliefs.push(belief);
     }
-    return { beliefs, asked };
+    return { beliefs, asked, gains };
   };
 }
 

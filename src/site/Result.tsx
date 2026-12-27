@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { capsules } from "../engine/catalog.ts";
+import { capsuleIndex, capsules } from "../engine/catalog.ts";
 import { recommend, type Survey } from "../engine/engine.ts";
 import { descriptionOf, formatNumber, formatPercent, nameOf, useCopy } from "./copy.ts";
 import { ChangeList, PathList } from "./Path.tsx";
@@ -131,19 +131,22 @@ function Tasting({ state, trio, coverage, verdicts, survey }: TastingProps) {
   const { best, approval } = survey.current;
   const name = nameOf(copy, capsules[best]);
   const confirmed = verdicts.get(capsules[best].id) === true;
+  const { control } = state.address;
+  const compared = control === null ? null : capsuleIndex(control);
+  const tastings = compared === null || trio.includes(compared) ? trio : [...trio, compared];
   return (
     <section className="tasting">
       <h3>{copy.result.trio}</h3>
       <p>{copy.result.trioText(formatPercent(copy, coverage))}</p>
       <ul>
-        {trio.map((c) => {
+        {tastings.map((c) => {
           const { id } = capsules[c];
           const verdict = verdicts.get(id);
           return (
             <li key={id}>
               <div>
                 <b>{nameOf(copy, capsules[c])}</b>
-                <span>{descriptionOf(copy, capsules[c])}</span>
+                <span>{c === compared ? copy.result.control : descriptionOf(copy, capsules[c])}</span>
               </div>
               {([true, false] as const).map((liked) => (
                 <button

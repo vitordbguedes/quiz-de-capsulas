@@ -71,7 +71,7 @@ const length = {
 /** Chance de agradar depois de n perguntas, para cada jeito de escolher a próxima. */
 const curveTasters = tasters.slice(0, CURVE_PEOPLE);
 const curve = Object.fromEntries(
-  (["adaptive", "fixed", "random"] satisfies Strategy[]).map((strategy) => {
+  (["adaptive", "gain", "fixed", "random"] satisfies Strategy[]).map((strategy) => {
     const hits = new Array(questions.length + 1).fill(0);
     curveTasters.forEach((taster, index) => {
       walk(answers[index], strategy, questions.length, index + 1).beliefs.forEach((belief, n) => {
@@ -81,6 +81,21 @@ const curve = Object.fromEntries(
     return [strategy, hits.map((count) => round(count / CURVE_PEOPLE))];
   }),
 );
+
+/** O que cada limite de parada custa em perguntas e rende em acerto. */
+const stoppingSweep = [0.005, 0.01, 0.02, 0.03, 0.05].map((limit) => {
+  const results = curveTasters.map((taster, index) => {
+    const { beliefs, gains } = walk(answers[index], "adaptive", stopping.maximum);
+    let asked: number = stopping.minimum;
+    while (asked < stopping.maximum && gains[asked] >= limit) asked++;
+    return { asked, liked: likes(taster, bestCapsule(beliefs[asked], engine)) };
+  });
+  return {
+    limit,
+    questions: round(mean(results.map((result) => result.asked)), 2),
+    liked: round(results.filter((result) => result.liked).length / results.length),
+  };
+});
 
 /**
  * A segunda chance: quem não gostou da indicada conta, e o motor indica outra. A comparação é com
@@ -211,6 +226,7 @@ const evaluation = {
   headline,
   length,
   curve,
+  stoppingSweep,
   secondTry,
   reliability,
   exposure,
@@ -220,6 +236,8 @@ const evaluation = {
 };
 
 writeFileSync(new URL("../data/evaluation.json", import.meta.url), `${JSON.stringify(evaluation, null, 1)}\n`);
-console.log(JSON.stringify({ headline, length, curve, secondTry, reliability, distraction, previous }, null, 1));
+console.log(
+  JSON.stringify({ headline, length, curve, stoppingSweep, secondTry, reliability, distraction, previous }, null, 1),
+);
 console.table(shelf);
 console.table(exposure);

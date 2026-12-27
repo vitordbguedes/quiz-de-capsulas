@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useSyncExternalStore } from "react";
-import type { Evidence, Restrictions } from "../engine/engine.ts";
-import { type Address, blankAddress, decodeAddress, encodeAddress } from "./session-url.ts";
+import { type Evidence, emptySession, type Restrictions } from "../engine/engine.ts";
+import { type Address, decodeAddress, encodeAddress } from "./session-url.ts";
 
 const CHANGED = "addresschange";
 
@@ -61,7 +61,7 @@ export function useAddress() {
     (change: Partial<Restrictions>, finished: boolean) => {
       const { session, early } = address;
       const restrictions = { ...session.restrictions, ...change };
-      go({ early: early || finished, session: { ...session, restrictions } }, true);
+      go({ ...address, early: early || finished, session: { ...session, restrictions } }, true);
     },
     [address],
   );
@@ -72,13 +72,14 @@ export function useAddress() {
       return;
     }
     const { session, early } = address;
-    go({ early: false, session: early ? session : { ...session, evidence: session.evidence.slice(0, -1) } }, true);
+    const evidence = early ? session.evidence : session.evidence.slice(0, -1);
+    go({ ...address, early: false, session: { ...session, evidence } }, true);
   }, [address]);
 
   const finish = useCallback(() => go({ ...address, early: true }), [address]);
   const restart = useCallback(() => {
     const { restrictions } = address.session;
-    go({ ...blankAddress, session: { ...blankAddress.session, restrictions } });
+    go({ ...address, early: false, session: { ...emptySession, restrictions } });
   }, [address]);
 
   return { address, add, taste, restrict, back, finish, restart };

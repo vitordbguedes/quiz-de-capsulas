@@ -142,6 +142,27 @@ test("o portfólio escolhe o idioma por ?lang", async ({ page }) => {
   await expect(page.locator(".result h2")).toHaveText("Flat White");
 });
 
+test("trocar de idioma mantém as respostas e vale para a próxima visita", async ({ page }) => {
+  await page.goto(`./${finished}`);
+  await page.getByLabel("Idioma").selectOption("fr");
+  await expect(page.locator("html")).toHaveAttribute("lang", "fr-FR");
+  await expect(page.locator(".result h2")).toHaveText("Flat White");
+  await page.goto("./");
+  await expect(page.locator("html")).toHaveAttribute("lang", "fr-FR");
+  await page.goto("./?lang=pt");
+  await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
+});
+
+test("o link do piloto acrescenta a cápsula de comparação às provas", async ({ page }) => {
+  await page.goto(`./${finished.replace("#", "#controle.lungo_")}`);
+  await expect(page.locator(".tasting li")).toHaveCount(4);
+  await page.getByRole("button", { name: "Flat White: Gostei", exact: true }).click();
+  await page.getByRole("button", { name: "Lungo: Não gostei" }).click();
+  await expect(page).toHaveURL(/controle\.lungo_.*prova\.flat-white\.sim_prova\.lungo\.nao/);
+  await page.getByRole("button", { name: "Refazer" }).click();
+  await expect(page).toHaveURL(/#controle\.lungo$/);
+});
+
 for (const [name, hash] of [
   ["no começo", ""],
   ["no resultado", finished],

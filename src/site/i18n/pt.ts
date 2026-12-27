@@ -63,6 +63,7 @@ export const pt = {
     trioText: (chance: string) =>
       `${chance} de chance de pelo menos uma agradar. A segunda e a terceira cobrem o que a primeira deixa de fora, por isso não são as mais parecidas com ela.`,
     tasted: "Já provou? Conte e a indicação se ajusta.",
+    control: "Cápsula de comparação deste piloto.",
     liked: "Gostei",
     disliked: "Não gostei",
     moved: (capsule: string, chance: string) => `Anotado. Agora o ponto mais alto é ${capsule}, com ${chance}.`,
