@@ -7,8 +7,9 @@
 import { writeFileSync } from "node:fs";
 import { approval } from "../src/engine/approval.ts";
 import { chooseAssortment } from "../src/engine/assortment.ts";
+import { update } from "../src/engine/belief.ts";
 import { capsuleIndex, capsules } from "../src/engine/catalog.ts";
-import { engine, stopping } from "../src/engine/engine.ts";
+import { engine, highest, stopping, tastingLikelihood } from "../src/engine/engine.ts";
 import { questions } from "../src/engine/questions.ts";
 import { createRandom } from "../src/population/random.ts";
 import {
@@ -80,6 +81,28 @@ const curve = Object.fromEntries(
     return [strategy, hits.map((count) => round(count / CURVE_PEOPLE))];
   }),
 );
+
+/**
+ * A segunda chance: quem não gostou da indicada conta, e o motor indica outra. A comparação é com
+ * entregar a segunda colocada da lista original, sem ouvir a pessoa.
+ */
+const secondTry = (() => {
+  const missed = tasters.flatMap((taster, i) =>
+    likes(taster, outcomes[i].best) ? [] : [{ taster, outcome: outcomes[i] }],
+  );
+  const runnerUp = (belief: Float64Array, rejected: number) =>
+    highest(approval(belief, engine.affinity).map((chance, c) => (c === rejected ? 0 : chance)));
+  const hits = (pick: (outcome: (typeof outcomes)[number]) => number) =>
+    round(missed.filter(({ taster, outcome }) => likes(taster, pick(outcome))).length / missed.length);
+  return {
+    people: missed.length,
+    listening: hits(({ belief, best }) => {
+      const verdict = tastingLikelihood(engine.affinity[best], false, engine.calibration);
+      return runnerUp(update(belief, verdict).belief, best);
+    }),
+    ignoring: hits(({ belief, best }) => runnerUp(belief, best)),
+  };
+})();
 
 /** O número mostrado contra a frequência observada. */
 const reliability = Array.from({ length: 10 }, (_, band) => {
@@ -188,6 +211,7 @@ const evaluation = {
   headline,
   length,
   curve,
+  secondTry,
   reliability,
   exposure,
   distraction,
@@ -196,6 +220,6 @@ const evaluation = {
 };
 
 writeFileSync(new URL("../data/evaluation.json", import.meta.url), `${JSON.stringify(evaluation, null, 1)}\n`);
-console.log(JSON.stringify({ headline, length, curve, reliability, distraction, previous }, null, 1));
+console.log(JSON.stringify({ headline, length, curve, secondTry, reliability, distraction, previous }, null, 1));
 console.table(shelf);
 console.table(exposure);
