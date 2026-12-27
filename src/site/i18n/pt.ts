@@ -72,7 +72,7 @@ export const pt = {
       `Chance de ${capsule} agradar depois de cada resposta. Antes da primeira, era ${from}. Os números são os da trilha no mapa.`,
     changes: "O que mudaria a indicação",
     changesText: "Uma resposta trocada, todas as outras iguais:",
-    change: (option: string, capsule: string) => [`${option}`, `daria ${capsule}`] as const,
+    change: (option: string, capsule: string): readonly [string, string] => [option, `daria ${capsule}`],
     stable: "Nenhuma troca de uma resposta só mudaria a indicação.",
   },
   card: {

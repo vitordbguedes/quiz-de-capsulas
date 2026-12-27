@@ -99,7 +99,9 @@ if (import.meta.main ?? process.argv[1]?.endsWith("pilot.ts")) {
   const report = summarize(links, values.controle);
   const percent = (value: number) => `${(value * 100).toFixed(1)}%`;
   console.log(`Links lidos: ${report.read}. Descartados: ${report.discarded}. Pessoas na conta: ${report.people}.`);
-  console.log(`Gostaram da indicada: ${percent(report.recommended)}. O site mostrou, em média, ${percent(report.shown)}.`);
+  console.log(
+    `Gostaram da indicada: ${percent(report.recommended)}. O site mostrou, em média, ${percent(report.shown)}.`,
+  );
   console.log(`Gostaram da mais vendida (${values.controle}): ${percent(report.control)}.`);
   console.log(
     `Diferença: ${percent(report.difference)}, intervalo de 95% de ${percent(report.interval[0])} a ${percent(report.interval[1])}.`,
