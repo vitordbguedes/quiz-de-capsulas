@@ -69,7 +69,7 @@ export const it: Copy = {
     disliked: "Non mi è piaciuta",
     moved: (capsule, chance) => `Annotato. Ora il punto più alto è ${capsule}, con ${chance}.`,
     kept: (capsule) => `Annotato. ${capsule} è confermata.`,
-    path: "Come ci sei arrivato",
+    path: "Il percorso fin qui",
     pathText: (capsule, from) =>
       `Probabilità che ${capsule} ti piaccia dopo ogni risposta. Prima della prima era ${from}. I numeri sono quelli del sentiero sulla mappa.`,
     changes: "Che cosa cambierebbe il consiglio",

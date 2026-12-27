@@ -1,0 +1,53 @@
+import { describe, expect, it } from "vitest";
+import { readParticipant, summarize } from "../../evaluation/pilot.ts";
+import { capsules } from "../../src/engine/catalog.ts";
+import { runSurvey } from "../../src/engine/engine.ts";
+import { decodeAddress } from "../../src/site/session-url.ts";
+
+const page = "https://exemplo.org/quiz/#";
+const answers = "milk.half_dessert.none_foam.thin_sugar.touch";
+const recommended = capsules[runSurvey(decodeAddress(`#${answers}`).session).current.best].id;
+const link = (first: "sim" | "nao", second: "sim" | "nao") =>
+  `${page}${answers}_prova.${recommended}.${first}_prova.lungo.${second}`;
+
+describe("o leitor do piloto", () => {
+  it("lê a indicada e a de controle em cada link", () => {
+    expect(readParticipant(link("sim", "nao"), "lungo")).toMatchObject({
+      recommended,
+      likedRecommended: true,
+      likedControl: false,
+    });
+  });
+
+  it("descarta quem não fez as duas provas", () => {
+    expect(readParticipant(`${page}${answers}`, "lungo")).toBeNull();
+    expect(readParticipant(`${page}${answers}_prova.${recommended}.sim`, "lungo")).toBeNull();
+  });
+
+  it("aprova quando a diferença fica acima de zero no intervalo inteiro", () => {
+    const links = [
+      ...Array.from({ length: 45 }, () => link("sim", "nao")),
+      ...Array.from({ length: 35 }, () => link("sim", "sim")),
+      ...Array.from({ length: 12 }, () => link("nao", "sim")),
+      ...Array.from({ length: 8 }, () => link("nao", "nao")),
+    ];
+    const report = summarize(links, "lungo");
+    expect(report.people).toBe(100);
+    expect(report.recommended).toBeCloseTo(0.8);
+    expect(report.control).toBeCloseTo(0.47);
+    expect(report.difference).toBeCloseTo(0.33);
+    // Conta à mão: raiz(45 + 12 - 33² / 100) / 100 = 0,0679; vezes 1,96 = 0,133.
+    expect(report.interval[0]).toBeCloseTo(0.197, 2);
+    expect(report.passed).toBe(true);
+  });
+
+  it("reprova um empate e uma lista vazia", () => {
+    const tie = Array.from({ length: 40 }, (_, index) => (index % 2 ? link("sim", "nao") : link("nao", "sim")));
+    expect(summarize(tie, "lungo").passed).toBe(false);
+    expect(summarize([], "lungo").passed).toBe(false);
+  });
+
+  it("recusa uma cápsula de controle que não existe", () => {
+    expect(() => summarize([], "inexistente")).toThrow("Cápsula desconhecida");
+  });
+});

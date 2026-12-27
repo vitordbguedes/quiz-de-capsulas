@@ -28,42 +28,104 @@ export function coverage(chosen: readonly number[], demand: ArrayLike<number>, a
   return total;
 }
 
+/** Acima deste número de combinações, a busca completa deixa de ser instantânea no navegador. */
+const EXHAUSTIVE_LIMIT = 15_000;
+
 /**
  * Escolhe o conjunto que mais cobre a demanda.
  *
  * A mesma função monta o trio de prova de uma pessoa e a prateleira de uma loja: muda a demanda,
  * que num caso é a dúvida sobre uma pessoa e no outro é a soma de muitas.
  *
- * Primeiro entra sempre a cápsula que mais acrescenta; depois, trocas uma a uma enquanto houver
- * ganho. docs/avaliacao.md compara o resultado com a busca exaustiva.
+ * Quando as combinações são poucas (até quatro lugares), testa todas. Acima disso, põe sempre a
+ * cápsula que mais acrescenta e depois faz trocas enquanto houver ganho. docs/avaliacao.md mede a
+ * distância entre os dois jeitos.
  */
 export function chooseAssortment(
   demand: ArrayLike<number>,
   affinity: AffinityMatrix,
   { size, allowed, locked = [] }: AssortmentRequest,
 ): Assortment {
-  const candidates = affinity.map((_, c) => c).filter((c) => allowed[c]);
-  const target = Math.min(size, candidates.length);
-  const chosen = locked.slice(0, target);
-  const covered = new Float64Array(demand.length);
-  for (const c of chosen) absorb(covered, affinity[c]);
+  const candidates = affinity.map((_, c) => c).filter((c) => allowed[c] && !locked.includes(c));
+  const fixed = locked.slice(0, size);
+  const free = Math.min(size - fixed.length, candidates.length);
+  return combinations(candidates.length, free) <= EXHAUSTIVE_LIMIT
+    ? searchAll(demand, affinity, candidates, fixed, free)
+    : searchGreedy(demand, affinity, candidates, fixed, free);
+}
 
-  while (chosen.length < target) {
-    let best = -1;
-    let bestGain = -1;
-    for (const c of candidates) {
-      if (chosen.includes(c)) continue;
-      const gain = marginalGain(affinity[c], covered, demand);
-      if (gain > bestGain) {
-        best = c;
-        bestGain = gain;
-      }
+function combinations(total: number, picked: number): number {
+  let count = 1;
+  for (let i = 1; i <= picked; i++) count = (count * (total - picked + i)) / i;
+  return count;
+}
+
+export function searchAll(
+  demand: ArrayLike<number>,
+  affinity: AffinityMatrix,
+  candidates: readonly number[],
+  fixed: readonly number[],
+  free: number,
+): Assortment {
+  let best: Assortment = { chosen: fixed, coverage: coverage(fixed, demand, affinity) };
+  const start = new Float64Array(demand.length);
+  for (const c of fixed) absorb(start, affinity[c]);
+
+  const extend = (chosen: readonly number[], covered: Float64Array, from: number) => {
+    const missing = free - (chosen.length - fixed.length);
+    if (missing === 0) {
+      let total = 0;
+      for (let f = 0; f < demand.length; f++) total += demand[f] * covered[f];
+      if (total > best.coverage + 1e-12 || best.chosen.length < chosen.length) best = { chosen, coverage: total };
+      return;
     }
-    chosen.push(best);
-    absorb(covered, affinity[best]);
-  }
+    for (let i = from; i <= candidates.length - missing; i++) {
+      const next = covered.slice();
+      absorb(next, affinity[candidates[i]]);
+      extend([...chosen, candidates[i]], next, i + 1);
+    }
+  };
+  extend(fixed, start, 0);
+  return { ...best, chosen: [...fixed, ...byContribution(best.chosen.slice(fixed.length), start, demand, affinity)] };
+}
 
-  return improveBySwaps(chosen, locked.length, candidates, demand, affinity);
+/** Ordena as escolhidas por quanto cada uma acrescenta: a lista começa pela que mais importa. */
+function byContribution(
+  chosen: readonly number[],
+  start: Float64Array,
+  demand: ArrayLike<number>,
+  affinity: AffinityMatrix,
+): number[] {
+  const covered = start.slice();
+  const waiting = [...chosen];
+  const ordered: number[] = [];
+  while (waiting.length > 0) {
+    const gains = waiting.map((c) => marginalGain(affinity[c], covered, demand));
+    const [next] = waiting.splice(gains.indexOf(Math.max(...gains)), 1);
+    absorb(covered, affinity[next]);
+    ordered.push(next);
+  }
+  return ordered;
+}
+
+export function searchGreedy(
+  demand: ArrayLike<number>,
+  affinity: AffinityMatrix,
+  candidates: readonly number[],
+  fixed: readonly number[],
+  free: number,
+): Assortment {
+  const chosen = [...fixed];
+  const covered = new Float64Array(demand.length);
+  for (const c of fixed) absorb(covered, affinity[c]);
+  while (chosen.length < fixed.length + free) {
+    const waiting = candidates.filter((c) => !chosen.includes(c));
+    const gains = waiting.map((c) => marginalGain(affinity[c], covered, demand));
+    const next = waiting[gains.indexOf(Math.max(...gains))];
+    chosen.push(next);
+    absorb(covered, affinity[next]);
+  }
+  return improveBySwaps(chosen, fixed.length, candidates, demand, affinity);
 }
 
 /** Quanto a cápsula acrescenta ao que já está coberto. */
