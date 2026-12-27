@@ -1,0 +1,47 @@
+{
+  "name": "quiz-de-capsulas",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Teste adaptativo que indica cápsulas de café e mostra a conta: mapa de sabor, motor determinístico e avaliação reproduzível.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/prerender.ts",
+    "preview": "vite preview",
+    "typecheck": "tsc -p .",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "map": "node scripts/build-map.ts",
+    "calibrate": "node evaluation/calibrate.ts",
+    "evaluate": "node evaluation/evaluate.ts",
+    "paths": "node evaluation/paths.ts",
+    "check": "npm run typecheck && npm run lint && npm test && npm run build"
+  },
+  "dependencies": {
+    "d3-contour": "^4.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@biomejs/biome": "^2.6.12",
+    "@fontsource-variable/bitter": "^6.0.0",
+    "@playwright/test": "^1.66.1",
+    "@types/d3-contour": "^3.0.6",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "fast-check": "^5.0.1",
+    "sharp": "^0.35.6",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

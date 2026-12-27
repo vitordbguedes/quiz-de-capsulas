@@ -1,0 +1,124 @@
+{
+  "questions": [
+    {
+      "id": "order",
+      "options": [
+        { "id": "espresso",        "target": { "intensity": 8.5, "milk": 0, "sweetness": 0.5, "foam": 1, "cocoa": 1 } },
+        { "id": "cortado",         "target": { "intensity": 6, "milk": 3, "sweetness": 1.5, "foam": 1, "cocoa": 1 } },
+        { "id": "cappuccino",      "target": { "intensity": 4, "milk": 6.5, "sweetness": 4, "foam": 8, "cocoa": 1.5 } },
+        { "id": "hot-chocolate",   "target": { "intensity": 0.5, "milk": 8, "sweetness": 8, "foam": 4, "cocoa": 9.5 } }
+      ]
+    },
+    {
+      "id": "sugar",
+      "options": [
+        { "id": "none",            "target": { "sweetness": 0 } },
+        { "id": "touch",           "target": { "sweetness": 2.5 } },
+        { "id": "sweet",           "target": { "sweetness": 6 } },
+        { "id": "dessert",         "target": { "sweetness": 9 } }
+      ]
+    },
+    {
+      "id": "milk",
+      "options": [
+        { "id": "none",            "target": { "milk": 0 } },
+        { "id": "drop",            "target": { "milk": 3 } },
+        { "id": "half",            "target": { "milk": 6 } },
+        { "id": "mostly",          "target": { "milk": 8.5 } }
+      ]
+    },
+    {
+      "id": "strength",
+      "options": [
+        { "id": "light",           "target": { "intensity": 2 } },
+        { "id": "medium",          "target": { "intensity": 4.5 } },
+        { "id": "strong",          "target": { "intensity": 7 } },
+        { "id": "max",             "target": { "intensity": 9.5 } }
+      ]
+    },
+    {
+      "id": "bitter",
+      "options": [
+        { "id": "spoils",          "target": { "bitterness": 1 } },
+        { "id": "little",          "target": { "bitterness": 3.5 } },
+        { "id": "part",            "target": { "bitterness": 6 } },
+        { "id": "best",            "target": { "bitterness": 9 } }
+      ]
+    },
+    {
+      "id": "size",
+      "options": [
+        { "id": "sips",            "target": { "size": 1.5 } },
+        { "id": "cup",             "target": { "size": 5.5 } },
+        { "id": "mug",             "target": { "size": 8 } }
+      ]
+    },
+    {
+      "id": "caffeine",
+      "options": [
+        { "id": "need",            "target": { "caffeine": 8.5 } },
+        { "id": "less",            "target": { "caffeine": 4 } },
+        { "id": "none",            "target": { "caffeine": 0 } }
+      ]
+    },
+    {
+      "id": "dessert",
+      "options": [
+        { "id": "brownie",         "target": { "cocoa": 9, "caramel": 1, "nut": 1, "vanilla": 1, "sweetness": 7 } },
+        { "id": "flan",            "target": { "cocoa": 0.5, "caramel": 9, "nut": 1, "vanilla": 1, "sweetness": 7 } },
+        { "id": "nut-tart",        "target": { "cocoa": 1, "caramel": 1, "nut": 9, "vanilla": 1, "sweetness": 7 } },
+        { "id": "ice-cream",       "target": { "cocoa": 0, "caramel": 1, "nut": 1, "vanilla": 9, "sweetness": 7 } },
+        { "id": "none",            "target": { "cocoa": 1, "caramel": 1, "nut": 1, "vanilla": 0.3, "sweetness": 0.5 } }
+      ]
+    },
+    {
+      "id": "foam",
+      "options": [
+        { "id": "none",            "target": { "foam": 0.5 } },
+        { "id": "thin",            "target": { "foam": 4 } },
+        { "id": "lots",            "target": { "foam": 8.5 } }
+      ]
+    },
+    {
+      "id": "spice",
+      "options": [
+        { "id": "always",          "target": { "spice": 8.5 } },
+        { "id": "sometimes",       "target": { "spice": 4 } },
+        { "id": "never",           "target": { "spice": 0 } }
+      ]
+    },
+    {
+      "id": "fruit",
+      "options": [
+        { "id": "surprise",        "target": { "fruit": 8 } },
+        { "id": "curious",         "target": { "fruit": 4 } },
+        { "id": "wrong",           "target": { "fruit": 0.5 } }
+      ]
+    },
+    {
+      "id": "hot-day",
+      "options": [
+        { "id": "hot",             "target": { "cold": 0 } },
+        { "id": "iced",            "target": { "cold": 9 } }
+      ]
+    },
+    {
+      "id": "letdown",
+      "options": [
+        { "id": "weak",            "target": { "intensity": 8.5, "bitterness": 6.5, "sweetness": 1.5, "milk": 1.5 } },
+        { "id": "bitter",          "target": { "intensity": 3, "bitterness": 1.5, "sweetness": 5, "milk": 5 } },
+        { "id": "too-sweet",       "target": { "intensity": 6, "bitterness": 4.5, "sweetness": 0.5, "milk": 3 } },
+        { "id": "too-milky",       "target": { "intensity": 6.5, "bitterness": 4.5, "sweetness": 3, "milk": 0 } }
+      ]
+    },
+    {
+      "id": "chocolate",
+      "options": [
+        { "id": "dark",            "target": { "bitterness": 7, "sweetness": 1.5, "nut": 1, "vanilla": 0 } },
+        { "id": "milk",            "target": { "bitterness": 2, "sweetness": 7, "nut": 1, "vanilla": 1 } },
+        { "id": "white",           "target": { "bitterness": 0.5, "sweetness": 8.5, "nut": 0.5, "vanilla": 5 } },
+        { "id": "hazelnut",        "target": { "bitterness": 2, "sweetness": 6, "nut": 9, "vanilla": 1 } }
+      ]
+    }
+  ]
+}
