@@ -58,9 +58,10 @@ export const it: Copy = {
     preparing: "Preparazione…",
     more: "Rispondi a un'altra",
     moreText: (points, stopped) =>
-      stopped
-        ? `La probabilità salirebbe in media di ${points} punti. Per questo il test si è fermato qui.`
-        : `La probabilità salirebbe in media di ${points} punti.`,
+      (points
+        ? `La probabilità salirebbe in media di ${points} punti.`
+        : "Un'altra risposta non cambierebbe la probabilità.") +
+      (stopped ? " Per questo il test si è fermato qui." : ""),
     trio: "Assaggiane tre prima di comprare la scatola",
     trioText: (chance) =>
       `${chance} di probabilità che almeno una ti piaccia. La seconda e la terza coprono ciò che la prima lascia fuori, per questo non sono le più simili a lei.`,

@@ -73,7 +73,7 @@ test("o botão Voltar do navegador desfaz a última resposta", async ({ page }) 
 test("dá para responder só com o teclado", async ({ page, isMobile }) => {
   test.skip(isMobile, "Celular não tem teclado físico");
   await page.goto("./");
-  await expect(page.locator(".map canvas")).toBeVisible();
+  await expect(page.locator(".bench-map canvas")).toBeVisible();
   for (let i = 0; i < 9 && !(await page.locator(".result h2").isVisible()); i++) {
     await page.keyboard.press("1");
     await page.waitForTimeout(60);

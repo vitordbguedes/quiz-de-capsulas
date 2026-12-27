@@ -58,9 +58,9 @@ export const en: Copy = {
     preparing: "Preparing…",
     more: "Answer one more",
     moreText: (points, stopped) =>
-      stopped
-        ? `It would raise the chance by ${points} points on average. That is why the test stopped here.`
-        : `It would raise the chance by ${points} points on average.`,
+      (points
+        ? `It would raise the chance by ${points} points on average.`
+        : "One more answer would not change the chance.") + (stopped ? " That is why the test stopped here." : ""),
     trio: "Taste three before you buy the box",
     trioText: (chance) =>
       `${chance} chance that you will like at least one. The second and third cover what the first one misses, which is why they are not the closest matches to it.`,
