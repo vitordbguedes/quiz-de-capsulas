@@ -24,12 +24,12 @@ The result is drawn as a topographic chart: the height of each point is the chan
 
 There is no language model at work. The engine is statistics, runs in the browser and always gives the same result for the same answers.
 
-| Decision | Rule |
-|---|---|
-| What to ask | The question that removes the most doubt on average. The order changes from person to person. |
-| What to recommend | The capsule with the highest chance of being liked, which is not always the most likely favourite. |
-| When to stop | When the best remaining question would raise that chance by less than 2 points. |
-| What is not negotiable | Milk and caffeine are restrictions. If you leave milk out, you never get a capsule with milk. |
+| Decision               | Rule                                                                                               |
+| ---------------------- | -------------------------------------------------------------------------------------------------- |
+| What to ask            | The question that removes the most doubt on average. The order changes from person to person.      |
+| What to recommend      | The capsule with the highest chance of being liked, which is not always the most likely favourite. |
+| When to stop           | When the best remaining question would raise that chance by less than 2 points.                    |
+| What is not negotiable | Milk and caffeine are restrictions. If you leave milk out, you never get a capsule with milk.      |
 
 The maths is in [docs/arquitetura.md](docs/arquitetura.md) and the reason for each choice in [docs/decisoes](docs/decisoes), both in Portuguese.
 
@@ -37,14 +37,14 @@ The maths is in [docs/arquitetura.md](docs/arquitetura.md) and the reason for ea
 
 There is no data from real people yet. I measured the engine on 20,000 simulated people who disagree with it on purpose. "Like" means being among the person's 5 favourite capsules out of 25.
 
-| Measure | Result | For comparison |
-|---|---|---|
-| Like the recommended capsule | 88.3% | 20% at random, 42.1% giving everyone the same one |
-| Like at least one of the three | 98.1% | |
-| Questions until the recommendation | 5.3 on average | 7 in a fixed order to reach 80%, against 3 chosen by the engine |
-| New version, on the 12 capsules of the old one | 89.3% with 4.5 questions | 76.8% with 7 questions in the old version |
-| Second recommendation after a miss | 60.3% | 47.5% without listening to the person |
-| With 30% of the answers picked at random | 68.1% | |
+| Measure                                        | Result                   | For comparison                                                  |
+| ---------------------------------------------- | ------------------------ | --------------------------------------------------------------- |
+| Like the recommended capsule                   | 88.3%                    | 20% at random, 42.1% giving everyone the same one               |
+| Like at least one of the three                 | 98.1%                    |                                                                 |
+| Questions until the recommendation             | 5.3 on average           | 7 in a fixed order to reach 80%, against 3 chosen by the engine |
+| New version, on the 12 capsules of the old one | 89.3% with 4.5 questions | 76.8% with 7 questions in the old version                       |
+| Second recommendation after a miss             | 60.3%                    | 47.5% without listening to the person                           |
+| With 30% of the answers picked at random       | 68.1%                    |                                                                 |
 
 These numbers compare versions of the engine. They do not promise results in a store.
 

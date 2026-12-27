@@ -66,6 +66,7 @@ export const it: Copy = {
     trioText: (chance) =>
       `${chance} di probabilità che almeno una ti piaccia. La seconda e la terza coprono ciò che la prima lascia fuori, per questo non sono le più simili a lei.`,
     tasted: "Le hai già provate? Dillo e il consiglio si adatta.",
+    control: "Capsula di confronto di questo test pilota.",
     liked: "Mi è piaciuta",
     disliked: "Non mi è piaciuta",
     moved: (capsule, chance) => `Annotato. Ora il punto più alto è ${capsule}, con ${chance}.`,

@@ -9,11 +9,11 @@ const page = "https://exemplo.org/quiz/#";
 const answers = "milk.half_dessert.none_foam.thin_sugar.touch";
 const recommended = capsules[runSurvey(decodeAddress(`#${answers}`).session).current.best].id;
 const link = (first: "sim" | "nao", second: "sim" | "nao") =>
-  `${page}${answers}_prova.${recommended}.${first}_prova.lungo.${second}`;
+  `${page}controle.lungo_${answers}_prova.${recommended}.${first}_prova.lungo.${second}`;
 
 describe("o leitor do piloto", () => {
-  it("lê a indicada e a de controle em cada link", () => {
-    expect(readParticipant(link("sim", "nao"), "lungo")).toMatchObject({
+  it("lê a indicada e a de comparação em cada link", () => {
+    expect(readParticipant(link("sim", "nao"))).toMatchObject({
       recommended,
       likedRecommended: true,
       likedControl: false,
@@ -21,8 +21,13 @@ describe("o leitor do piloto", () => {
   });
 
   it("descarta quem não fez as duas provas", () => {
-    expect(readParticipant(`${page}${answers}`, "lungo")).toBeNull();
-    expect(readParticipant(`${page}${answers}_prova.${recommended}.sim`, "lungo")).toBeNull();
+    expect(readParticipant(`${page}controle.lungo_${answers}`)).toBeNull();
+    expect(readParticipant(`${page}controle.lungo_${answers}_prova.${recommended}.sim`)).toBeNull();
+    expect(readParticipant(`${page}${answers}_prova.${recommended}.sim_prova.lungo.nao`)).toBeNull();
+  });
+
+  it("descarta quem recebeu como indicada a própria cápsula de comparação", () => {
+    expect(readParticipant(`${page}controle.${recommended}_${answers}_prova.${recommended}.sim`)).toBeNull();
   });
 
   it("aprova quando a diferença fica acima de zero no intervalo inteiro", () => {
@@ -32,7 +37,7 @@ describe("o leitor do piloto", () => {
       ...Array.from({ length: 12 }, () => link("nao", "sim")),
       ...Array.from({ length: 8 }, () => link("nao", "nao")),
     ];
-    const report = summarize(links, "lungo");
+    const report = summarize(links);
     expect(report.people).toBe(100);
     expect(report.recommended).toBeCloseTo(0.8);
     expect(report.control).toBeCloseTo(0.47);
@@ -44,12 +49,8 @@ describe("o leitor do piloto", () => {
 
   it("reprova um empate e uma lista vazia", () => {
     const tie = Array.from({ length: 40 }, (_, index) => (index % 2 ? link("sim", "nao") : link("nao", "sim")));
-    expect(summarize(tie, "lungo").passed).toBe(false);
-    expect(summarize([], "lungo").passed).toBe(false);
-  });
-
-  it("recusa uma cápsula de controle que não existe", () => {
-    expect(() => summarize([], "inexistente")).toThrow("Cápsula desconhecida");
+    expect(summarize(tie).passed).toBe(false);
+    expect(summarize([]).passed).toBe(false);
   });
 
   /** Repete o piloto muitas vezes com gosto sorteado e conta quantos passam na regra. */

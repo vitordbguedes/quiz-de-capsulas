@@ -1,0 +1,53 @@
+{
+  "slug": "quiz-de-capsulas",
+  "nome": "Quiz de Cápsulas",
+  "estado": "prototipo",
+  "periodo": "2026",
+  "frase": {
+    "pt": "Indica a cápsula de café com mais chance de agradar em 3 a 8 perguntas, mostra a conta e monta a prateleira da loja com as mesmas respostas.",
+    "en": "Recommends the coffee capsule you are most likely to enjoy in 3 to 8 questions, shows the maths and builds the store shelf from the same answers.",
+    "es": "Recomienda la cápsula de café con más probabilidad de gustarte en 3 a 8 preguntas, muestra la cuenta y arma el estante de la tienda con las mismas respuestas.",
+    "it": "Consiglia la capsula di caffè che ha più probabilità di piacerti in 3-8 domande, mostra il calcolo e compone lo scaffale del negozio con le stesse risposte.",
+    "fr": "Recommande la capsule de café la plus susceptible de vous plaire en 3 à 8 questions, montre le calcul et compose le rayon du magasin avec les mêmes réponses."
+  },
+  "site": "https://vitordbguedes.github.io/quiz-de-capsulas/",
+  "repo": "https://github.com/vitordbguedes/quiz-de-capsulas",
+  "repo_publico": true,
+  "dados": "simulados",
+  "numeros": [
+    {
+      "valor": "88%",
+      "rotulo": {
+        "pt": "das pessoas simuladas gostam da cápsula indicada; num sorteio seriam 20%",
+        "en": "of the simulated people like the recommended capsule; at random it would be 20%",
+        "es": "de las personas simuladas disfrutan la cápsula recomendada; al azar sería el 20 %",
+        "it": "delle persone simulate apprezza la capsula consigliata; a caso sarebbe il 20%",
+        "fr": "des personnes simulées aiment la capsule recommandée ; au hasard, ce serait 20 %"
+      },
+      "fonte": "data/evaluation.json, headline.liked: 20 mil pessoas simuladas, semente fixa"
+    },
+    {
+      "valor": "5,3",
+      "rotulo": {
+        "pt": "perguntas em média até a indicação",
+        "en": "questions on average before the recommendation",
+        "es": "preguntas de media hasta la recomendación",
+        "it": "domande in media prima del consiglio",
+        "fr": "questions en moyenne avant la recommandation"
+      },
+      "fonte": "data/evaluation.json, length.mean"
+    },
+    {
+      "valor": "98% x 87%",
+      "rotulo": {
+        "pt": "do público simulado de um mercado encontra algo de que gosta com 6 cápsulas que se completam, contra as 6 mais votadas",
+        "en": "of a simulated grocery audience finds something they like with 6 complementary capsules, against the 6 most voted",
+        "es": "del público simulado de un mercado encuentra algo que le gusta con 6 cápsulas que se complementan, frente a las 6 más votadas",
+        "it": "del pubblico simulato di un minimarket trova qualcosa che gli piace con 6 capsule complementari, contro le 6 più votate",
+        "fr": "du public simulé d'une épicerie trouve quelque chose à son goût avec 6 capsules complémentaires, contre les 6 plus votées"
+      },
+      "fonte": "data/shelf.json, público market, 6 lugares: 97,8% contra 87,4%"
+    }
+  ],
+  "stack": ["TypeScript", "React", "Vite", "Canvas", "Vitest", "Playwright"]
+}
