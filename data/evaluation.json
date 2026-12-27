@@ -1,0 +1,439 @@
+{
+ "seed": 20261227,
+ "people": 20000,
+ "curvePeople": 6000,
+ "shelfPeople": 4000,
+ "liked": 5,
+ "headline": {
+  "liked": 0.8834,
+  "trioLiked": 0.9809,
+  "favorite": 0.4435,
+  "randomLiked": 0.2,
+  "crowdPleaser": {
+   "capsule": "lungo",
+   "liked": 0.421
+  }
+ },
+ "length": {
+  "mean": 5.29,
+  "shares": [
+   0,
+   0,
+   0,
+   0.045,
+   0.3201,
+   0.2695,
+   0.1466,
+   0.0987,
+   0.1201
+  ]
+ },
+ "curve": {
+  "adaptive": [
+   0.3592,
+   0.6948,
+   0.7538,
+   0.8118,
+   0.8475,
+   0.856,
+   0.8728,
+   0.881,
+   0.8863,
+   0.887,
+   0.8907,
+   0.8932,
+   0.8907,
+   0.8917,
+   0.8918
+  ],
+  "fixed": [
+   0.3592,
+   0.6538,
+   0.6548,
+   0.7168,
+   0.766,
+   0.783,
+   0.788,
+   0.8183,
+   0.8678,
+   0.8657,
+   0.8835,
+   0.8892,
+   0.891,
+   0.8915,
+   0.8918
+  ],
+  "random": [
+   0.3592,
+   0.5325,
+   0.6062,
+   0.6565,
+   0.6925,
+   0.7292,
+   0.7568,
+   0.7827,
+   0.7983,
+   0.8247,
+   0.8387,
+   0.8462,
+   0.8638,
+   0.8812,
+   0.8918
+  ]
+ },
+ "reliability": [
+  {
+   "people": 414,
+   "shown": 0.4604,
+   "observed": 0.6763
+  },
+  {
+   "people": 2020,
+   "shown": 0.5584,
+   "observed": 0.805
+  },
+  {
+   "people": 2029,
+   "shown": 0.6534,
+   "observed": 0.8241
+  },
+  {
+   "people": 8398,
+   "shown": 0.7608,
+   "observed": 0.9044
+  },
+  {
+   "people": 5959,
+   "shown": 0.8439,
+   "observed": 0.9107
+  },
+  {
+   "people": 1104,
+   "shown": 0.9358,
+   "observed": 0.9275
+  }
+ ],
+ "exposure": [
+  {
+   "capsule": "ristretto",
+   "recommended": 0.0112,
+   "favorite": 0.0447
+  },
+  {
+   "capsule": "espresso",
+   "recommended": 0.1515,
+   "favorite": 0.0927
+  },
+  {
+   "capsule": "dark-espresso",
+   "recommended": 0.0307,
+   "favorite": 0.0289
+  },
+  {
+   "capsule": "light-espresso",
+   "recommended": 0.0403,
+   "favorite": 0.0465
+  },
+  {
+   "capsule": "lungo",
+   "recommended": 0.0312,
+   "favorite": 0.0562
+  },
+  {
+   "capsule": "house",
+   "recommended": 0.1602,
+   "favorite": 0.1293
+  },
+  {
+   "capsule": "mild",
+   "recommended": 0.0144,
+   "favorite": 0.0327
+  },
+  {
+   "capsule": "decaf",
+   "recommended": 0.0723,
+   "favorite": 0.0611
+  },
+  {
+   "capsule": "decaf-espresso",
+   "recommended": 0.0174,
+   "favorite": 0.0058
+  },
+  {
+   "capsule": "barley",
+   "recommended": 0.0036,
+   "favorite": 0.0225
+  },
+  {
+   "capsule": "iced-coffee",
+   "recommended": 0.0371,
+   "favorite": 0.0321
+  },
+  {
+   "capsule": "cortado",
+   "recommended": 0.0191,
+   "favorite": 0.0349
+  },
+  {
+   "capsule": "flat-white",
+   "recommended": 0.0717,
+   "favorite": 0.0648
+  },
+  {
+   "capsule": "cappuccino",
+   "recommended": 0.0355,
+   "favorite": 0.0547
+  },
+  {
+   "capsule": "latte",
+   "recommended": 0.071,
+   "favorite": 0.0706
+  },
+  {
+   "capsule": "latte-macchiato",
+   "recommended": 0.0169,
+   "favorite": 0.0111
+  },
+  {
+   "capsule": "cinnamon",
+   "recommended": 0.0164,
+   "favorite": 0.0278
+  },
+  {
+   "capsule": "mocha",
+   "recommended": 0.0323,
+   "favorite": 0.0365
+  },
+  {
+   "capsule": "caramel",
+   "recommended": 0.0302,
+   "favorite": 0.0339
+  },
+  {
+   "capsule": "vanilla",
+   "recommended": 0.0343,
+   "favorite": 0.0394
+  },
+  {
+   "capsule": "hazelnut",
+   "recommended": 0.014,
+   "favorite": 0.0112
+  },
+  {
+   "capsule": "pistachio",
+   "recommended": 0.0338,
+   "favorite": 0.0313
+  },
+  {
+   "capsule": "dulce-de-leche",
+   "recommended": 0.0159,
+   "favorite": 0.0083
+  },
+  {
+   "capsule": "chai",
+   "recommended": 0.029,
+   "favorite": 0.0162
+  },
+  {
+   "capsule": "hot-chocolate",
+   "recommended": 0.01,
+   "favorite": 0.007
+  }
+ ],
+ "distraction": [
+  {
+   "lapse": 0,
+   "liked": 0.9473,
+   "questions": 5.14
+  },
+  {
+   "lapse": 0.1,
+   "liked": 0.8598,
+   "questions": 5.26
+  },
+  {
+   "lapse": 0.2,
+   "liked": 0.7735,
+   "questions": 5.34
+  },
+  {
+   "lapse": 0.3,
+   "liked": 0.681,
+   "questions": 5.39
+  },
+  {
+   "lapse": 0.4,
+   "liked": 0.6092,
+   "questions": 5.43
+  },
+  {
+   "lapse": 0.5,
+   "liked": 0.5305,
+   "questions": 5.41
+  }
+ ],
+ "previous": {
+  "capsules": 12,
+  "before": {
+   "liked": 0.7675,
+   "questions": 7
+  },
+  "after": {
+   "liked": 0.8932,
+   "questions": 4.46
+  },
+  "random": 0.25
+ },
+ "shelf": [
+  {
+   "size": 1,
+   "complementary": 0.4088,
+   "bestSellers": 0.3937,
+   "random": 0.2001
+  },
+  {
+   "size": 2,
+   "complementary": 0.72,
+   "bestSellers": 0.5597,
+   "random": 0.362
+  },
+  {
+   "size": 3,
+   "complementary": 0.8073,
+   "bestSellers": 0.802,
+   "random": 0.504
+  },
+  {
+   "size": 4,
+   "complementary": 0.86,
+   "bestSellers": 0.8505,
+   "random": 0.6219
+  },
+  {
+   "size": 5,
+   "complementary": 0.9052,
+   "bestSellers": 0.8692,
+   "random": 0.7072
+  },
+  {
+   "size": 6,
+   "complementary": 0.9785,
+   "bestSellers": 0.87,
+   "random": 0.7711
+  },
+  {
+   "size": 7,
+   "complementary": 0.9905,
+   "bestSellers": 0.9273,
+   "random": 0.8356
+  },
+  {
+   "size": 8,
+   "complementary": 0.993,
+   "bestSellers": 0.9745,
+   "random": 0.8808
+  },
+  {
+   "size": 9,
+   "complementary": 0.9935,
+   "bestSellers": 0.9745,
+   "random": 0.9212
+  },
+  {
+   "size": 10,
+   "complementary": 0.9948,
+   "bestSellers": 0.9748,
+   "random": 0.948
+  },
+  {
+   "size": 11,
+   "complementary": 0.996,
+   "bestSellers": 0.993,
+   "random": 0.9637
+  },
+  {
+   "size": 12,
+   "complementary": 0.9935,
+   "bestSellers": 0.9992,
+   "random": 0.9765
+  },
+  {
+   "size": 13,
+   "complementary": 0.9992,
+   "bestSellers": 0.9992,
+   "random": 0.9841
+  },
+  {
+   "size": 14,
+   "complementary": 0.9992,
+   "bestSellers": 0.9992,
+   "random": 0.9935
+  },
+  {
+   "size": 15,
+   "complementary": 0.9992,
+   "bestSellers": 1,
+   "random": 0.9956
+  },
+  {
+   "size": 16,
+   "complementary": 0.9992,
+   "bestSellers": 1,
+   "random": 0.9975
+  },
+  {
+   "size": 17,
+   "complementary": 1,
+   "bestSellers": 1,
+   "random": 0.9991
+  },
+  {
+   "size": 18,
+   "complementary": 1,
+   "bestSellers": 1,
+   "random": 0.9997
+  },
+  {
+   "size": 19,
+   "complementary": 1,
+   "bestSellers": 1,
+   "random": 0.9997
+  },
+  {
+   "size": 20,
+   "complementary": 1,
+   "bestSellers": 1,
+   "random": 1
+  },
+  {
+   "size": 21,
+   "complementary": 1,
+   "bestSellers": 1,
+   "random": 1
+  },
+  {
+   "size": 22,
+   "complementary": 1,
+   "bestSellers": 1,
+   "random": 1
+  },
+  {
+   "size": 23,
+   "complementary": 1,
+   "bestSellers": 1,
+   "random": 1
+  },
+  {
+   "size": 24,
+   "complementary": 1,
+   "bestSellers": 1,
+   "random": 1
+  },
+  {
+   "size": 25,
+   "complementary": 1,
+   "bestSellers": 1,
+   "random": 1
+  }
+ ]
+}

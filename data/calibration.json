@@ -1,0 +1,6 @@
+{
+  "answerNoise": 2.2,
+  "lapse": 0.12,
+  "tolerance": 7.5,
+  "toleranceShape": 3
+}
