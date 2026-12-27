@@ -648,6 +648,53 @@
     margin-top: 1.75rem;
   }
 
+  /* No celular, cada linha da tabela vira um bloco com os rótulos ao lado dos valores. */
+  .log thead {
+    display: none;
+  }
+
+  .log table,
+  .log tbody,
+  .log tfoot {
+    display: block;
+  }
+
+  .log tr {
+    display: grid;
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    padding: 0.7rem 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .log tfoot tr {
+    display: block;
+    border-top: 2px solid var(--ink);
+  }
+
+  .log td,
+  .log tfoot td {
+    padding: 0;
+    border: 0;
+  }
+
+  .log td[data-label] {
+    display: flex;
+    grid-column: 2;
+    align-items: center;
+    margin-top: 0.15rem;
+  }
+
+  .log td[data-label]::before {
+    flex: none;
+    width: 8.5rem;
+    color: var(--ink-soft);
+    content: attr(data-label);
+  }
+
+  .log td[data-label] span:last-child {
+    margin-left: 0.35rem;
+  }
+
   .shelf-map {
     height: 22rem;
   }
