@@ -15,6 +15,7 @@ try {
   for (const { folder, locale, head, body } of renderPages()) {
     const html = template
       .replace('<html lang="pt-BR">', () => `<html lang="${locale}">`)
+      .replaceAll('"./', folder ? '"../' : '"./')
       .replace("<!--head-->", () => head)
       .replace("<!--app-->", () => body);
     const target = new URL(folder ? `${folder}/` : "", output);

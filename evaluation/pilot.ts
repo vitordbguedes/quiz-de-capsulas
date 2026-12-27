@@ -53,13 +53,17 @@ export function readParticipant(link: string, control: string): Participant | nu
   };
 }
 
+export function summarize(links: readonly string[], control: string): PilotReport {
+  capsuleIndex(control);
+  const participants = links.map((link) => readParticipant(link, control)).filter((item) => item !== null);
+  return { read: links.length, discarded: links.length - participants.length, ...compare(participants) };
+}
+
 /**
  * Compara as duas taxas nas mesmas pessoas. O intervalo é o de Wald para diferença pareada: só quem
  * gostou de uma e não da outra carrega informação sobre a diferença.
  */
-export function summarize(links: readonly string[], control: string): PilotReport {
-  capsuleIndex(control);
-  const participants = links.map((link) => readParticipant(link, control)).filter((item) => item !== null);
+export function compare(participants: readonly Participant[]): Omit<PilotReport, "read" | "discarded"> {
   const people = participants.length;
   const count = (test: (participant: Participant) => boolean) => participants.filter(test).length;
   const onlyRecommended = count((p) => p.likedRecommended && !p.likedControl);
@@ -70,8 +74,6 @@ export function summarize(links: readonly string[], control: string): PilotRepor
     : 0;
   const interval = [difference - Z * spread, difference + Z * spread] as const;
   return {
-    read: links.length,
-    discarded: links.length - people,
     people,
     recommended: people ? count((p) => p.likedRecommended) / people : 0,
     control: people ? count((p) => p.likedControl) / people : 0,

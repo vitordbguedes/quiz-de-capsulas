@@ -1,5 +1,6 @@
 import { languages, useCopy } from "./copy.ts";
-import { pathOf, portfolioUrl, repositoryUrl } from "./links.ts";
+import { rememberLanguage } from "./language.ts";
+import { pathBetween, portfolioUrl, repositoryUrl } from "./links.ts";
 
 const names = { pt: "Português", en: "English", es: "Español", it: "Italiano", fr: "Français" };
 
@@ -21,8 +22,9 @@ export function Header() {
             aria-label={copy.header.language}
             defaultValue={copy.lang}
             onChange={(event) => {
+              rememberLanguage(event.target.value);
               // O fragmento guarda as respostas: trocar de idioma não reinicia o teste.
-              location.assign(`${pathOf(event.target.value)}${location.hash}`);
+              location.assign(`${pathBetween(copy.lang, event.target.value)}${location.hash}`);
             }}
           >
             {languages.map((language) => (
