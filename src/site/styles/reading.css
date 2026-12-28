@@ -607,10 +607,6 @@
 }
 
 .bottom {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 1rem 3rem;
   max-width: 88rem;
   margin: clamp(3rem, 6vw, 5rem) auto 0;
   padding: 1.5rem var(--edge) 2.5rem;

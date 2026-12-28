@@ -169,19 +169,16 @@ a:hover {
 
 .top-name {
   display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
   min-width: 0;
   white-space: nowrap;
 }
 
-.top-name a {
-  font-weight: 700;
-}
-
-.top-name span {
+.top-name > span {
   overflow: hidden;
-  margin-left: 0.75rem;
-  padding-left: 0.75rem;
-  border-left: 1px solid var(--line);
+  min-width: 0;
+  font-weight: 700;
   text-overflow: ellipsis;
 }
 
@@ -234,9 +231,15 @@ a:hover {
     font-size: 0.875rem;
   }
 
-  .top-name span {
-    margin-left: 0.5rem;
-    padding-left: 0.5rem;
+  .top-name {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    line-height: 1.15;
+  }
+
+  .top-name > span {
+    max-width: 100%;
   }
 
   .top-tools {

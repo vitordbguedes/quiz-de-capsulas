@@ -1,7 +1,8 @@
 import results from "../../../data/evaluation.json" with { type: "json" };
 import { distortion } from "../../map/layout.ts";
 import { formatPercent, useCopy } from "../copy.ts";
-import { documentUrl, portfolioUrl, repositoryUrl } from "../links.ts";
+import { documentUrl, repositoryUrl } from "../links.ts";
+import { Seal } from "../Signature.tsx";
 
 export function Limits() {
   const copy = useCopy();
@@ -76,13 +77,11 @@ export function ProjectSheet() {
 }
 
 export function Footer() {
-  const { footer, lang } = useCopy();
+  const { footer } = useCopy();
   return (
     <footer className="bottom">
       <p>{footer.signature}</p>
-      <p>
-        <a href={portfolioUrl(lang)}>{footer.back}</a>
-      </p>
+      <Seal />
     </footer>
   );
 }
