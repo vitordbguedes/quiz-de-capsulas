@@ -20,7 +20,9 @@ export function Legend({ mark }: Props) {
         <span>{formatPercent(copy, 0.1)}</span>
         <span>{formatPercent(copy, 0.95)}</span>
       </div>
-      <p>{copy.map.legend}</p>
+      <p>
+        {copy.map.legend} <span className="legend-turn">{copy.map.turn}</span>
+      </p>
     </div>
   );
 }

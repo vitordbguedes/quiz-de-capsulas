@@ -42,9 +42,11 @@ export function Shelf() {
   const many = slotsFor(audience.sizes, "popular");
 
   return (
-    <section className="section shelf">
-      <h2>{copy.shelf.title}</h2>
-      <p className="lead">{copy.shelf.intro}</p>
+    <section className="section shelf" id="prateleira">
+      <header>
+        <h2>{copy.shelf.title}</h2>
+        <p>{copy.shelf.intro}</p>
+      </header>
 
       <div className="shelf-controls">
         <fieldset>

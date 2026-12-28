@@ -4,7 +4,7 @@ import { type Belief, uniformBelief, update } from "./belief.ts";
 import { type Calibration, defaultCalibration } from "./calibration.ts";
 import { capsuleIndex, capsules, profileValue } from "./catalog.ts";
 import { type QuestionValue, valueQuestions } from "./questioning.ts";
-import { buildLikelihoods, type LikelihoodTable, questionIndex, questions } from "./questions.ts";
+import { buildLikelihoods, type LikelihoodTable, optionIndex, questionIndex, questions } from "./questions.ts";
 
 export interface Engine {
   readonly calibration: Calibration;
@@ -125,12 +125,6 @@ function shouldStop(askedCount: number, remaining: readonly QuestionValue[]): bo
   if (remaining.length === 0 || askedCount >= stopping.maximum) return true;
   if (askedCount < stopping.minimum) return false;
   return remaining.every((value) => value.decision < stopping.worthwhileGain);
-}
-
-function optionIndex(question: number, option: string): number {
-  const index = questions[question].options.findIndex((candidate) => candidate.id === option);
-  if (index < 0) throw new Error(`Opção desconhecida em ${questions[question].id}: ${option}`);
-  return index;
 }
 
 /**

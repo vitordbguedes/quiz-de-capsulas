@@ -11,10 +11,10 @@ export function Problem() {
         {problem.body.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
-        <p className="aside">
-          {problem.research} <a href={research}>{problem.source}</a>
-        </p>
       </div>
+      <p className="aside">
+        {problem.research} <a href={research}>{problem.source}</a>
+      </p>
     </section>
   );
 }

@@ -1,25 +1,25 @@
-import {
-  type PointerEvent,
-  type ReactNode,
-  type RefObject,
-  useEffect,
-  useEffectEvent,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from "react";
+import { type PointerEvent, type ReactNode, type RefObject, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Belief } from "../../engine/belief.ts";
 import { capsules } from "../../engine/catalog.ts";
 import { type Point, positions } from "../../map/layout.ts";
 import { drawRelief, toScreen } from "../../map/relief.ts";
 import { heightAt, terrain } from "../../map/terrain.ts";
-import type { Locate, ReliefScene } from "../../scene/relief-scene.ts";
-import { supports3d } from "../../scene/support.ts";
+import type { Locate } from "../../scene/relief-scene.ts";
 import { nameOf, useCopy } from "../copy.ts";
-import { drawMarkers, drawSheetWords, drawStems, drawTrail, type Palette, printSheet, readPalette } from "./drawing.ts";
+import { Motion } from "../motion.ts";
+import { useScene } from "../useScene.ts";
+import {
+  clearCapsule,
+  drawMarkers,
+  drawSheetWords,
+  drawStems,
+  drawTrail,
+  type Palette,
+  printSheet,
+  readPalette,
+} from "./drawing.ts";
 import { drawHeat } from "./heat.ts";
 import { placeLabels } from "./labels.ts";
-import { Motion } from "./motion.ts";
 
 export type View = "relief" | "plan";
 
@@ -76,12 +76,9 @@ export function ReliefMap({
   const tags = useRef<(HTMLSpanElement | null)[]>([]);
   const anchors = useRef<Point[]>([]);
   const palette = useRef<Palette | null>(null);
-  const scene = useRef<ReliefScene | null>(null);
   /** O relevo de onde a animação saiu, para onde vai e o que está na tela agora. */
   const reshaping = useRef({ from: belief, to: belief, ground: terrain(belief), share: 1 });
   const [focused, setFocused] = useState<number | null>(null);
-  /** Quem desenha: a cena 3D, o canvas ou, antes de saber, ninguém. */
-  const [renderer, setRenderer] = useState<"scene" | "canvas" | null>(null);
   const drag = useRef<{ x: number; turn: number } | null>(null);
   const [turning, setTurning] = useState(false);
 
@@ -92,61 +89,6 @@ export function ReliefMap({
       new Motion({ share: 1, tilt: view === "relief" ? 1 : 0, turn: 0, built: 0, landed: 0 }, () => paint.current()),
   );
   const choice = decided.join();
-
-  useLayoutEffect(() => {
-    paint.current = () => {
-      const box = frame.current;
-      const surface = overlay.current;
-      const context = surface?.getContext("2d");
-      if (!box || !surface || !context || box.clientWidth === 0 || renderer === null) return;
-      palette.current ??= readPalette(box);
-      const colors = palette.current;
-      const { clientWidth: width, clientHeight: height } = box;
-      const { share, tilt, turn, built, landed } = motion.values;
-      const shape = reshaping.current;
-      if (shape.share !== share) {
-        shape.ground = terrain(share === 1 ? shape.to : between(shape.from, shape.to, share));
-        shape.share = share;
-      }
-      const { ground } = shape;
-      if (heat?.current) drawHeat(heat.current, ground);
-      fitCanvas(surface, context, width, height);
-
-      let locate: Locate;
-      if (scene.current) {
-        locate = scene.current.draw(
-          { ground, tilt, turn, built, landed, allowed, decided, focused },
-          width,
-          height,
-        );
-      } else {
-        const projection = drawRelief(context, ground, { tilt, width, height }, colors, (sheet) =>
-          drawSheetWords(context, sheet, colors, copy.map),
-        );
-        locate = (point) => toScreen(point, heightAt(ground, point), projection);
-      }
-      const settled = scene.current ? built > 0.98 : true;
-      anchors.current = positions.map((point) => locate(point, 0.5));
-      if (trail.length > 1 && settled) drawTrail(context, trail, (point) => locate(point), colors);
-
-      const byHeight = capsules.map((_, c) => c).filter((c) => allowed[c]);
-      byHeight.sort((a, b) => heights[b] - heights[a]);
-      const guaranteed = focused === null ? featured : [focused, ...featured];
-      const extra = width < NARROW.width ? Math.min(extraLabels, NARROW.extraLabels) : extraLabels;
-      const stems = placeLabels({
-        tags: tags.current,
-        anchors: positions.map((point, c) => locate(point, decided.includes(c) ? 1.5 : 1)),
-        priority: extra === 0 ? guaranteed : [...new Set([...guaranteed, ...byHeight])],
-        limit: settled ? new Set(guaranteed).size + extra : 0,
-        width,
-        height,
-        gap: 10 + 14 * tilt,
-      });
-      drawStems(context, stems, colors);
-      if (!scene.current) drawMarkers(context, { points: anchors.current, allowed, decided, heights, colors });
-    };
-    motion.refresh();
-  });
 
   useEffect(() => {
     const shape = reshaping.current;
@@ -168,61 +110,85 @@ export function ReliefMap({
     if (choice) motion.to("landed", 1, TIME.land);
   }, [choice, motion]);
 
-  const print = useEffectEvent((context: CanvasRenderingContext2D, pixelsPerCell: number) => {
-    if (palette.current) printSheet(context, pixelsPerCell, palette.current, copy.map);
+  const { scene, status } = useScene(
+    frame,
+    model,
+    async (canvas) => {
+      const [{ createReliefScene }] = await Promise.all([
+        import("../../scene/relief-scene.ts"),
+        document.fonts.load("600 40px 'Bitter Variable'"),
+      ]);
+      const colors = readPalette(canvas);
+      return createReliefScene(canvas, colors, (context, pixelsPerCell) =>
+        printSheet(context, pixelsPerCell, colors, copy.map),
+      );
+    },
+    () => motion.refresh(),
+  );
+
+  useLayoutEffect(() => {
+    paint.current = () => {
+      const box = frame.current;
+      const surface = overlay.current;
+      const context = surface?.getContext("2d");
+      if (!box || !surface || !context || box.clientWidth === 0 || status === null) return;
+      palette.current ??= readPalette(box);
+      const colors = palette.current;
+      const { clientWidth: width, clientHeight: height } = box;
+      const { share, tilt, turn, built, landed } = motion.values;
+      const shape = reshaping.current;
+      if (shape.share !== share) {
+        shape.ground = terrain(share === 1 ? shape.to : between(shape.from, shape.to, share));
+        shape.share = share;
+      }
+      const { ground } = shape;
+      if (heat?.current) drawHeat(heat.current, ground);
+      fitCanvas(surface, context, width, height);
+
+      let locate: Locate;
+      if (scene.current) {
+        locate = scene.current.draw({ ground, tilt, turn, built, landed, allowed, decided, focused }, width, height);
+      } else {
+        const projection = drawRelief(context, ground, { tilt, width, height }, colors, (sheet) =>
+          drawSheetWords(context, sheet, colors, copy.map),
+        );
+        locate = (point) => toScreen(point, heightAt(ground, point), projection);
+      }
+      const settled = scene.current ? built > 0.98 : true;
+      anchors.current = positions.map((point) => locate(point, 0.5));
+      if (trail.length > 1 && settled) {
+        drawTrail(context, trail, (point) => locate(point), colors);
+        if (scene.current)
+          for (const c of decided) clearCapsule(context, locate(positions[c]), locate(positions[c], 1.5));
+      }
+
+      const byHeight = capsules.map((_, c) => c).filter((c) => allowed[c]);
+      byHeight.sort((a, b) => heights[b] - heights[a]);
+      const guaranteed = focused === null ? featured : [focused, ...featured];
+      const extra = width < NARROW.width ? Math.min(extraLabels, NARROW.extraLabels) : extraLabels;
+      const stems = placeLabels({
+        tags: tags.current,
+        anchors: positions.map((point, c) => locate(point, decided.includes(c) ? 1.5 : 1)),
+        priority: extra === 0 ? guaranteed : [...new Set([...guaranteed, ...byHeight])],
+        limit: settled ? new Set(guaranteed).size + extra : 0,
+        width,
+        height,
+        gap: 10 + 14 * tilt,
+      });
+      drawStems(context, stems, colors);
+      if (!scene.current) drawMarkers(context, { points: anchors.current, allowed, decided, heights, colors });
+    };
+    motion.refresh();
   });
 
+  // A maquete é montada placa por placa quando a cena fica pronta.
   useEffect(() => {
-    const box = frame.current;
-    const canvas = model.current;
-    if (!box || !canvas) return;
-    let gone = false;
+    if (status === "scene") motion.to("built", 1, TIME.build);
+  }, [status, motion]);
 
-    async function start(box: HTMLDivElement, canvas: HTMLCanvasElement) {
-      palette.current ??= readPalette(box);
-      if (supports3d()) {
-        try {
-          const [{ createReliefScene }] = await Promise.all([
-            import("../../scene/relief-scene.ts"),
-            document.fonts.load("600 40px 'Bitter Variable'"),
-          ]);
-          if (gone) return;
-          scene.current = createReliefScene(canvas, palette.current, print);
-          canvas.addEventListener("webglcontextlost", () => {
-            scene.current = null;
-            setRenderer("canvas");
-          });
-          setRenderer("scene");
-          motion.to("built", 1, TIME.build);
-          return;
-        } catch (error) {
-          console.warn("Sem a cena 3D, o relevo segue em canvas.", error);
-        }
-      }
-      if (!gone) setRenderer("canvas");
-    }
-
-    // A cena só é montada quando o mapa está para aparecer.
-    const near = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        near.disconnect();
-        start(box, canvas);
-      },
-      { rootMargin: "120px" },
-    );
-    near.observe(box);
-    const observer = new ResizeObserver(() => motion.refresh());
-    observer.observe(box);
+  useEffect(() => {
     document.fonts.ready.then(() => motion.refresh());
-    return () => {
-      gone = true;
-      near.disconnect();
-      observer.disconnect();
-      motion.stop();
-      scene.current?.dispose();
-      scene.current = null;
-    };
+    return () => motion.stop();
   }, [motion]);
 
   function focusNearest(event: PointerEvent<HTMLDivElement>) {
@@ -246,7 +212,7 @@ export function ReliefMap({
 
   function grab(event: PointerEvent<HTMLDivElement>) {
     focusNearest(event);
-    if (renderer !== "scene" || view === "plan") return;
+    if (status !== "scene" || view === "plan") return;
     drag.current = { x: event.clientX, turn: motion.values.turn };
     setTurning(true);
     event.currentTarget.setPointerCapture(event.pointerId);
@@ -263,7 +229,7 @@ export function ReliefMap({
       className="map"
       role="img"
       aria-label={label}
-      data-renderer={renderer}
+      data-scene={status === "scene"}
       data-turning={turning}
       onPointerMove={focusNearest}
       onPointerDown={grab}

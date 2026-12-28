@@ -6,13 +6,13 @@ import { columns, rows } from "../../map/terrain.ts";
  */
 const roast: readonly (readonly [height: number, red: number, green: number, blue: number])[] = [
   [0, 18, 20, 15],
-  [0.08, 25, 30, 20],
-  [0.18, 62, 70, 44],
-  [0.28, 132, 120, 70],
-  [0.4, 176, 124, 62],
-  [0.55, 156, 78, 32],
-  [0.72, 84, 36, 15],
-  [0.92, 24, 12, 7],
+  [0.06, 27, 33, 22],
+  [0.13, 78, 88, 54],
+  [0.19, 158, 142, 84],
+  [0.25, 186, 122, 56],
+  [0.32, 150, 72, 28],
+  [0.45, 82, 34, 14],
+  [0.75, 26, 12, 7],
 ];
 
 const STEP = 3;
@@ -37,7 +37,10 @@ export function drawHeat(canvas: HTMLCanvasElement, ground: Float32Array): void 
 }
 
 function heatOf(value: number): readonly [number, number, number] {
-  const above = Math.max(1, roast.findIndex(([level]) => level > value));
+  const above = Math.max(
+    1,
+    roast.findIndex(([level]) => level > value),
+  );
   const next = value >= roast[roast.length - 1][0] ? roast.length - 1 : above;
   const [low, r1, g1, b1] = roast[next - 1];
   const [high, r2, g2, b2] = roast[next];

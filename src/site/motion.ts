@@ -1,4 +1,4 @@
-import { prefersStill } from "../../scene/support.ts";
+import { prefersStill } from "../scene/support.ts";
 
 interface Track {
   readonly from: number;

@@ -1,6 +1,6 @@
 import results from "../../../data/evaluation.json" with { type: "json" };
 import { stopping } from "../../engine/engine.ts";
-import { BarRows } from "../charts/BarRows.tsx";
+import { Crowd } from "../charts/Crowd.tsx";
 import { Curve } from "../charts/Curve.tsx";
 import { PromiseChart } from "../charts/Promise.tsx";
 import { formatNumber, formatPercent, useCopy } from "../copy.ts";
@@ -19,9 +19,26 @@ export function EvidenceSection() {
   const inattentive = distraction[3];
 
   return (
-    <section className="section evidence">
-      <h2>{evidence.title}</h2>
-      <p className="lead">{evidence.intro}</p>
+    <section className="section evidence" id="evidencia">
+      <header>
+        <h2>{evidence.title}</h2>
+        <p>{evidence.intro}</p>
+      </header>
+
+      <figure className="evidence-compare">
+        <figcaption>
+          <h3>{evidence.compare}</h3>
+          <p>{evidence.crowd}</p>
+        </figcaption>
+        <Crowd
+          methods={[
+            { name: evidence.random, value: headline.randomLiked },
+            { name: evidence.same, value: headline.crowdPleaser.liked },
+            { name: evidence.quiz, value: headline.liked, strong: true },
+            { name: evidence.trio, value: headline.trioLiked, strong: true },
+          ]}
+        />
+      </figure>
 
       <figure className="evidence-curve">
         <figcaption>
@@ -46,21 +63,6 @@ export function EvidenceSection() {
         />
       </figure>
 
-      <figure className="evidence-compare">
-        <figcaption>
-          <h3>{evidence.compare}</h3>
-        </figcaption>
-        <BarRows
-          caption={evidence.compare}
-          rows={[
-            { name: evidence.random, value: headline.randomLiked },
-            { name: evidence.same, value: headline.crowdPleaser.liked },
-            { name: evidence.quiz, value: headline.liked, strong: true },
-            { name: evidence.trio, value: headline.trioLiked, strong: true },
-          ]}
-        />
-      </figure>
-
       <figure className="evidence-promise">
         <figcaption>
           <h3>{evidence.promise}</h3>
@@ -70,21 +72,32 @@ export function EvidenceSection() {
       </figure>
 
       <div className="evidence-notes">
-        <h3>{evidence.before}</h3>
-        <p>
-          {evidence.beforeText(
-            percent(previous.before.liked),
-            percent(previous.after.liked),
-            formatNumber(copy, previous.after.questions, 1),
-          )}
-        </p>
-        <h3>{evidence.second}</h3>
-        <p>{evidence.secondText(percent(secondTry.listening), percent(secondTry.ignoring))}</p>
-        <h3>{evidence.attention}</h3>
-        <p>{evidence.attentionText(percent(inattentive.lapse), percent(headline.liked), percent(inattentive.liked))}</p>
-        <p className="aside">
-          {evidence.reproduce} <a href={documentUrl("docs/avaliacao.md")}>{evidence.link}</a>
-        </p>
+        <div>
+          <h3>{evidence.before}</h3>
+          <p>
+            {evidence.beforeText(
+              percent(previous.before.liked),
+              percent(previous.after.liked),
+              formatNumber(copy, previous.after.questions, 1),
+            )}
+          </p>
+        </div>
+        <div>
+          <h3>{evidence.second}</h3>
+          <p>{evidence.secondText(percent(secondTry.listening), percent(secondTry.ignoring))}</p>
+        </div>
+        <div>
+          <h3>{evidence.attention}</h3>
+          <p>
+            {evidence.attentionText(percent(inattentive.lapse), percent(headline.liked), percent(inattentive.liked))}
+          </p>
+        </div>
+      </div>
+      <div className="evidence-method">
+        <p className="aside">{evidence.reproduce}</p>
+        <a className="more" href={documentUrl("docs/avaliacao.md")}>
+          {evidence.link}
+        </a>
       </div>
     </section>
   );

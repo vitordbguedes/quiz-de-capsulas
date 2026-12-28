@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { languages, useCopy } from "./copy.ts";
 import { rememberLanguage } from "./language.ts";
 import { pathBetween, portfolioUrl, repositoryUrl } from "./links.ts";
@@ -5,8 +6,37 @@ import { Mark } from "./Signature.tsx";
 
 const names = { pt: "Português", en: "English", es: "Español", it: "Italiano", fr: "Français" };
 
+/** Os trechos da página, na ordem de leitura. */
+const sections = [
+  ["teste", "test"],
+  ["motor", "engine"],
+  ["evidencia", "evidence"],
+  ["prateleira", "shelf"],
+  ["ficha", "sheet"],
+] as const;
+
+/** O trecho que está no meio da tela. */
+function useReading(): string {
+  const [reading, setReading] = useState<string>(sections[0][0]);
+  useEffect(() => {
+    const seen = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) if (entry.isIntersecting) setReading(entry.target.id);
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    for (const [id] of sections) {
+      const section = document.getElementById(id);
+      if (section) seen.observe(section);
+    }
+    return () => seen.disconnect();
+  }, []);
+  return reading;
+}
+
 export function Header() {
   const copy = useCopy();
+  const reading = useReading();
   return (
     <header className="top night">
       <button type="button" className="top-skip" onClick={() => document.getElementById("teste")?.focus()}>
@@ -19,6 +49,21 @@ export function Header() {
           {copy.header.by}
         </a>
       </div>
+      <nav className="top-sections" aria-label={copy.header.sections.label}>
+        {sections.map(([id, name]) => (
+          <button
+            key={id}
+            type="button"
+            aria-current={id === reading ? "true" : undefined}
+            onClick={() => {
+              // O endereço guarda as respostas, então a navegação interna não pode usar #.
+              document.getElementById(id)?.scrollIntoView();
+            }}
+          >
+            {copy.header.sections[name]}
+          </button>
+        ))}
+      </nav>
       <div className="top-tools">
         <nav className="top-language" aria-label={copy.header.language}>
           {languages.map((language) => (

@@ -6,6 +6,7 @@ import { Header } from "./Header.tsx";
 import { Footer, Limits, NextStep, ProjectSheet } from "./sections/Closing.tsx";
 import { Decision } from "./sections/Decision.tsx";
 import { EvidenceSection } from "./sections/Evidence.tsx";
+import { Metrics } from "./sections/Metrics.tsx";
 import { Problem } from "./sections/Problem.tsx";
 import { Shelf } from "./sections/Shelf.tsx";
 import { useAddress } from "./useAddress.ts";
@@ -19,6 +20,7 @@ export function App({ copy }: { readonly copy: Copy }) {
       <Header />
       <main>
         <Bench state={state} survey={survey} />
+        <Metrics />
         <Problem />
         <Decision address={state.address} />
         <EvidenceSection />

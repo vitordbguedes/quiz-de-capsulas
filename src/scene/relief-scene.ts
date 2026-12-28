@@ -21,8 +21,27 @@ import {
 } from "three";
 import { type Point, positions } from "../map/layout.ts";
 import { type Color, heightColor, shade } from "../map/roast.ts";
-import { CONTOUR_INTERVAL, columns, contourPlates, GROUND, heightAt, levels, type Plate, rows, toCells } from "../map/terrain.ts";
-import { capsuleGeometry, createLights, createRenderer, frame, groundsTexture, LiveGeometry, paint, toColor } from "./props.ts";
+import {
+  CONTOUR_INTERVAL,
+  columns,
+  contourPlates,
+  GROUND,
+  heightAt,
+  levels,
+  type Plate,
+  rows,
+  toCells,
+} from "../map/terrain.ts";
+import {
+  capsuleGeometry,
+  createLights,
+  createRenderer,
+  frame,
+  groundsTexture,
+  LiveGeometry,
+  paint,
+  toColor,
+} from "./props.ts";
 
 /** Quantas células da folha sobe a altura 1. */
 const RISE = 0.44 * columns;
@@ -31,8 +50,8 @@ const SLAB = 4;
 const TURN = (24 * Math.PI) / 180;
 const ELEVATION = (37 * Math.PI) / 180;
 const OVERHEAD = Math.PI / 2 - 0.0001;
-/** Espaço reservado acima da folha: a altura de um cume de 90%. */
-const HEADROOM = RISE * 0.62;
+/** Espaço reservado acima da folha, em altura do relevo. A câmera recua conforme o cume sobe. */
+const HEADROOM = { least: 0.3, above: 0.02 };
 /** De onde caem as placas e as cápsulas na montagem. */
 const DROP = 46;
 const CAPSULE = { height: 5.2, width: 4.4 };
@@ -114,6 +133,7 @@ export function createReliefScene(
   };
 
   let drawnGround: Float32Array | null = null;
+  let summit = 0;
   const matrix = new Matrix4();
   const spot = new Vector3();
   const scale = new Vector3();
@@ -126,6 +146,7 @@ export function createReliefScene(
           plates[index].shape(level);
         });
         drawnGround = state.ground;
+        summit = state.ground.reduce((highest, height) => Math.max(highest, height), 0);
       }
       const inUse = Math.max(1, plates.filter((plate) => plate.filled).length);
       // As placas ocupam a primeira parte da montagem; as cápsulas chegam no fim.
@@ -152,7 +173,8 @@ export function createReliefScene(
       renderer.setSize(width, height, false);
       const elevation = OVERHEAD + (ELEVATION - OVERHEAD) * state.tilt;
       const spin = state.turn * state.tilt;
-      const box = { width: columns * 1.03, depth: rows * 1.03, height: HEADROOM * state.tilt };
+      const headroom = RISE * Math.max(HEADROOM.least, summit * 0.72 + HEADROOM.above);
+      const box = { width: columns * 1.02, depth: rows * 1.02, height: headroom * state.tilt };
       frame(camera, box, { turn: TURN * state.tilt + spin, elevation, spin }, width / height);
       renderer.shadowMap.needsUpdate = true;
       renderer.render(scene, camera);
@@ -257,7 +279,11 @@ class PlateMesh {
     const index = Math.round(level * 100) % 25 === 0;
     const edge = new LineSegments(
       this.#edge.geometry,
-      new LineBasicMaterial({ color: toColor(shade(color, index ? 0.6 : 0.3)), transparent: true, opacity: index ? 0.9 : 0.55 }),
+      new LineBasicMaterial({
+        color: toColor(shade(color, index ? 0.6 : 0.3)),
+        transparent: true,
+        opacity: index ? 0.9 : 0.55,
+      }),
     );
     edge.frustumCulled = false;
     this.group.add(solid, edge);
@@ -276,7 +302,15 @@ class PlateMesh {
     const edge: number[] = [];
     const top = lift(this.#level);
     const base = top - STEP;
-    const push = (x: number, y: number, z: number, n: readonly [number, number, number], u: number, v: number, dark: boolean) => {
+    const push = (
+      x: number,
+      y: number,
+      z: number,
+      n: readonly [number, number, number],
+      u: number,
+      v: number,
+      dark: boolean,
+    ) => {
       position.push(x, y, z);
       normal.push(...n);
       uv.push(u, v);
@@ -285,16 +319,15 @@ class PlateMesh {
 
     for (const plate of level) {
       // O d3 repete o primeiro ponto no fim do anel; o triangulador não quer a repetição.
-      const loops = plate.map((ring) =>
-        ring.slice(0, -1).map(([x, y]) => new Vector2(x - columns / 2, y - rows / 2)),
-      );
+      const loops = plate.map((ring) => ring.slice(0, -1).map(([x, y]) => new Vector2(x - columns / 2, y - rows / 2)));
       const [outline, ...holes] = loops;
       if (!outline || outline.length < 3) continue;
       const points = loops.flat();
       for (const [a, b, c] of ShapeUtils.triangulateShape(outline, holes)) {
         const corners = [points[a], points[b], points[c]];
         const area = ShapeUtils.area(corners);
-        for (const p of area > 0 ? corners.reverse() : corners) push(p.x, top, p.y, [0, 1, 0], p.x / 40, p.y / 40, false);
+        for (const p of area > 0 ? corners.reverse() : corners)
+          push(p.x, top, p.y, [0, 1, 0], p.x / 40, p.y / 40, false);
       }
       for (const loop of loops) {
         const outward = outwardNormals(loop, loop === outline);

@@ -2,17 +2,32 @@
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 0 clamp(1rem, 2.5vw, 2.5rem);
-  max-width: 88rem;
+  max-width: calc(var(--page) + 2 * var(--edge));
   margin: 0 auto;
-  padding: clamp(3.5rem, 8vw, 7rem) var(--edge) 0;
+  padding: clamp(4.5rem, 9vw, 8.5rem) var(--edge) 0;
+}
+
+/* Todo trecho abre do mesmo jeito: título e resumo no centro, o resto na largura da página. */
+.section > header,
+.section > h2 {
+  grid-column: 1 / -1;
+  justify-self: center;
+  max-width: 54rem;
+  text-align: center;
 }
 
 .section h2 {
-  grid-column: 1 / span 8;
-  font-size: clamp(1.875rem, 1.1rem + 2.6vw, 3.25rem);
-  font-weight: 650;
-  line-height: 1.08;
-  letter-spacing: -0.025em;
+  font-size: clamp(2.125rem, 1.1rem + 3.5vw, 4rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.section > header p {
+  max-width: 42rem;
+  margin: 1.5rem auto 0;
+  color: var(--ink-soft);
+  font-size: 1.1875rem;
 }
 
 .section h3 {
@@ -22,73 +37,143 @@
   letter-spacing: -0.01em;
 }
 
-.section .lead {
-  grid-column: 1 / span 7;
-  margin-top: 1.25rem;
-  font-size: 1.1875rem;
-}
-
 .section .aside {
   color: var(--ink-soft);
   font-size: 0.9375rem;
 }
 
-/* Problema */
-.problem {
-  padding-top: clamp(3rem, 6vw, 5rem);
+/* Faixa que ocupa a largura da tela, com o conteúdo alinhado ao da página. */
+.workings,
+.metrics {
+  padding-inline: max(var(--edge), (100vw - var(--page)) / 2);
 }
 
-.problem h2 {
-  grid-column: 1 / span 5;
-}
-
-.problem > div {
-  grid-column: 7 / span 6;
-  font-size: 1.1875rem;
-}
-
-.problem p + p {
-  margin-top: 1rem;
-}
-
-.problem .aside {
-  padding-top: 0.75rem;
+/* Três números, logo abaixo do teste */
+.metrics {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 1rem 3rem;
+  padding-block: 2.25rem 2.5rem;
   border-top: 1px solid var(--line);
 }
 
-/* Decisão */
-.rules {
-  grid-column: 1 / span 4;
-  margin-top: 2.5rem;
+.metrics ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem clamp(1.5rem, 3vw, 3rem);
 }
 
-.rules div + div {
-  margin-top: 1.5rem;
+.metrics b {
+  display: block;
+  font-size: clamp(3rem, 1.5rem + 4vw, 5rem);
+  font-weight: 550;
+  line-height: 1;
+  letter-spacing: -0.05em;
 }
 
-.rules dt {
+.metrics span {
+  display: block;
+  max-width: 20rem;
+  margin-top: 0.6rem;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+/* Problema */
+.problem > div {
+  grid-column: 2 / span 10;
+  margin-top: 2.75rem;
+  font-size: 1.1875rem;
+  columns: 2;
+  column-gap: 3.5rem;
+}
+
+.problem p {
+  break-inside: avoid;
+}
+
+.problem p + p {
+  margin-top: 0;
+}
+
+.problem > .aside {
+  grid-column: 2 / span 10;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+  margin-top: 2rem;
+}
+
+/* Decisão: a conta em camadas e o registro que a comanda. */
+.workings {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 3rem clamp(2rem, 4vw, 4.5rem);
+  margin: 3.5rem calc(50% - 50vw) 0;
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.workings h3 {
+  font-size: 1.5rem;
+}
+
+.workings h3 + p {
+  margin-top: 0.4rem;
+  color: var(--ink-soft);
+}
+
+.engine-model {
+  position: relative;
+  margin-top: 1rem;
+}
+
+.engine-stage {
+  width: 56%;
+  height: 40rem;
+}
+
+/* Sem placa de vídeo ficam só as legendas, que dizem o mesmo em texto. */
+.engine-model[data-scene="none"] .engine-stage {
+  display: none;
+}
+
+.engine-stage canvas,
+.crowd-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.engine-model li {
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--line);
+}
+
+/* Cada legenda fica na altura da bandeja de que fala. */
+.engine-model:not([data-scene="none"]) li {
+  position: absolute;
+  top: var(--floor, 0);
+  left: 58%;
+  width: 42%;
+  padding: 0.5rem 0 0;
+}
+
+.engine-model li b {
+  display: block;
   font-size: 1.125rem;
-  font-weight: 700;
+  line-height: 1.3;
 }
 
-.rules dd {
-  margin-top: 0.2rem;
+.engine-model li span {
+  display: block;
   color: var(--ink-soft);
+  font-size: 0.875rem;
+  line-height: 1.4;
 }
 
-.log {
-  grid-column: 5 / -1;
-  align-self: start;
-  margin-top: 2.5rem;
-  padding: 1.5rem 1.75rem 1.25rem;
-  background: var(--sheet);
-}
-
-.log h3 + p {
-  color: var(--ink-soft);
-}
-
-.log .aside {
+.log .more {
   margin-top: 0.75rem;
 }
 
@@ -118,11 +203,51 @@
 }
 
 .log td:first-child {
-  color: var(--ink-soft);
+  padding: 0.35rem 0.6rem 0.35rem 0;
+}
+
+.log td button {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+
+/* A linha inteira aceita o clique do botão. */
+.log tbody tr {
+  position: relative;
+  transition: background-color 0.2s;
+}
+
+.log td button::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.log tbody tr:hover {
+  background: rgb(236 232 216 / 0.06);
+}
+
+.log tbody tr:hover button {
+  border-color: var(--ink);
+}
+
+.log tr[aria-current] button {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .log td:nth-child(2) {
-  min-width: 14rem;
+  min-width: 13rem;
 }
 
 .log td b {
@@ -131,11 +256,14 @@
 
 .log td:nth-child(n + 4) {
   font-variant-numeric: tabular-nums;
+}
+
+.log td:nth-child(4) {
   white-space: nowrap;
 }
 
 .log-doubt {
-  min-width: 8.5rem;
+  min-width: 7rem;
 }
 
 .log-doubt i {
@@ -143,18 +271,41 @@
   height: 0.7rem;
   margin-right: 0.5rem;
   border-radius: 0 3px 3px 0;
-  background: #7a3f12;
+  background: #b77a45;
 }
 
-.log tfoot td {
+.log tfoot td,
+.log tfoot td:first-child {
+  padding: 0.8rem 0;
   border-top: 2px solid var(--ink);
   color: var(--ink);
+}
+
+.rules {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem clamp(1.5rem, 3vw, 2.75rem);
+  margin-top: 3.5rem;
+}
+
+.rules dt {
+  padding-top: 0.9rem;
+  border-top: 2px solid var(--ink);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.rules dd {
+  margin-top: 0.4rem;
+  color: var(--ink-soft);
+  font-size: 0.9688rem;
 }
 
 /* Evidência */
 .evidence figure,
 .evidence-notes {
-  margin-top: 3rem;
+  margin-top: 4rem;
 }
 
 .evidence figcaption p {
@@ -162,35 +313,91 @@
   color: var(--ink-soft);
 }
 
+.evidence .evidence-compare {
+  grid-column: 1 / -1;
+  margin-top: 3rem;
+}
+
+.evidence-compare figcaption {
+  text-align: center;
+}
+
+.crowd {
+  position: relative;
+  margin-top: 0.5rem;
+}
+
+.crowd-stage {
+  position: absolute;
+  inset: 0;
+}
+
+.crowd ul {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+}
+
+.crowd li {
+  padding: 1.5rem 0.75rem 0;
+  text-align: center;
+}
+
+.crowd[data-scene="true"] li {
+  padding-top: 15.5rem;
+}
+
+.crowd b {
+  display: block;
+  font-size: clamp(2.5rem, 1.5rem + 2.6vw, 4rem);
+  font-weight: 550;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+
+.crowd span {
+  color: var(--ink-soft);
+}
+
+.crowd li[data-strong="true"] span {
+  color: var(--ink);
+  font-weight: 650;
+}
+
 .evidence-curve {
   grid-column: 1 / span 7;
 }
 
-.evidence-compare {
-  grid-column: 9 / -1;
-}
-
 .evidence-promise {
-  grid-column: 1 / span 6;
-}
-
-.evidence-notes {
   grid-column: 8 / -1;
 }
 
-.evidence-notes p {
+.evidence-notes {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.35rem clamp(1.5rem, 3vw, 2.75rem);
+}
+
+.evidence-notes h3 {
+  padding-top: 0.9rem;
+  border-top: 2px solid var(--ink);
+}
+
+.evidence-notes div > p {
   margin-top: 0.35rem;
   color: var(--ink-soft);
 }
 
-.evidence-notes h3:not(:first-child) {
-  margin-top: 1.6rem;
-}
-
-.evidence-notes .aside {
-  margin-top: 1.6rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--line);
+.evidence-method {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 2rem;
+  margin-top: 2rem;
 }
 
 .bars {
@@ -441,6 +648,7 @@
   display: flex;
   grid-column: 1 / -1;
   flex-wrap: wrap;
+  justify-content: center;
   align-items: end;
   gap: 1.25rem 3rem;
   margin-top: 2rem;
@@ -525,16 +733,16 @@
 
 /* Limites e próximo passo */
 .limits dl {
-  grid-column: 4 / -1;
-  margin-top: 2.5rem;
+  grid-column: 2 / span 10;
+  margin-top: 3rem;
   border-bottom: 1px solid var(--line);
 }
 
 .limits dl div {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
   gap: 0 2rem;
-  padding: 1.1rem 0;
+  padding: 1.35rem 0;
   border-top: 1px solid var(--line);
 }
 
@@ -544,25 +752,22 @@
   line-height: 1.35;
 }
 
-.next h2 {
-  grid-column: 1 / span 6;
-}
-
 .next-text {
-  grid-column: 1 / span 5;
-  margin-top: 1.5rem;
+  grid-column: 2 / span 5;
+  margin-top: 3rem;
+  font-size: 1.125rem;
 }
 
-.next-text p + p {
+.next-text p + p,
+.next-text .more {
   margin-top: 1rem;
 }
 
 .protocol {
-  grid-row: 1 / span 3;
-  grid-column: 7 / -1;
+  grid-column: 7 / span 5;
   align-self: start;
-  padding: 0.5rem 1.75rem;
-  background: var(--sheet);
+  margin-top: 3rem;
+  border-top: 2px solid var(--ink);
 }
 
 .protocol div {
@@ -577,16 +782,15 @@
   font-weight: 700;
 }
 
-/* Ficha: a legenda da carta. */
-.sheet h2 {
-  font-size: 1.5rem;
-  letter-spacing: -0.01em;
+.protocol dd {
+  color: var(--ink-soft);
 }
 
+/* Ficha: a legenda da carta. */
 .sheet dl {
   grid-column: 1 / -1;
   border: 2px solid var(--ink);
-  margin-top: 1rem;
+  margin-top: 2.5rem;
   columns: 2;
   column-gap: 0;
   column-rule: 1px solid var(--ink);
@@ -607,15 +811,36 @@
 }
 
 .bottom {
-  max-width: 88rem;
-  margin: clamp(3rem, 6vw, 5rem) auto 0;
-  padding: 1.5rem var(--edge) 2.5rem;
-  border-top: 1px solid var(--line);
+  padding: clamp(3rem, 7vw, 6rem) max(var(--edge), (100vw - var(--page)) / 2) 2.5rem;
+  margin-top: clamp(4.5rem, 9vw, 8.5rem);
   font-size: 0.9375rem;
 }
 
-.bottom p:first-child {
+.bottom > p {
   max-width: 46rem;
+  color: var(--ink-soft);
+}
+
+/* O fim da página devolve ao começo. */
+.bottom-again {
+  display: block;
+  width: 100%;
+  padding: 0 0 1.5rem;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 1.5rem;
+  background: linear-gradient(90deg, #6b7a4a, #b9a25e, #b0672c, #5a2a12) 0 100% / 0 4px no-repeat;
+  font-size: clamp(2.5rem, 1rem + 6vw, 6rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  text-align: left;
+  transition: background-size 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.bottom-again:hover,
+.bottom-again:focus-visible {
+  background-size: 100% 4px;
 }
 
 @media (max-width: 60rem) {
@@ -623,25 +848,88 @@
     display: block;
   }
 
-  .section .lead,
-  .problem > div {
+  .section > header,
+  .section > h2 {
+    margin-inline: auto;
+  }
+
+  .section > header p,
+  .problem > div,
+  .next-text {
     font-size: 1.0625rem;
   }
 
   .problem > div {
-    margin-top: 1.25rem;
+    margin-top: 1.5rem;
+    columns: 1;
   }
 
-  .log,
-  .protocol {
-    padding-right: 1.1rem;
-    padding-left: 1.1rem;
-    margin-right: -0.25rem;
-    margin-left: -0.25rem;
+  .problem p + p {
+    margin-top: 1rem;
   }
 
-  .protocol {
-    margin-top: 1.75rem;
+  .metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .metrics ul {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .metrics li {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem 0;
+  }
+
+  .metrics li + li {
+    border-top: 1px solid var(--line);
+  }
+
+  .metrics span {
+    max-width: none;
+    margin: 0;
+  }
+
+  .workings {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 2.5rem;
+  }
+
+  .engine-stage {
+    height: 34rem;
+    margin-left: -0.75rem;
+  }
+
+  .engine-model li span {
+    font-size: 0.8125rem;
+    line-height: 1.3;
+  }
+
+  .evidence-method {
+    justify-content: flex-start;
+  }
+
+  .rules,
+  .evidence-notes {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .crowd ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .crowd li {
+    padding-bottom: 1.25rem;
+    line-height: 1.3;
+  }
+
+  .crowd[data-scene="true"] li {
+    padding-top: 9.5rem;
   }
 
   /* No celular, cada linha da tabela vira um bloco com os rótulos ao lado dos valores. */
@@ -657,7 +945,7 @@
 
   .log tr {
     display: grid;
-    grid-template-columns: 1.75rem minmax(0, 1fr);
+    grid-template-columns: 3rem minmax(0, 1fr);
     padding: 0.7rem 0;
     border-top: 1px solid var(--line);
   }
@@ -668,6 +956,7 @@
   }
 
   .log td,
+  .log td:first-child,
   .log tfoot td {
     padding: 0;
     border: 0;

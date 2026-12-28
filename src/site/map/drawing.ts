@@ -186,3 +186,14 @@ export function drawSheetWords(
   context.fillText(words.east, 0, columns - 2 * MARGIN);
   context.restore();
 }
+
+/** Apaga o que passa na frente de uma cápsula em pé, dado o ponto do chão e o do topo dela. */
+export function clearCapsule(context: CanvasRenderingContext2D, foot: Point, top: Point): void {
+  const height = Math.hypot(top.x - foot.x, top.y - foot.y);
+  context.save();
+  context.globalCompositeOperation = "destination-out";
+  context.beginPath();
+  context.ellipse((foot.x + top.x) / 2, (foot.y + top.y) / 2, height * 0.52, height * 0.62, 0, 0, 2 * Math.PI);
+  context.fill();
+  context.restore();
+}

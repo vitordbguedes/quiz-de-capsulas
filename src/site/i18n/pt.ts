@@ -7,6 +7,14 @@ export const pt = {
       "Um teste de 3 a 8 perguntas que indica cápsulas de café e mostra a conta: motor determinístico, mapa de sabor e avaliação reproduzível.",
   },
   header: {
+    sections: {
+      label: "Nesta página",
+      test: "Teste",
+      engine: "Motor",
+      evidence: "Evidência",
+      shelf: "Prateleira",
+      sheet: "Ficha",
+    },
     by: "Projeto de Vitor Guedes",
     project: "Quiz de Cápsulas",
     language: "Idioma",
@@ -34,6 +42,7 @@ export const pt = {
     ofTotal: (n: string, total: number) => `${n} de ${total}`,
     leading: "Na frente",
     legend: "A altura é a chance de agradar. Cada degrau vale 5 pontos.",
+    turn: "Arraste para girar.",
     view: "Ver o mapa em",
     relief: "Relevo",
     plan: "Planta",
@@ -81,6 +90,13 @@ export const pt = {
     scan: "Provou? Abra o código e conte do que gostou.",
     file: "carta-de-sabor",
   },
+  metrics: {
+    liked: (random: string) => `das pessoas simuladas gostam da cápsula indicada. Num sorteio seriam ${random}.`,
+    questions: "perguntas em média até a indicação. A primeira versão fazia 7.",
+    shelf: (popular: string) =>
+      `do público de um mercado simulado encontra algo de que gosta em 6 cápsulas que se completam. Com as mais votadas, ${popular}.`,
+    link: "Como medi",
+  },
   problem: {
     title: "Em casa, errar o café custa uma caixa inteira",
     body: [
@@ -92,6 +108,26 @@ export const pt = {
     source: "Chernev, Böckenholt e Goodman, 2015",
   },
   decision: {
+    model: {
+      title: "O motor por dentro",
+      text: "Cada camada é uma etapa da conta, e a de cima alimenta a de baixo. Escolha uma resposta na tabela para refazer a conta dela.",
+      questions: ["Perguntas", "A coluna mais alta tira mais dúvida, e é a pergunta feita."] as readonly [
+        string,
+        string,
+      ],
+      answer: ["Resposta", "Quanto a resposta dada combina com cada uma das 25 cápsulas."] as readonly [string, string],
+      doubt: (n: string): readonly [string, string] => [
+        "Dúvida",
+        `A chance de cada cápsula ser a favorita. Ainda na disputa: ${n}.`,
+      ],
+      choice: (leader: string, chance: string): readonly [string, string] => [
+        "Indicação",
+        `A chance de cada cápsula agradar. Na frente: ${leader}, ${chance}.`,
+      ],
+      go: (n: number) => `Refazer a conta da resposta ${n}`,
+      pause: "Pausar",
+      replay: "Rever desde o começo",
+    },
     title: "O motor decide o que perguntar, o que indicar e quando parar",
     intro:
       "Não há modelo de linguagem respondendo aqui. É estatística, roda no seu navegador e dá sempre o mesmo resultado para as mesmas respostas. Escolhi assim porque quem indica um produto precisa conseguir explicar por quê.",
@@ -130,6 +166,7 @@ export const pt = {
     link: "A matemática e o código do motor",
   },
   evidence: {
+    crowd: "Cada cápsula em pé são 200 pessoas que gostaram do que receberam.",
     title: "Testei o motor em 20 mil pessoas simuladas",
     intro:
       "Ainda não há dado de gente de verdade. Então criei pessoas que discordam do motor de propósito: cada uma tem pesos próprios, uma parte do gosto que nenhum atributo explica e 8% das respostas marcadas ao acaso. Agradar quer dizer estar entre as 5 cápsulas preferidas dela, de 25.",

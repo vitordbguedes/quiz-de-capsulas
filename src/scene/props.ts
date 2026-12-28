@@ -8,7 +8,7 @@ import {
   LatheGeometry,
   type Object3D,
   PCFShadowMap,
-  PerspectiveCamera,
+  type PerspectiveCamera,
   RepeatWrapping,
   SRGBColorSpace,
   Vector2,
@@ -28,11 +28,11 @@ export function createRenderer(canvas: HTMLCanvasElement): WebGLRenderer {
   return renderer;
 }
 
-/** A luz vem da esquerda e de trás, como no relevo em canvas. `reach` é a metade do que ela ilumina. */
+/** A luz vem do alto e da esquerda, e deixa a frente das peças clara. `reach` é a metade do que ela ilumina. */
 export function createLights(reach: number): readonly Object3D[] {
-  const sky = new HemisphereLight(0xfff6e4, 0x5b5a45, 1.7);
-  const sun = new DirectionalLight(0xfff1d8, 2.5);
-  sun.position.set(-0.75, 1.15, -0.62).multiplyScalar(reach * 2);
+  const sky = new HemisphereLight(0xfff6e4, 0x8a8468, 1.75);
+  const sun = new DirectionalLight(0xfff1d8, 2.3);
+  sun.position.set(-0.95, 1.2, 0.3).multiplyScalar(reach * 2);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
   sun.shadow.bias = -0.0006;
@@ -153,7 +153,11 @@ export function frame(camera: PerspectiveCamera, box: Box3d, pose: Pose, aspect:
     Math.cos(pose.turn) * Math.cos(pose.elevation),
   );
   // Olhando de cima não existe "para cima" vertical: a câmera usa o norte da folha.
-  camera.up.set(-Math.sin(pose.turn) * Math.sin(pose.elevation), Math.cos(pose.elevation), -Math.cos(pose.turn) * Math.sin(pose.elevation));
+  camera.up.set(
+    -Math.sin(pose.turn) * Math.sin(pose.elevation),
+    Math.cos(pose.elevation),
+    -Math.cos(pose.turn) * Math.sin(pose.elevation),
+  );
   const target = new Vector3(0, box.height / 2, 0);
   let near = 0;
   let far = Math.max(box.width, box.depth, box.height) * 14;

@@ -9,6 +9,14 @@ export const it: Copy = {
       "Un test da 3 a 8 domande che consiglia capsule di caffè e mostra i conti: motore deterministico, mappa del gusto e valutazione riproducibile.",
   },
   header: {
+    sections: {
+      label: "In questa pagina",
+      test: "Test",
+      engine: "Motore",
+      evidence: "Prove",
+      shelf: "Scaffale",
+      sheet: "Scheda",
+    },
     by: "Progetto di Vitor Guedes",
     project: "Quiz delle Capsule",
     language: "Lingua",
@@ -36,6 +44,7 @@ export const it: Copy = {
     ofTotal: (n, total) => `${n} su ${total}`,
     leading: "In testa",
     legend: "L'altezza è la probabilità che ti piaccia. Ogni gradino vale 5 punti.",
+    turn: "Trascina per girarlo.",
     view: "Vedi la mappa in",
     relief: "Rilievo",
     plan: "Pianta",
@@ -84,6 +93,13 @@ export const it: Copy = {
     scan: "Le hai provate? Apri il codice e racconta quali ti sono piaciute.",
     file: "carta-del-gusto",
   },
+  metrics: {
+    liked: (random) => `delle persone simulate apprezza la capsula consigliata. A caso sarebbe il ${random}.`,
+    questions: "domande in media prima del consiglio. La prima versione ne faceva 7.",
+    shelf: (popular) =>
+      `del pubblico di un minimarket simulato trova qualcosa che gli piace in 6 capsule complementari. Con le più votate, ${popular}.`,
+    link: "Come l'ho misurato",
+  },
   problem: {
     title: "A casa, sbagliare caffè costa una scatola intera",
     body: [
@@ -95,6 +111,20 @@ export const it: Copy = {
     source: "Chernev, Böckenholt e Goodman, 2015",
   },
   decision: {
+    model: {
+      title: "Dentro il motore",
+      text: "Ogni strato è una fase del calcolo, e quello sopra alimenta quello sotto. Scegli una risposta nella tabella per rifare il suo calcolo.",
+      questions: ["Domande", "La colonna più alta toglie più dubbio, ed è la domanda fatta."],
+      answer: ["Risposta", "Quanto la risposta data si adatta a ognuna delle 25 capsule."],
+      doubt: (n) => ["Dubbio", `La probabilità che ogni capsula sia la preferita. Ancora in gara: ${n}.`],
+      choice: (leader, chance) => [
+        "Consiglio",
+        `La probabilità che ogni capsula piaccia. In testa: ${leader}, ${chance}.`,
+      ],
+      go: (n) => `Rifai il calcolo della risposta ${n}`,
+      pause: "Pausa",
+      replay: "Rivedi dall'inizio",
+    },
     title: "Il motore decide che cosa chiedere, che cosa consigliare e quando fermarsi",
     intro:
       "Qui non risponde un modello linguistico. È statistica, gira nel tuo browser e dà sempre lo stesso risultato per le stesse risposte. Ho scelto così perché chi consiglia un prodotto deve saper spiegare perché.",
@@ -133,6 +163,7 @@ export const it: Copy = {
     link: "La matematica e il codice del motore (in portoghese)",
   },
   evidence: {
+    crowd: "Ogni capsula in piedi sono 200 persone a cui è piaciuto ciò che hanno ricevuto.",
     title: "Ho provato il motore su 20 mila persone simulate",
     intro:
       "Non ci sono ancora dati di persone vere. Così ho creato persone che non vanno d'accordo con il motore di proposito: ognuna ha pesi propri, una parte del gusto che nessun attributo spiega e l'8% di risposte date a caso. Piacere vuol dire essere tra le sue 5 capsule preferite, su 25.",

@@ -67,9 +67,11 @@ export function Bench({ state, survey }: Props) {
   }
 
   return (
-    <section className="bench night" data-finished={finished}>
+    <section className="bench night" data-finished={finished} data-started={answers.length > 0}>
       <div className="bench-heat" aria-hidden="true">
-        <canvas ref={heat} />
+        <div>
+          <canvas ref={heat} />
+        </div>
       </div>
       <div className="bench-intro">
         <h1 className={answers.length > 0 ? "visually-hidden" : undefined}>{copy.quiz.title}</h1>

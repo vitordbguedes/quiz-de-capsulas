@@ -37,9 +37,10 @@ export function NextStep() {
         {next.body.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
-        <p>
-          {next.tool} <a href={documentUrl("docs/piloto.md")}>{next.link}</a>
-        </p>
+        <p>{next.tool}</p>
+        <a className="more" href={documentUrl("docs/piloto.md")}>
+          {next.link}
+        </a>
       </div>
       <dl className="protocol">
         {next.plan.map(([title, text]) => (
@@ -56,7 +57,7 @@ export function NextStep() {
 export function ProjectSheet() {
   const { sheet } = useCopy();
   return (
-    <section className="section sheet">
+    <section className="section sheet" id="ficha">
       <h2>{sheet.title}</h2>
       <dl>
         {sheet.rows.map(([title, text]) => (
@@ -79,7 +80,10 @@ export function ProjectSheet() {
 export function Footer() {
   const { footer } = useCopy();
   return (
-    <footer className="bottom">
+    <footer className="bottom night">
+      <button type="button" className="bottom-again" onClick={() => document.getElementById("teste")?.focus()}>
+        {footer.top}
+      </button>
       <p>{footer.signature}</p>
       <Authorship />
     </footer>

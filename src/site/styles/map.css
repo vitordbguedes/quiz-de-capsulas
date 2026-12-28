@@ -6,7 +6,7 @@
   user-select: none;
 }
 
-.map[data-renderer="scene"] {
+.map[data-scene="true"] {
   cursor: grab;
 }
 
@@ -145,6 +145,14 @@
 .legend-scale span + span {
   right: 0;
   left: auto;
+}
+
+.legend-turn {
+  display: none;
+}
+
+.bench-map:has(.map[data-scene="true"]) .legend-turn {
+  display: inline;
 }
 
 @media (max-width: 60rem) {

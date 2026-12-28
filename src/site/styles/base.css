@@ -116,6 +116,10 @@ a:hover {
   outline-offset: 3px;
 }
 
+main {
+  overflow-x: clip;
+}
+
 [tabindex="-1"]:focus-visible {
   outline: none;
 }
@@ -145,6 +149,42 @@ a:hover {
 
 .link:hover {
   text-decoration-thickness: 2px;
+}
+
+/* Chamada discreta: o traço cresce e a seta anda quando o cursor ou o foco chegam. */
+.more {
+  --reach: 0;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background:
+    linear-gradient(currentcolor, currentcolor) 0 calc(100% - 0.5rem) / calc(1.5rem + var(--reach) * 100%) 1.5px
+    no-repeat;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  transition: background-size 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.more::after {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: none;
+  border: solid currentcolor;
+  border-width: 1.5px 1.5px 0 0;
+  content: "";
+  transform: translateX(calc(var(--reach) * 0.35rem)) rotate(45deg);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.more:hover,
+.more:focus-visible {
+  --reach: 1;
 }
 
 .button {
@@ -181,6 +221,38 @@ a:hover {
 
 .top a {
   text-decoration: none;
+}
+
+/* O trecho em leitura fica marcado na barra. */
+.top-sections {
+  position: absolute;
+  left: 50%;
+  display: flex;
+  padding: 0.2rem;
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  transform: translateX(-50%);
+}
+
+.top-sections button {
+  min-height: 2rem;
+  padding: 0 0.95rem;
+  border: 0;
+  border-radius: 2rem;
+  background: none;
+  color: var(--ink-soft);
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+
+.top-sections button:hover {
+  color: var(--ink);
+}
+
+.top-sections button[aria-current] {
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .top a:hover {
@@ -243,6 +315,18 @@ a:hover {
 
 .top-skip:focus {
   top: 0.35rem;
+}
+
+@media (max-width: 68rem) {
+  .top-sections {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 @media (max-width: 40rem) {

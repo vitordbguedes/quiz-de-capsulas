@@ -9,6 +9,14 @@ export const fr: Copy = {
       "Un test de 3 à 8 questions qui recommande des capsules de café et montre son calcul : moteur déterministe, carte du goût et évaluation reproductible.",
   },
   header: {
+    sections: {
+      label: "Sur cette page",
+      test: "Test",
+      engine: "Moteur",
+      evidence: "Preuves",
+      shelf: "Rayon",
+      sheet: "Fiche",
+    },
     by: "Projet de Vitor Guedes",
     project: "Quiz des Capsules",
     language: "Langue",
@@ -36,6 +44,7 @@ export const fr: Copy = {
     ofTotal: (n, total) => `${n} sur ${total}`,
     leading: "En tête",
     legend: "La hauteur est la probabilité que cela vous plaise. Chaque marche vaut 5 points.",
+    turn: "Faites glisser pour le tourner.",
     view: "Voir la carte en",
     relief: "Relief",
     plan: "Plan",
@@ -84,6 +93,13 @@ export const fr: Copy = {
     scan: "Goûtées ? Ouvrez le code et dites lesquelles vous ont plu.",
     file: "carte-du-gout",
   },
+  metrics: {
+    liked: (random) => `des personnes simulées aiment la capsule recommandée. Au hasard, ce serait ${random}.`,
+    questions: "questions en moyenne avant la recommandation. La première version en posait 7.",
+    shelf: (popular) =>
+      `du public d'une épicerie simulée trouve quelque chose à son goût parmi 6 capsules complémentaires. Avec les plus votées, ${popular}.`,
+    link: "Comment je l'ai mesuré",
+  },
   problem: {
     title: "À la maison, se tromper de café coûte une boîte entière",
     body: [
@@ -95,6 +111,20 @@ export const fr: Copy = {
     source: "Chernev, Böckenholt et Goodman, 2015",
   },
   decision: {
+    model: {
+      title: "Le moteur de l'intérieur",
+      text: "Chaque couche est une étape du calcul, et celle du dessus alimente celle du dessous. Choisissez une réponse dans le tableau pour refaire son calcul.",
+      questions: ["Questions", "La colonne la plus haute lève le plus de doute, et c'est la question posée."],
+      answer: ["Réponse", "À quel point la réponse donnée correspond à chacune des 25 capsules."],
+      doubt: (n) => ["Doute", `La chance de chaque capsule d'être la préférée. Encore en lice : ${n}.`],
+      choice: (leader, chance) => [
+        "Recommandation",
+        `La chance de plaire de chaque capsule. En tête : ${leader}, ${chance}.`,
+      ],
+      go: (n) => `Refaire le calcul de la réponse ${n}`,
+      pause: "Mettre en pause",
+      replay: "Revoir depuis le début",
+    },
     title: "Le moteur décide quoi demander, quoi recommander et quand s'arrêter",
     intro:
       "Aucun modèle de langage ne répond ici. Ce sont des statistiques, elles tournent dans votre navigateur et donnent toujours le même résultat pour les mêmes réponses. J'ai fait ce choix parce que celui qui recommande un produit doit pouvoir expliquer pourquoi.",
@@ -133,6 +163,7 @@ export const fr: Copy = {
     link: "Les mathématiques et le code du moteur (en portugais)",
   },
   evidence: {
+    crowd: "Chaque capsule debout représente 200 personnes qui ont aimé ce qu'elles ont reçu.",
     title: "J'ai testé le moteur sur 20 000 personnes simulées",
     intro:
       "Il n'existe pas encore de données de vraies personnes. J'ai donc créé des personnes qui contredisent le moteur exprès : chacune a ses propres poids, une part de goût qu'aucun attribut n'explique et 8 % de réponses données au hasard. Plaire veut dire figurer parmi ses 5 capsules préférées, sur 25.",

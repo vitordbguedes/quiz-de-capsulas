@@ -60,3 +60,9 @@ export function buildLikelihoods(calibration: Calibration = defaultCalibration):
     return rows;
   });
 }
+
+export function optionIndex(question: number, option: string): number {
+  const index = questions[question].options.findIndex((candidate) => candidate.id === option);
+  if (index < 0) throw new Error(`Opção desconhecida em ${questions[question].id}: ${option}`);
+  return index;
+}

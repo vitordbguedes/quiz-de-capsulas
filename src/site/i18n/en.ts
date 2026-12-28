@@ -9,6 +9,14 @@ export const en: Copy = {
       "A test of 3 to 8 questions that recommends coffee capsules and shows its work: deterministic engine, taste map and reproducible evaluation.",
   },
   header: {
+    sections: {
+      label: "On this page",
+      test: "Test",
+      engine: "Engine",
+      evidence: "Evidence",
+      shelf: "Shelf",
+      sheet: "Facts",
+    },
     by: "A project by Vitor Guedes",
     project: "Capsule Quiz",
     language: "Language",
@@ -36,6 +44,7 @@ export const en: Copy = {
     ofTotal: (n, total) => `${n} of ${total}`,
     leading: "In the lead",
     legend: "Height is the chance you will like it. Each step is 5 points.",
+    turn: "Drag to turn it.",
     view: "Map view",
     relief: "Relief",
     plan: "Plan",
@@ -83,6 +92,13 @@ export const en: Copy = {
     scan: "Tried them? Scan the code and say which ones you liked.",
     file: "taste-card",
   },
+  metrics: {
+    liked: (random) => `of the simulated people like the recommended capsule. At random it would be ${random}.`,
+    questions: "questions on average before the recommendation. The first version asked 7.",
+    shelf: (popular) =>
+      `of a simulated grocery audience finds something they like in 6 complementary capsules. With the most voted ones, ${popular}.`,
+    link: "How I measured it",
+  },
   problem: {
     title: "At home, picking the wrong coffee costs a whole box",
     body: [
@@ -93,6 +109,20 @@ export const en: Copy = {
     source: "Chernev, Böckenholt and Goodman, 2015",
   },
   decision: {
+    model: {
+      title: "Inside the engine",
+      text: "Each layer is a step of the calculation, and the one above feeds the one below. Pick an answer in the table to run its calculation again.",
+      questions: ["Questions", "The tallest column removes the most doubt, and it is the question asked."],
+      answer: ["Answer", "How well the answer given fits each of the 25 capsules."],
+      doubt: (n) => ["Doubt", `The chance of each capsule being the favourite. Still in contention: ${n}.`],
+      choice: (leader, chance) => [
+        "Recommendation",
+        `The chance of enjoying each capsule. In the lead: ${leader}, ${chance}.`,
+      ],
+      go: (n) => `Run the calculation for answer ${n} again`,
+      pause: "Pause",
+      replay: "Replay from the start",
+    },
     title: "The engine decides what to ask, what to recommend and when to stop",
     intro:
       "There is no language model answering here. It is statistics, it runs in your browser and it always gives the same result for the same answers. I chose it this way because whoever recommends a product must be able to explain why.",
@@ -131,6 +161,7 @@ export const en: Copy = {
     link: "The maths and the engine's code (in Portuguese)",
   },
   evidence: {
+    crowd: "Each standing capsule is 200 people who liked what they got.",
     title: "I tested the engine on 20,000 simulated people",
     intro:
       "There is no data from real people yet. So I created people who disagree with the engine on purpose: each has personal weights, a share of taste that no attribute explains, and 8% of answers given at random. Liking a capsule means it is among that person's top 5 out of 25.",
