@@ -1,6 +1,7 @@
 import { languages, useCopy } from "./copy.ts";
 import { rememberLanguage } from "./language.ts";
-import { pathBetween, portfolioUrl, repositoryUrl } from "./links.ts";
+import { pathBetween, repositoryUrl } from "./links.ts";
+import { ByLine } from "./Signature.tsx";
 
 const names = { pt: "Português", en: "English", es: "Español", it: "Italiano", fr: "Français" };
 
@@ -12,8 +13,8 @@ export function Header() {
         {copy.header.skip}
       </button>
       <div className="top-name">
-        <a href={portfolioUrl(copy.lang)}>{copy.header.portfolio}</a>
         <span>{copy.header.project}</span>
+        <ByLine />
       </div>
       <div className="top-tools">
         <nav className="top-language" aria-label={copy.header.language}>

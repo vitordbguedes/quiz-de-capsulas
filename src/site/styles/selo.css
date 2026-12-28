@@ -1,0 +1,110 @@
+/* Assinatura de Vitor Guedes: o mesmo lettering do portfólio, no topo e no rodapé. */
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("../fonts/instrument-serif/instrument-serif-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("../fonts/instrument-serif/instrument-serif-latin-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --sig-blue: #2340ff;
+}
+
+.sig-mark {
+  font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.sig-mark i {
+  font-style: italic;
+  margin-right: 0.02em;
+}
+
+.sig-mark sup {
+  position: relative;
+  top: 0.15em;
+  margin-left: 1px;
+  color: var(--sig-blue);
+  font-size: 0.45em;
+  vertical-align: top;
+}
+
+.byline {
+  flex: none;
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+}
+
+.byline .sig-mark {
+  color: var(--ink);
+  font-size: 1.15rem;
+}
+
+.top .byline:hover {
+  text-decoration: none;
+}
+
+.byline:hover .sig-mark,
+.selo-sig:hover .sig-mark {
+  color: var(--sig-blue);
+}
+
+.selo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.5rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.selo-sig {
+  color: var(--ink);
+  font-size: 1.6rem;
+  line-height: 1.1;
+  text-decoration: none;
+}
+
+.selo-copy {
+  flex: 1 1 24em;
+  min-width: 0;
+  color: var(--ink-soft);
+}
+
+.selo-links {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.selo-links a {
+  padding: 0.35rem 0;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.selo-links a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 40rem) {
+  .byline {
+    font-size: 0.75rem;
+  }
+
+  .byline .sig-mark {
+    font-size: 1rem;
+  }
+}
