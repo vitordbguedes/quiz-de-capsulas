@@ -88,6 +88,6 @@ Uma prova às cegas com cem pessoas, em que cada uma prova a cápsula indicada e
 
 ## Autoria
 
-Projeto autoral de Vitor Guedes, sem ligação com nenhuma marca de café. Construído com Claude Code; a regra de negócio, a decisão de produto e a validação são minhas.
+Projeto autoral de Vitor Guedes, sem ligação com nenhuma marca de café. Construído com agentes de IA; a regra de negócio, a decisão de produto e a validação são minhas. O que mudou em cada versão está no [CHANGELOG](CHANGELOG.md).
 
-Código sob licença [MIT](LICENSE). O que mudou em cada versão está no [CHANGELOG](CHANGELOG.md).
+© 2026 Vitor Guedes. Todos os direitos reservados. O código está público para leitura e avaliação; os termos estão em [LICENSE](LICENSE).

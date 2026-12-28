@@ -1,7 +1,7 @@
 /**
  * Tira do site publicado em `npm run preview` a imagem de compartilhamento e as telas do portfólio.
  *
- *   npm run screens                 atualiza public/capa.jpg
+ *   npm run screens                 atualiza public/capa.jpg e a imagem do README
  *   npm run screens -- <pasta>      também grava tela-desktop.webp e tela-celular.webp
  */
 import { join } from "node:path";
@@ -36,11 +36,12 @@ await sharp(await cover.screenshot())
   .jpeg({ quality: 86, mozjpeg: true })
   .toFile("public/capa.jpg");
 
+const desktop = await open({ viewport: { width: 1600, height: 1000 } });
+const screen = await desktop.screenshot();
+await sharp(screen).webp({ quality: 88 }).toFile("docs/imagens/resultado.webp");
+
 if (folder) {
-  const desktop = await open({ viewport: { width: 1600, height: 1000 } });
-  await sharp(await desktop.screenshot())
-    .webp({ quality: 88 })
-    .toFile(join(folder, "tela-desktop.webp"));
+  await sharp(screen).webp({ quality: 88 }).toFile(join(folder, "tela-desktop.webp"));
   const phone = await open({ ...devices["iPhone 14"], viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
   await sharp(await phone.screenshot())
     .webp({ quality: 88 })

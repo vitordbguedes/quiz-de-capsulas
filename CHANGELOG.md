@@ -1,5 +1,11 @@
 # Mudanças
 
+## 2.0.1, 28 de dezembro de 2026
+
+- Selo de autoria no topo e no rodapé, com copyright. A licença MIT saiu: o código fica público para leitura, com todos os direitos reservados.
+- Botões de idioma maiores no celular, e o link do portfólio volta a abrir no idioma da página.
+- Tipos, estilo, testes de regra, build e testes de tela rodam a cada envio, e o site só é publicado se tudo passar.
+
 ## 2.0.0, dezembro de 2026
 
 O projeto ganha repositório e site próprios. O motor foi refeito do zero.

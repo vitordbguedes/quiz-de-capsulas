@@ -9,7 +9,7 @@ export const fr: Copy = {
       "Un test de 3 à 8 questions qui recommande des capsules de café et montre son calcul : moteur déterministe, carte du goût et évaluation reproductible.",
   },
   header: {
-    by: "par",
+    by: "Projet de Vitor Guedes",
     project: "Quiz des Capsules",
     language: "Langue",
     code: "Code",
@@ -242,9 +242,9 @@ export const fr: Copy = {
   },
   footer: {
     signature:
-      "Projet original de Vitor Guedes, sans lien avec aucune marque de café. Construit avec Claude Code ; la règle métier, la décision produit et la validation sont de moi.",
+      "Projet original, sans lien avec aucune marque de café. Construit avec des agents d'IA ; la règle métier, la décision produit et la validation sont de moi.",
     portfolio: "Portfolio",
-    copyright: "© 2026 Vitor Guedes · Quiz des Capsules, projet original. Tous droits réservés.",
+    copyright: "© 2026 Vitor Guedes. Tous droits réservés.",
     top: "Retour au test",
   },
   capsules: {

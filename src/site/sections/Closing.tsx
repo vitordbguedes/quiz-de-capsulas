@@ -2,7 +2,7 @@ import results from "../../../data/evaluation.json" with { type: "json" };
 import { distortion } from "../../map/layout.ts";
 import { formatPercent, useCopy } from "../copy.ts";
 import { documentUrl, repositoryUrl } from "../links.ts";
-import { Seal } from "../Signature.tsx";
+import { Authorship } from "../Signature.tsx";
 
 export function Limits() {
   const copy = useCopy();
@@ -81,7 +81,7 @@ export function Footer() {
   return (
     <footer className="bottom">
       <p>{footer.signature}</p>
-      <Seal />
+      <Authorship />
     </footer>
   );
 }

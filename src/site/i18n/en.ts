@@ -9,7 +9,7 @@ export const en: Copy = {
       "A test of 3 to 8 questions that recommends coffee capsules and shows its work: deterministic engine, taste map and reproducible evaluation.",
   },
   header: {
-    by: "by",
+    by: "A project by Vitor Guedes",
     project: "Capsule Quiz",
     language: "Language",
     code: "Code",
@@ -240,9 +240,9 @@ export const en: Copy = {
   },
   footer: {
     signature:
-      "An original project by Vitor Guedes, not affiliated with any coffee brand. Built with Claude Code; the business rules, the product decisions and the validation are mine.",
+      "An original project, not affiliated with any coffee brand. Built with AI agents; the business rules, the product decisions and the validation are mine.",
     portfolio: "Portfolio",
-    copyright: "© 2026 Vitor Guedes · Capsule Quiz, an original project. All rights reserved.",
+    copyright: "© 2026 Vitor Guedes. All rights reserved.",
     top: "Back to the test",
   },
   capsules: {

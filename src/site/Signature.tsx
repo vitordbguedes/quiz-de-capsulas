@@ -1,41 +1,28 @@
 import { useCopy } from "./copy.ts";
 import { linkedinUrl, portfolioUrl } from "./links.ts";
 
-/** Lettering da assinatura, igual ao do portfólio: V em itálico, "itor" reto e a estrela azul. */
-export function SigMark({ full = false }: { readonly full?: boolean }) {
+/** O símbolo de autoria: as iniciais V e G abertas em um disco. Sempre na cor do texto. */
+export function Mark() {
   return (
-    <span className="sig-mark">
-      <i>V</i>itor{full && " Guedes"}
-      <sup aria-hidden="true">✦</sup>
-    </span>
+    <svg className="mark" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+      <path d="M25.91 8.48A48 48 0 0 1 74.09 8.48L50.00 67.83ZM18.87 13.47L50.00 90.17L62.98 58.20L97.29 58.20A48 48 0 1 1 18.87 13.47ZM81.13 13.47A48 48 0 0 1 98.00 49.80L66.38 49.80Z" />
+    </svg>
   );
 }
 
-export function ByLine() {
-  const { header } = useCopy();
+/** Rodapé de autoria: a assinatura, o copyright e os endereços do autor. */
+export function Authorship() {
+  const { lang, footer } = useCopy();
   return (
-    <a className="byline" href={portfolioUrl} target="_blank" rel="noopener">
-      {header.by} <SigMark />
-    </a>
-  );
-}
-
-/** Faixa de autoria no fim da página: selo, copyright e os links do autor. */
-export function Seal() {
-  const { footer } = useCopy();
-  return (
-    <div className="selo">
-      <a className="selo-sig" href={portfolioUrl} target="_blank" rel="noopener">
-        <SigMark full />
+    <div className="authorship">
+      <a className="authorship-name" href={portfolioUrl(lang)}>
+        <Mark />
+        Vitor Guedes
       </a>
-      <p className="selo-copy">{footer.copyright}</p>
-      <p className="selo-links">
-        <a href={portfolioUrl} target="_blank" rel="noopener">
-          {footer.portfolio} <span aria-hidden="true">↗</span>
-        </a>
-        <a href={linkedinUrl} target="_blank" rel="noopener">
-          LinkedIn <span aria-hidden="true">↗</span>
-        </a>
+      <p>{footer.copyright}</p>
+      <p className="authorship-links">
+        <a href={portfolioUrl(lang)}>{footer.portfolio}</a>
+        <a href={linkedinUrl}>LinkedIn</a>
       </p>
     </div>
   );
