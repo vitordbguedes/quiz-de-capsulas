@@ -12,8 +12,29 @@
   /* Cereja madura de café amarelo. Só marca o que o motor decidiu. */
   --ripe: #ffc61a;
 
+  /* Etiquetas e hastes por cima do mapa. A folha é clara nos dois temas. */
+  --tag: #e4e8dc;
+  --tag-ink: #1d120c;
+  --stem: #1d120c;
+
   --edge: clamp(1rem, 3.2vw, 3rem);
-  --top: 3.25rem;
+  --top: 3.75rem;
+  --page: 80rem;
+}
+
+/* A bancada à noite: o verde quase preto do grão cru no escuro. */
+.night {
+  --paper: #12140f;
+  --ink: #ece8d8;
+  --ink-soft: #b9b6a1;
+  --line: rgb(236 232 216 / 0.2);
+  --sheet: #bcc4a4;
+  --sheet-side: #7f8968;
+  --stem: #ece8d8;
+
+  background: var(--paper);
+  color: var(--ink);
+  color-scheme: dark;
 }
 
 *,

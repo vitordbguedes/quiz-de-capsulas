@@ -2,7 +2,38 @@
   display: grid;
   grid-template: "intro map" auto "work map" 1fr / minmax(20rem, 27rem) minmax(0, 1fr);
   column-gap: clamp(1.5rem, 4vw, 4rem);
+  position: relative;
+  z-index: 0;
   padding: 0 var(--edge);
+}
+
+/* O mapa visto como calor, com grão, atrás da maquete. Some antes de chegar ao texto. */
+.bench-heat {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: clip;
+  mask-image: linear-gradient(to right, transparent 26%, black 62%);
+}
+
+.bench-heat canvas {
+  position: sticky;
+  top: 0;
+  display: block;
+  width: 78%;
+  height: min(100%, 100svh);
+  margin-left: 30%;
+  filter: blur(26px);
+  transform: scale(1.15);
+}
+
+.bench-heat::after {
+  position: absolute;
+  inset: 0;
+  background: url("../grain.svg");
+  content: "";
+  mix-blend-mode: overlay;
+  opacity: 0.55;
 }
 
 .bench-intro {
@@ -170,7 +201,7 @@
   padding: 0 0.18em 0.04em;
   margin-left: -0.18em;
   background: var(--ripe);
-  color: inherit;
+  color: var(--tag-ink);
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }

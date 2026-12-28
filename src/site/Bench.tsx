@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { contenders } from "../engine/belief.ts";
 import { capsules } from "../engine/catalog.ts";
 import { type Evidence, engine, runSurvey, type Survey } from "../engine/engine.ts";
@@ -29,6 +29,7 @@ export function Bench({ state, survey }: Props) {
   const [view, setView] = useState<View>("relief");
   const [hovered, setHovered] = useState<number | null>(null);
   const [wantsMore, setWantsMore] = useState(false);
+  const heat = useRef<HTMLCanvasElement>(null);
 
   const answers = session.evidence.filter(isAnswer);
   const tasted = answers.length < session.evidence.length;
@@ -66,7 +67,10 @@ export function Bench({ state, survey }: Props) {
   }
 
   return (
-    <section className="bench" data-finished={finished}>
+    <section className="bench night" data-finished={finished}>
+      <div className="bench-heat" aria-hidden="true">
+        <canvas ref={heat} />
+      </div>
       <div className="bench-intro">
         <h1 className={answers.length > 0 ? "visually-hidden" : undefined}>{copy.quiz.title}</h1>
         {answers.length === 0 && <p>{copy.quiz.intro}</p>}
@@ -104,6 +108,7 @@ export function Bench({ state, survey }: Props) {
           featured={[best]}
           decided={finished ? [best] : undefined}
           trail={trail}
+          heat={heat}
           extraLabels={finished ? 3 : 4}
           label={copy.map.label(leader, leaderChance)}
           detail={(c) => (survey.allowed[c] ? formatPercent(copy, approval[c]) : copy.map.excluded)}

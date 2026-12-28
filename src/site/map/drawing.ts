@@ -8,6 +8,11 @@ export interface Palette extends ReliefColors {
   readonly ink: string;
   readonly ripe: string;
   readonly words: string;
+  /** Fundo das etiquetas, e do caminho por cima do relevo. */
+  readonly tag: string;
+  /** Texto das etiquetas, hastes e contornos em cima da folha, que é clara nos dois temas. */
+  readonly tagInk: string;
+  readonly stem: string;
 }
 
 /** As cores moram na folha de estilo. O canvas as lê de lá para não haver duas versões. */
@@ -22,6 +27,9 @@ export function readPalette(element: Element): Palette {
     ink: read("--ink"),
     ripe: read("--ripe"),
     words: read("--sheet-words"),
+    tag: read("--tag"),
+    tagInk: read("--tag-ink"),
+    stem: read("--stem"),
   };
 }
 
@@ -33,6 +41,33 @@ interface Markers {
   readonly colors: Palette;
 }
 
+/** Malha de referência e nome dos lados, impressos na folha da maquete 3D. */
+export function printSheet(
+  context: CanvasRenderingContext2D,
+  pixelsPerCell: number,
+  colors: Palette,
+  words: SheetWords,
+): void {
+  const SPACING = 16;
+  context.save();
+  context.scale(pixelsPerCell, pixelsPerCell);
+  context.beginPath();
+  for (let x = SPACING; x < columns; x += SPACING) {
+    context.moveTo(x, 0);
+    context.lineTo(x, rows);
+  }
+  for (let y = SPACING; y < rows; y += SPACING) {
+    context.moveTo(0, y);
+    context.lineTo(columns, y);
+  }
+  context.lineWidth = 0.16;
+  context.strokeStyle = colors.grid;
+  context.stroke();
+  context.restore();
+  const plane = [pixelsPerCell, 0, 0, pixelsPerCell, 0, 0] as const;
+  drawSheetWords(context, { plane, rise: 0 }, colors, words);
+}
+
 export function drawStems(context: CanvasRenderingContext2D, stems: readonly Stem[], colors: Palette): void {
   context.beginPath();
   for (const { x, top, bottom } of stems) {
@@ -41,7 +76,7 @@ export function drawStems(context: CanvasRenderingContext2D, stems: readonly Ste
     context.lineTo(crisp, bottom);
   }
   context.lineWidth = 1;
-  context.strokeStyle = colors.ink;
+  context.strokeStyle = colors.stem;
   context.stroke();
 }
 
@@ -63,11 +98,11 @@ export function drawMarkers(context: CanvasRenderingContext2D, markers: Markers)
     const chosen = decided.includes(c);
     context.arc(x, y, chosen ? 6.5 : 3, 0, 2 * Math.PI);
     // Acima de 30% o relevo já é escuro e o ponto precisa ser claro.
-    context.fillStyle = chosen ? colors.ripe : heights[c] > 0.3 ? colors.paper : colors.ink;
+    context.fillStyle = chosen ? colors.ripe : heights[c] > 0.3 ? colors.tag : colors.tagInk;
     context.fill();
     if (!chosen) return;
     context.lineWidth = 2;
-    context.strokeStyle = colors.ink;
+    context.strokeStyle = colors.tagInk;
     context.stroke();
   });
 }
@@ -95,7 +130,7 @@ export function drawTrail(
   });
   context.setLineDash([5, 4]);
   context.lineWidth = 2;
-  context.strokeStyle = colors.paper;
+  context.strokeStyle = colors.tag;
   context.stroke();
   context.setLineDash([]);
 
@@ -106,9 +141,9 @@ export function drawTrail(
     last = spot;
     context.beginPath();
     context.arc(spot.x, spot.y, 8.5, 0, 2 * Math.PI);
-    context.fillStyle = colors.paper;
+    context.fillStyle = colors.tag;
     context.fill();
-    context.fillStyle = colors.ink;
+    context.fillStyle = colors.tagInk;
     context.font = "700 11px 'Bitter Variable', serif";
     context.textAlign = "center";
     context.textBaseline = "middle";
@@ -116,7 +151,7 @@ export function drawTrail(
   });
 }
 
-interface SheetWords {
+export interface SheetWords {
   readonly west: string;
   readonly east: string;
   readonly north: string;

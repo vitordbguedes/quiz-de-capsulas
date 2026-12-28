@@ -83,12 +83,20 @@ export function terrain(belief: Belief, into: Float32Array = new Float32Array(co
 
 export type Ring = readonly (readonly number[])[];
 
-/** Curvas de nível do relevo, em células da folha. */
-export function contourLines(heights: Float32Array): readonly (readonly Ring[])[] {
+/** Área fechada por uma curva de nível: o contorno e, depois dele, os buracos. */
+export type Plate = readonly Ring[];
+
+/** O que fica acima de cada nível, em células da folha. */
+export function contourPlates(heights: Float32Array): readonly (readonly Plate[])[] {
   return contours()
     .size([columns, rows])
     .thresholds(levels)(heights as unknown as number[])
-    .map((level) => level.coordinates.flat());
+    .map((level) => level.coordinates);
+}
+
+/** Curvas de nível do relevo, sem separar contorno de buraco. */
+export function contourLines(heights: Float32Array): readonly (readonly Ring[])[] {
+  return contourPlates(heights).map((plates) => plates.flat());
 }
 
 /** Altura do relevo num ponto qualquer, por interpolação entre as células vizinhas. */

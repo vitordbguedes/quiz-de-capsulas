@@ -8,7 +8,7 @@ const names = { pt: "Português", en: "English", es: "Español", it: "Italiano",
 export function Header() {
   const copy = useCopy();
   return (
-    <header className="top">
+    <header className="top night">
       <button type="button" className="top-skip" onClick={() => document.getElementById("teste")?.focus()}>
         {copy.header.skip}
       </button>
