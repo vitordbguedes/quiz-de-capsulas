@@ -16,24 +16,28 @@ export function Header() {
         <span>{copy.header.project}</span>
       </div>
       <div className="top-tools">
-        <span className="top-language">
-          <span aria-hidden="true">{copy.lang.toUpperCase()}</span>
-          <select
-            aria-label={copy.header.language}
-            defaultValue={copy.lang}
-            onChange={(event) => {
-              rememberLanguage(event.target.value);
-              // O fragmento guarda as respostas: trocar de idioma não reinicia o teste.
-              location.assign(`${pathBetween(copy.lang, event.target.value)}${location.hash}`);
-            }}
-          >
-            {languages.map((language) => (
-              <option key={language} value={language}>
-                {names[language]}
-              </option>
-            ))}
-          </select>
-        </span>
+        <nav className="top-language" aria-label={copy.header.language}>
+          {languages.map((language) => (
+            <a
+              key={language}
+              href={pathBetween(copy.lang, language)}
+              hrefLang={language}
+              lang={language}
+              title={names[language]}
+              aria-current={language === copy.lang ? "true" : undefined}
+              onClick={(event) => {
+                rememberLanguage(language);
+                // O fragmento guarda as respostas: trocar de idioma não reinicia o teste.
+                if (location.hash) {
+                  event.preventDefault();
+                  location.assign(`${pathBetween(copy.lang, language)}${location.hash}`);
+                }
+              }}
+            >
+              {language.toUpperCase()}
+            </a>
+          ))}
+        </nav>
         <a href={repositoryUrl}>{copy.header.code}</a>
       </div>
     </header>
