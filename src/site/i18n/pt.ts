@@ -7,7 +7,7 @@ export const pt = {
       "Um teste de 3 a 8 perguntas que indica cápsulas de café e mostra a conta: motor determinístico, mapa de sabor e avaliação reproduzível.",
   },
   header: {
-    portfolio: "Vitor Guedes",
+    by: "por",
     project: "Quiz de Cápsulas",
     language: "Idioma",
     code: "Código",
@@ -244,8 +244,9 @@ export const pt = {
   },
   footer: {
     signature:
-      "Projeto autoral de Vitor Guedes. Construído com Claude Code; a regra de negócio, a decisão de produto e a validação são minhas.",
-    back: "Voltar ao portfólio",
+      "Projeto autoral de Vitor Guedes, sem ligação com nenhuma marca de café. Construído com Claude Code; a regra de negócio, a decisão de produto e a validação são minhas.",
+    portfolio: "Portfólio",
+    copyright: "© 2026 Vitor Guedes · Quiz de Cápsulas, projeto autoral. Todos os direitos reservados.",
     top: "Voltar ao teste",
   },
   capsules: {
