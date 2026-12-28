@@ -144,7 +144,7 @@ test("o portfólio escolhe o idioma por ?lang", async ({ page }) => {
 
 test("trocar de idioma mantém as respostas e vale para a próxima visita", async ({ page }) => {
   await page.goto(`./${finished}`);
-  await page.getByLabel("Idioma").selectOption("fr");
+  await page.getByRole("navigation", { name: "Idioma" }).getByRole("link", { name: "FR" }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "fr-FR");
   await expect(page.locator(".result h2")).toHaveText("Flat White");
   await page.goto("./");
