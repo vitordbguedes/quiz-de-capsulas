@@ -2,7 +2,7 @@
 
 Um quiz que indica a cápsula de café com mais chance de agradar, em 3 a 8 perguntas, e mostra a conta que fez.
 
-[Abrir o quiz](https://vitordbguedes.github.io/quiz-de-capsulas/) | [README in English](README.en.md)
+[Abrir o quiz](https://vitordbguedes.github.io/vitor-guedes-portfolio/p/quiz-de-capsulas/) | [README in English](README.en.md)
 
 ![Resultado do quiz: Espresso, com 90% de chance de agradar, ao lado do relevo de sabor](docs/imagens/resultado.webp)
 

@@ -4,7 +4,7 @@ import { Crowd } from "../charts/Crowd.tsx";
 import { Curve } from "../charts/Curve.tsx";
 import { PromiseChart } from "../charts/Promise.tsx";
 import { formatNumber, formatPercent, useCopy } from "../copy.ts";
-import { documentUrl } from "../links.ts";
+import { codeIsPublic, documentUrl } from "../links.ts";
 
 const TARGET = 0.8;
 /** Até onde o gráfico vai: duas perguntas além do limite do teste, para a ordem ao acaso chegar lá. */
@@ -95,9 +95,11 @@ export function EvidenceSection() {
       </div>
       <div className="evidence-method">
         <p className="aside">{evidence.reproduce}</p>
-        <a className="more" href={documentUrl("docs/avaliacao.md")}>
-          {evidence.link}
-        </a>
+        {codeIsPublic && (
+          <a className="more" href={documentUrl("docs/avaliacao.md")}>
+            {evidence.link}
+          </a>
+        )}
       </div>
     </section>
   );

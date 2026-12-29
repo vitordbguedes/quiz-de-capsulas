@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { languages, useCopy } from "./copy.ts";
 import { rememberLanguage } from "./language.ts";
-import { pathBetween, portfolioUrl, repositoryUrl } from "./links.ts";
+import { codeIsPublic, pathBetween, portfolioUrl, repositoryUrl } from "./links.ts";
 import { Mark } from "./Signature.tsx";
 
 const names = { pt: "Português", en: "English", es: "Español", it: "Italiano", fr: "Français" };
@@ -87,7 +87,7 @@ export function Header() {
             </a>
           ))}
         </nav>
-        <a href={repositoryUrl}>{copy.header.code}</a>
+        {codeIsPublic && <a href={repositoryUrl}>{copy.header.code}</a>}
       </div>
     </header>
   );

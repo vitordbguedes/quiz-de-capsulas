@@ -6,6 +6,7 @@
 - O motor aparece por dentro: quatro bandejas mostram a pergunta escolhida, a resposta, a dúvida e a chance de agradar. A tabela do registro comanda qual resposta está em cena.
 - O resultado da avaliação ganhou cem cápsulas por método, em pé quando a pessoa gostou do que recebeu.
 - O fundo da bancada é o mapa visto como calor, nas cores da torra.
+- O endereço do quiz passou a ser o do portfólio, e os links do código podem ficar escondidos enquanto o repositório estiver fechado.
 - Títulos no centro, colunas alinhadas do começo ao fim, barra com os trechos da página e três números logo abaixo do teste.
 
 ## 2.0.1, 28 de dezembro de 2026

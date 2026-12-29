@@ -5,7 +5,7 @@ import { capsules } from "../../engine/catalog.ts";
 import { type Evidence, runSurvey, type Session, stopping } from "../../engine/engine.ts";
 import { questionIndex } from "../../engine/questions.ts";
 import { formatNumber, formatPercent, nameOf, optionText, questionText, useCopy } from "../copy.ts";
-import { documentUrl } from "../links.ts";
+import { codeIsPublic, documentUrl } from "../links.ts";
 import { type Address, decodeAddress } from "../session-url.ts";
 import { type Calculation, EngineModel } from "./EngineModel.tsx";
 
@@ -45,9 +45,11 @@ export function Decision({ address }: { readonly address: Address }) {
           <h3>{answered ? decision.log : decision.sampleLog}</h3>
           {!answered && <p>{decision.sampleNote}</p>}
           <Log address={shown} steps={steps} current={Math.min(current, steps.length - 1)} onChoose={choose} />
-          <a className="more" href={documentUrl("docs/arquitetura.md")}>
-            {decision.link}
-          </a>
+          {codeIsPublic && (
+            <a className="more" href={documentUrl("docs/arquitetura.md")}>
+              {decision.link}
+            </a>
+          )}
         </div>
       </div>
       <dl className="rules">

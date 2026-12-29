@@ -1,7 +1,7 @@
 import results from "../../../data/evaluation.json" with { type: "json" };
 import { distortion } from "../../map/layout.ts";
 import { formatPercent, useCopy } from "../copy.ts";
-import { documentUrl, repositoryUrl } from "../links.ts";
+import { codeIsPublic, documentUrl, repositoryUrl } from "../links.ts";
 import { Authorship } from "../Signature.tsx";
 
 export function Limits() {
@@ -38,9 +38,11 @@ export function NextStep() {
           <p key={paragraph}>{paragraph}</p>
         ))}
         <p>{next.tool}</p>
-        <a className="more" href={documentUrl("docs/piloto.md")}>
-          {next.link}
-        </a>
+        {codeIsPublic && (
+          <a className="more" href={documentUrl("docs/piloto.md")}>
+            {next.link}
+          </a>
+        )}
       </div>
       <dl className="protocol">
         {next.plan.map(([title, text]) => (
@@ -66,12 +68,14 @@ export function ProjectSheet() {
             <dd>{text}</dd>
           </div>
         ))}
-        <div>
-          <dt>{sheet.code}</dt>
-          <dd>
-            <a href={repositoryUrl}>{sheet.codeText}</a>
-          </dd>
-        </div>
+        {codeIsPublic && (
+          <div>
+            <dt>{sheet.code}</dt>
+            <dd>
+              <a href={repositoryUrl}>{sheet.codeText}</a>
+            </dd>
+          </div>
+        )}
       </dl>
     </section>
   );
