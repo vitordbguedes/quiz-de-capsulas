@@ -69,6 +69,7 @@ A semente é fixa: a avaliação refeita dá os mesmos números.
 | `data/`           | Catálogo, perguntas, calibração e resultados das avaliações |
 | `src/engine/`     | A regra de negócio, sem interface                           |
 | `src/map/`        | O relevo: posições, curvas de nível e desenho               |
+| `src/scene/`      | As maquetes em 3D                                           |
 | `src/population/` | As pessoas simuladas                                        |
 | `src/site/`       | Telas, estilos e textos em cinco idiomas                    |
 | `evaluation/`     | Calibração, avaliação, prateleira e leitor do piloto        |

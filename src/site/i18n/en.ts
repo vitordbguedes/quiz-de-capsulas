@@ -258,7 +258,7 @@ export const en: Copy = {
       ["Status", "Public prototype. No store uses it."],
       ["Period", "August to December 2026."],
       ["Role", "Idea, business rules, capsule profiles, evaluation and product decisions."],
-      ["Stack", "TypeScript, React, Vite and Canvas. No server, no keys and no AI model at runtime."],
+      ["Stack", "TypeScript, React, Vite, Three.js and Canvas. No server, no keys and no AI model at runtime."],
       ["Data", "Fictional capsules, with profiles scored by me. Simulated people."],
       ["Tests", "Rules, simulation, languages and screens, on every code change."],
       [

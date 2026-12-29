@@ -13,3 +13,4 @@ Cada registro tem o contexto, as opções que considerei, o que escolhi e o que 
 | [0007](0007-estado-no-endereco.md)      | As respostas moram no endereço da página                   |
 | [0008](0008-catalogo-generico.md)       | Catálogo genérico, sem marca                               |
 | [0009](0009-uma-cor-de-destaque.md)     | Uma cor de destaque, só para a decisão                     |
+| [0010](0010-cena-3d.md)                 | Maquetes em 3D, com reserva em canvas                      |

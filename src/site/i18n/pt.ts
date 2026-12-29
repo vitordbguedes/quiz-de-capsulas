@@ -268,7 +268,7 @@ export const pt = {
       ["Estado", "Protótipo público. Nenhuma loja usa."],
       ["Período", "Agosto a dezembro de 2026."],
       ["Papel", "Ideia, regra de negócio, perfis das cápsulas, avaliação e decisão de produto."],
-      ["Stack", "TypeScript, React, Vite e Canvas. Sem servidor, sem chave e sem modelo de IA em uso."],
+      ["Stack", "TypeScript, React, Vite, Three.js e Canvas. Sem servidor, sem chave e sem modelo de IA em uso."],
       ["Dados", "Cápsulas fictícias, com perfis dados por mim. Pessoas simuladas."],
       ["Testes", "Regra, simulação, idiomas e tela, a cada mudança no código."],
       [

@@ -260,7 +260,7 @@ export const fr: Copy = {
       ["État", "Prototype public. Aucun magasin ne l'utilise."],
       ["Période", "D'août à décembre 2026."],
       ["Rôle", "Idée, règle métier, profils des capsules, évaluation et décision produit."],
-      ["Stack", "TypeScript, React, Vite et Canvas. Sans serveur, sans clé et sans modèle d'IA en service."],
+      ["Stack", "TypeScript, React, Vite, Three.js et Canvas. Sans serveur, sans clé et sans modèle d'IA en service."],
       ["Données", "Capsules fictives, aux profils notés par moi. Personnes simulées."],
       ["Tests", "Règle, simulation, langues et écrans, à chaque changement du code."],
       [

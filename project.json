@@ -49,5 +49,5 @@
       "fonte": "data/shelf.json, público market, 6 lugares: 97,8% contra 87,4%"
     }
   ],
-  "stack": ["TypeScript", "React", "Vite", "Canvas", "Vitest", "Playwright"]
+  "stack": ["TypeScript", "React", "Vite", "Three.js", "Canvas", "Vitest", "Playwright"]
 }

@@ -17,7 +17,7 @@ flowchart LR
     conjunto["Trio e prateleira"]
   end
 
-  subgraph site["src/site/ e src/map/"]
+  subgraph site["src/site/, src/map/ e src/scene/"]
     endereco["Endereço da página<br/>respostas e provas"]
     tela["Pergunta, resultado e prateleira"]
     relevo["Relevo"]
@@ -166,11 +166,21 @@ O relevo é a chance de agradar em cada ponto do plano. Para cada favorita poss�
 
 A cor dos degraus vai da torra clara à escura com valores medidos em grãos ([Anokye-Bempah e outros, 2025](https://doi.org/10.1038/s41598-025-06601-w)).
 
+### As maquetes em 3D
+
+`src/scene/` monta o relevo, o motor e as centenas de cápsulas em WebGL. Cada cena recebe números e devolve onde cada ponto caiu na tela. As etiquetas continuam em HTML, por cima.
+
+- **Placas.** Cada curva de nível vira uma placa com tampo, laterais e textura de café moído. Refazer todas custa cerca de 5 ms, medidos no Node, o que cabe num quadro de 16.
+- **Enquadramento.** A câmera se afasta conforme o cume sobe e não muda de distância quando a pessoa gira a maquete.
+- **Reserva.** Sem placa de vídeo, ou se a cena falhar, o relevo é desenhado em canvas por `src/map/relief.ts`, o mesmo código da carta para baixar.
+
+O porquê está na [decisão 0010](decisoes/0010-cena-3d.md).
+
 ## O site
 
 - **HTML pronto por idioma.** O build grava cinco páginas completas. O texto existe antes do JavaScript, para gente e para buscador.
 - **Um texto, cinco idiomas.** O português define a forma e os outros são conferidos pelo TypeScript: falta de tradução não compila.
-- **Peso.** Na primeira visita, cerca de 110 kB comprimidos de texto e código, mais uma fonte de 33 kB. A carta para baixar só é carregada quando alguém pede.
+- **Peso.** Na primeira visita, cerca de 110 kB comprimidos de texto e código, mais uma fonte de 33 kB. As maquetes em 3D somam cerca de 140 kB, baixados depois que o teste já funciona. A carta para baixar só é carregada quando alguém pede.
 - **Nenhum pedido a terceiros.** Um teste de tela falha se a página falar com outro endereço.
 - **Caminhos relativos.** O mesmo build funciona na raiz ou dentro de outro site.
 

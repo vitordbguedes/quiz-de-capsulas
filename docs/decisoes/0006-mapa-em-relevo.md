@@ -19,5 +19,6 @@ A terceira. Uma montanha larga quer dizer dúvida, um pico quer dizer certeza, e
 ## Consequências
 
 - Pôr 14 atributos num plano distorce as distâncias em cerca de 0,19. O mapa ilustra e a conta usa os 14.
-- O desenho é feito em canvas, sem biblioteca 3D, e o texto da página repete o que ele mostra para quem usa leitor de tela.
+- O texto da página repete o que o desenho mostra, para quem usa leitor de tela.
+- O relevo começou em canvas, sem biblioteca 3D. A [decisão 0010](0010-cena-3d.md) mudou isso e manteve o canvas como reserva.
 - A mesma imagem serve à prateleira: em vez da dúvida sobre uma pessoa, o relevo mostra a demanda de um público.

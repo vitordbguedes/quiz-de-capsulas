@@ -19,7 +19,7 @@ import {
   readPalette,
 } from "./drawing.ts";
 import { drawHeat } from "./heat.ts";
-import { placeLabels } from "./labels.ts";
+import { type Box, placeLabels } from "./labels.ts";
 
 export type View = "relief" | "plan";
 
@@ -174,6 +174,7 @@ export function ReliefMap({
         width,
         height,
         gap: 10 + 14 * tilt,
+        keepClear: scene.current ? decided.map((c) => standing(locate(positions[c]), locate(positions[c], 1.5))) : [],
       });
       drawStems(context, stems, colors);
       if (!scene.current) drawMarkers(context, { points: anchors.current, allowed, decided, heights, colors });
@@ -256,6 +257,12 @@ export function ReliefMap({
       ))}
     </div>
   );
+}
+
+/** O retângulo que uma cápsula em pé ocupa na tela. */
+function standing(foot: Point, top: Point): Box {
+  const half = Math.hypot(top.x - foot.x, top.y - foot.y) * 0.5;
+  return { left: foot.x - half, right: foot.x + half, top: top.y, bottom: foot.y };
 }
 
 function fitCanvas(surface: HTMLCanvasElement, context: CanvasRenderingContext2D, width: number, height: number): void {

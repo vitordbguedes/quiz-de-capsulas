@@ -1,5 +1,13 @@
 # Mudanças
 
+## 2.1.0, 28 de dezembro de 2026
+
+- O relevo virou uma maquete em 3D, montada placa por placa, que dá para girar. Sem placa de vídeo, o desenho em canvas continua valendo.
+- O motor aparece por dentro: quatro bandejas mostram a pergunta escolhida, a resposta, a dúvida e a chance de agradar. A tabela do registro comanda qual resposta está em cena.
+- O resultado da avaliação ganhou cem cápsulas por método, em pé quando a pessoa gostou do que recebeu.
+- O fundo da bancada é o mapa visto como calor, nas cores da torra.
+- Títulos no centro, colunas alinhadas do começo ao fim, barra com os trechos da página e três números logo abaixo do teste.
+
 ## 2.0.1, 28 de dezembro de 2026
 
 - Selo de autoria no topo e no rodapé, com copyright. A licença MIT saiu: o código fica público para leitura, com todos os direitos reservados.

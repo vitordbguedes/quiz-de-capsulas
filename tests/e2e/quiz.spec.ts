@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
+import { watch } from "./watch.ts";
 
 const finished = "#milk.half_dessert.none_foam.thin_sugar.touch_size.cup_spice.sometimes";
 const languages = [
@@ -9,20 +10,6 @@ const languages = [
   ["it/", "it-IT", "Quale capsula di caffè fa per te?"],
   ["fr/", "fr-FR", "Quelle capsule de café vous correspond ?"],
 ] as const;
-
-/** Falha o teste se a página acusar erro ou falar com outro servidor. */
-function watch(page: Page): string[] {
-  const problems: string[] = [];
-  page.on("pageerror", (error) => problems.push(error.message));
-  page.on("console", (message) => {
-    if (message.type() === "error") problems.push(message.text());
-  });
-  page.on("request", (request) => {
-    const { protocol, hostname } = new URL(request.url());
-    if (protocol.startsWith("http") && hostname !== "127.0.0.1") problems.push(`Pedido para ${hostname}`);
-  });
-  return problems;
-}
 
 async function answerUntilResult(page: Page): Promise<number> {
   const result = page.locator(".result h2");
@@ -73,7 +60,7 @@ test("o botão Voltar do navegador desfaz a última resposta", async ({ page }) 
 test("dá para responder só com o teclado", async ({ page, isMobile }) => {
   test.skip(isMobile, "Celular não tem teclado físico");
   await page.goto("./");
-  await expect(page.locator(".bench-map canvas")).toBeVisible();
+  await expect(page.locator(".bench-map canvas").last()).toBeVisible();
   for (let i = 0; i < 9 && !(await page.locator(".result h2").isVisible()); i++) {
     await page.keyboard.press("1");
     await page.waitForTimeout(60);
@@ -92,6 +79,7 @@ test("deixar o leite de fora muda a indicação", async ({ page }) => {
 
 test("contar que não gostou leva a outra cápsula e mantém o trio", async ({ page }) => {
   await page.goto(`./${finished}`);
+  await expect(page.locator(".tasting li")).toHaveCount(3);
   const trio = await page.locator(".tasting li b").allTextContents();
   await page.getByRole("button", { name: "Flat White: Não gostei" }).click();
   await expect(page.locator(".result h2")).not.toHaveText("Flat White");
@@ -159,7 +147,7 @@ test("o link do piloto acrescenta a cápsula de comparação às provas", async 
   await page.getByRole("button", { name: "Flat White: Gostei", exact: true }).click();
   await page.getByRole("button", { name: "Lungo: Não gostei" }).click();
   await expect(page).toHaveURL(/controle\.lungo_.*prova\.flat-white\.sim_prova\.lungo\.nao/);
-  await page.getByRole("button", { name: "Refazer" }).click();
+  await page.getByRole("button", { name: "Refazer", exact: true }).click();
   await expect(page).toHaveURL(/#controle\.lungo$/);
 });
 
@@ -186,4 +174,15 @@ test("cabe em telas de 320 a 1920 pixels sem rolar para o lado", async ({ page }
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(overflow, `${width} px`).toBeLessThanOrEqual(0);
   }
+});
+
+test("a tabela do motor comanda a conta e a barra leva a cada trecho", async ({ page, isMobile }) => {
+  await page.goto(`./${finished}`);
+  await page.getByRole("button", { name: "Refazer a conta da resposta 4" }).click();
+  await expect(page.locator(".log tr[aria-current]")).toContainText("Só um toque");
+  await expect(page.locator(".engine-model li").last()).toContainText("Flat White, 69%");
+  if (isMobile) return;
+  await page.getByRole("button", { name: "Prateleira", exact: true }).click();
+  await expect(page.locator(".shelf h2")).toBeInViewport();
+  expect(page.url()).toContain(finished);
 });
