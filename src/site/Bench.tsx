@@ -160,6 +160,28 @@ export function Bench({ state, survey }: Props) {
             {copy.quiz.caffeine}
           </label>
         </fieldset>
+        <div className="bench-own">
+          {session.available ? (
+            <>
+              <p>
+                {survey.unavailable
+                  ? copy.own.unavailable
+                  : copy.own.active(formatNumber(copy, session.available.length))}
+              </p>
+              <button
+                type="button"
+                className="link"
+                onClick={() => state.open({ ...address, session: { ...session, available: undefined }, names: {} })}
+              >
+                {copy.own.whole}
+              </button>
+            </>
+          ) : (
+            <button type="button" className="more" onClick={() => document.getElementById("uso")?.scrollIntoView()}>
+              {copy.own.invite}
+            </button>
+          )}
+        </div>
       </div>
     </section>
   );

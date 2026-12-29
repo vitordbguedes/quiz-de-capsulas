@@ -1,5 +1,13 @@
 # Mudanças
 
+## 2.2.0, 29 de dezembro de 2026
+
+- Quem visita usa o quiz com as próprias cápsulas: marca os tipos que tem, escreve o nome da embalagem e o teste indica só entre elas.
+- A lista vira um link e um QR code para clientes, colegas ou visitas. O link leva a lista, e nada passa por servidor.
+- Os links de resultado colados na página são lidos ali mesmo: cápsulas mais indicadas, quem provou e gostou, e a regra do piloto.
+- A prateleira também sai das vendas ou das respostas reais de quem usa.
+- Símbolo de autoria redesenhado. O nome completo fica só no rodapé.
+
 ## 2.1.0, 28 de dezembro de 2026
 
 - O relevo virou uma maquete em 3D, montada placa por placa, que dá para girar. Sem placa de vídeo, o desenho em canvas continua valendo.

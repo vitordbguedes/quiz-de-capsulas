@@ -158,6 +158,12 @@ As respostas ficam no fragmento, a parte depois do `#`, que o navegador não env
 
 O que o leitor não reconhece, ele ignora: um link antigo ou cortado ainda abre.
 
+### A lista de quem usa
+
+Marcar cápsulas acrescenta `tem.espresso`, ou `tem.espresso.Nome%20da%20caixa`, ao endereço. A lista limita o que pode ser indicado e o que entra no trio, mas não muda o que o motor aprende sobre o gosto: a favorita pode ser uma cápsula que a pessoa não tem. Se nada na lista atende a uma restrição, a página avisa e usa o catálogo inteiro.
+
+Vendas, nomes e respostas coladas ficam no armazenamento do navegador (`src/site/own-list.ts`). `src/site/own-shelf.ts` transforma as vendas em votos, ou soma a dúvida de cada resposta, e chama a mesma escolha de prateleira usada nos públicos simulados.
+
 ## O mapa
 
 `npm run map` acha posições no plano cujas distâncias imitam as dos 14 atributos (escalonamento multidimensional, com 80 pontos de partida). A distorção que sobra é 0,19 na medida de Kruskal, em que 0 seria perfeito. Por isso o mapa ilustra e a conta usa os 14 atributos.

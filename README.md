@@ -15,8 +15,9 @@ Essa última frase é hipótese minha. O [piloto](docs/piloto.md) existe para te
 ## O que o produto faz
 
 - **Para quem compra:** faz de 3 a 8 perguntas, indica uma cápsula com a chance de ela agradar e sugere três para provar antes de comprar a caixa. Quem provou conta se gostou, e a indicação se ajusta.
+- **Com as cápsulas de quem usa:** a pessoa marca o que tem em casa ou na loja, e o teste indica só entre elas. A lista vira link e QR code, e as respostas coladas de volta montam a prateleira.
 - **Para quem vende:** soma as respostas de um público e monta a prateleira que deixa menos gente sem opção.
-- **Para quem decide se isso presta:** cada link guarda respostas e provas, sem nome nem email. `npm run pilot` lê uma lista de links e diz se o quiz ganhou da cápsula mais vendida.
+- **Para quem decide se isso presta:** cada link guarda respostas e provas, sem nome nem email. A página, ou `npm run pilot`, lê uma lista de links e diz se o quiz ganhou da cápsula mais vendida.
 
 O resultado aparece como uma carta topográfica: a altura de cada ponto é a chance de agradar, e o cume é a indicação.
 
@@ -89,6 +90,6 @@ Uma prova às cegas com cem pessoas, em que cada uma prova a cápsula indicada e
 
 ## Autoria
 
-Projeto autoral de Vitor Guedes, sem ligação com nenhuma marca de café. Construído com agentes de IA; a regra de negócio, a decisão de produto e a validação são minhas. O que mudou em cada versão está no [CHANGELOG](CHANGELOG.md).
+Projeto autoral, sem ligação com nenhuma marca de café. Construído com agentes de IA; a regra de negócio, a decisão de produto e a validação são minhas. O que mudou em cada versão está no [CHANGELOG](CHANGELOG.md).
 
 © 2026 Vitor Guedes. Todos os direitos reservados. O código está público para leitura e avaliação; os termos estão em [LICENSE](LICENSE).

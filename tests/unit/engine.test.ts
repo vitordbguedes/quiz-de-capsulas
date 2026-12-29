@@ -25,6 +25,28 @@ describe("a conta", () => {
     );
   });
 
+  it("indica só o que a pessoa tem, sem mudar o que aprendeu do gosto dela", async () => {
+    const lists = fc.uniqueArray(fc.constantFrom(...capsules.map(({ id }) => id)), { minLength: 1 });
+    await fc.assert(
+      fc.property(sessions, lists, (session, available) => {
+        const whole = runSurvey(session);
+        const own = runSurvey({ ...session, available });
+        expect(own.current.belief).toEqual(whole.current.belief);
+        const { best, trio } = recommend(own);
+        const options = own.unavailable ? whole.allowed : own.allowed;
+        for (const c of [best, ...trio.chosen]) expect(options[c]).toBe(true);
+        if (!own.unavailable) for (const c of trio.chosen) expect(available).toContain(capsules[c].id);
+      }),
+    );
+  });
+
+  it("avisa quando nada na lista atende à restrição", () => {
+    const restrictions = { noMilk: true, noCaffeine: false };
+    const survey = runSurvey({ ...emptySession, restrictions, available: ["latte", "cappuccino"] });
+    expect(survey.unavailable).toBe(true);
+    expect(survey.allowed[survey.current.best]).toBe(true);
+  });
+
   it("não depende da ordem das respostas", async () => {
     await fc.assert(
       fc.property(answers, (evidence) => {

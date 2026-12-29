@@ -54,6 +54,11 @@ export type Evidence =
 export interface Session {
   readonly restrictions: Restrictions;
   readonly evidence: readonly Evidence[];
+  /**
+   * As cápsulas que a pessoa ou a loja tem. Sem a lista, vale o catálogo inteiro. Não muda o que o
+   * motor aprende sobre o gosto: a favorita pode ser uma que não está na lista.
+   */
+  readonly available?: readonly string[] | undefined;
 }
 
 export const emptySession: Session = { restrictions: noRestrictions, evidence: [] };
@@ -75,7 +80,10 @@ export const stopping = {
 } as const;
 
 export interface Survey {
+  /** Quais cápsulas podem ser indicadas. */
   readonly allowed: readonly boolean[];
+  /** A lista existe, mas nada nela atende às restrições. A indicação usa o catálogo inteiro. */
+  readonly unavailable: boolean;
   /** O estado antes da primeira evidência e depois de cada uma. */
   readonly stages: readonly Stage[];
   readonly current: Stage;
@@ -86,8 +94,11 @@ export interface Survey {
 }
 
 export function runSurvey(session: Session, { likelihoods, affinity, calibration }: Engine = engine): Survey {
-  const allowed = allowedCapsules(session.restrictions);
-  let belief = uniformBelief(allowed);
+  const tolerated = allowedCapsules(session.restrictions);
+  const listed = tolerated.map((ok, c) => ok && (session.available?.includes(capsules[c].id) ?? true));
+  const unavailable = !listed.includes(true);
+  const allowed = unavailable ? tolerated : listed;
+  let belief = uniformBelief(tolerated);
   const asked = new Set<number>();
   const tasted = new Map<number, boolean>();
   const describe = (state: Belief): Stage => {
@@ -116,9 +127,12 @@ export function runSurvey(session: Session, { likelihoods, affinity, calibration
   }
 
   const open = questions.map((_, q) => q).filter((q) => !asked.has(q));
-  const remaining = valueQuestions(belief, open, likelihoods, affinity).sort((a, b) => b.information - a.information);
+  const remaining = valueQuestions(belief, open, likelihoods, affinity, allowed).sort(
+    (a, b) => b.information - a.information,
+  );
   const current = stages[stages.length - 1];
-  return { allowed, stages, current, remaining, next: shouldStop(asked.size, remaining) ? null : remaining[0] };
+  const next = shouldStop(asked.size, remaining) ? null : remaining[0];
+  return { allowed, unavailable, stages, current, remaining, next };
 }
 
 function shouldStop(askedCount: number, remaining: readonly QuestionValue[]): boolean {

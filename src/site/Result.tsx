@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { capsuleIndex, capsules } from "../engine/catalog.ts";
 import { recommend, type Survey } from "../engine/engine.ts";
 import { descriptionOf, formatNumber, formatPercent, nameOf, useCopy } from "./copy.ts";
+import { changeOwnList, ownIds, useOwnList } from "./own-list.ts";
 import { ChangeList, PathList } from "./Path.tsx";
 import type { useAddress } from "./useAddress.ts";
 
@@ -50,7 +51,7 @@ export function Result({ state, survey, answered, onMore }: Props) {
           <>
             <b>{formatPercent(copy, approval[best])}</b>
             <span>
-              {copy.result.chance}. {copy.result.baseline(formatPercent(copy, 0.2))}
+              {copy.result.chance}.{!address.session.available && ` ${copy.result.baseline(formatPercent(copy, 0.2))}`}
             </span>
           </>
         )}
@@ -66,9 +67,31 @@ export function Result({ state, survey, answered, onMore }: Props) {
       )}
 
       <Tasting state={state} trio={trio.chosen} coverage={trio.coverage} verdicts={verdicts} survey={survey} />
+      <SaveAnswer onSaved={restart} />
       <PathList session={address.session} survey={answered} />
       <ChangeList session={address.session} />
     </div>
+  );
+}
+
+/** Num balcão, várias pessoas respondem no mesmo aparelho. Só aparece para quem montou uma lista nele. */
+function SaveAnswer({ onSaved }: { readonly onSaved: () => void }) {
+  const copy = useCopy();
+  const list = useOwnList();
+  if (ownIds(list).length === 0) return null;
+  return (
+    <p className="result-save">
+      <button
+        type="button"
+        className="button"
+        onClick={() => {
+          changeOwnList((now) => ({ ...now, answers: `${now.answers.trimEnd()}\n${location.href}`.trimStart() }));
+          onSaved();
+        }}
+      >
+        {copy.own.save}
+      </button>
+    </p>
   );
 }
 
@@ -136,8 +159,8 @@ function Tasting({ state, trio, coverage, verdicts, survey }: TastingProps) {
   const tastings = compared === null || trio.includes(compared) ? trio : [...trio, compared];
   return (
     <section className="tasting">
-      <h3>{copy.result.trio}</h3>
-      <p>{copy.result.trioText(formatPercent(copy, coverage))}</p>
+      <h3>{trio.length === 3 ? copy.result.trio : copy.result.trioFew}</h3>
+      {trio.length === 3 && <p>{copy.result.trioText(formatPercent(copy, coverage))}</p>}
       <ul>
         {tastings.map((c) => {
           const { id } = capsules[c];

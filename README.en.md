@@ -73,6 +73,6 @@ A blind tasting with one hundred people, each trying the recommended capsule and
 
 ## Authorship
 
-An original project by Vitor Guedes, not affiliated with any coffee brand. Built with AI agents; the business rules, the product decisions and the validation are mine.
+An original project, not affiliated with any coffee brand. Built with AI agents; the business rules, the product decisions and the validation are mine.
 
 © 2026 Vitor Guedes. All rights reserved. The code is public for reading and evaluation; the terms are in [LICENSE](LICENSE).

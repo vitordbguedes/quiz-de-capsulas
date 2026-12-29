@@ -4,6 +4,8 @@
  *   npm run screens                 atualiza public/capa.jpg e a imagem do README
  *   npm run screens -- <pasta>      também grava tela-desktop.webp e tela-celular.webp
  */
+
+import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { chromium, devices, type Page } from "@playwright/test";
 import sharp from "sharp";
@@ -39,7 +41,14 @@ await cover.addStyleTag({
   `,
 });
 await cover.waitForTimeout(1500);
+/** O símbolo do autor, no canto da imagem de compartilhamento. */
+const mark = (await readFile("public/favicon.svg", "utf8"))
+  .replace(/<style>.*?<\/style>/, "")
+  .replace("<path", '<path fill="#ece8d8"');
 await sharp(await cover.screenshot())
+  .composite([
+    { input: await sharp(Buffer.from(mark), { density: 200 }).resize(64).png().toBuffer(), left: 1088, top: 48 },
+  ])
   .jpeg({ quality: 86, mozjpeg: true })
   .toFile("public/capa.jpg");
 

@@ -91,7 +91,7 @@ export function drawCard(canvas: HTMLCanvasElement, { copy, survey, session, lin
   let y = 1074;
   rule(y, 4);
   y += 54;
-  write(copy.result.trio, EDGE, y, 38, 700);
+  write(trio.chosen.length === 3 ? copy.result.trio : copy.result.trioFew, EDGE, y, 38, 700);
   y += 24;
   for (const [index, c] of trio.chosen.entries()) {
     rule(y);

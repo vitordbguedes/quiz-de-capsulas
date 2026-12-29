@@ -4,7 +4,7 @@ export const en: Copy = {
   lang: "en",
   locale: "en-US",
   meta: {
-    title: "Capsule Quiz | Vitor Guedes",
+    title: "Capsule Quiz",
     description:
       "A test of 3 to 8 questions that recommends coffee capsules and shows its work: deterministic engine, taste map and reproducible evaluation.",
   },
@@ -12,12 +12,12 @@ export const en: Copy = {
     sections: {
       label: "On this page",
       test: "Test",
+      use: "Your capsules",
       engine: "Engine",
       evidence: "Evidence",
       shelf: "Shelf",
       sheet: "Facts",
     },
-    by: "A project by Vitor Guedes",
     project: "Capsule Quiz",
     language: "Language",
     code: "Code",
@@ -71,6 +71,7 @@ export const en: Copy = {
         ? `It would raise the chance by ${points} points on average.`
         : "One more answer would not change the chance.") + (stopped ? " That is why the test stopped here." : ""),
     trio: "Taste three before you buy the box",
+    trioFew: "Taste before you buy the box",
     trioText: (chance) =>
       `${chance} chance that you will like at least one. The second and third cover what the first one misses, which is why they are not the closest matches to it.`,
     tasted: "Tried them already? Say so and the recommendation adjusts.",
@@ -91,6 +92,49 @@ export const en: Copy = {
     title: "Taste card",
     scan: "Tried them? Scan the code and say which ones you liked.",
     file: "taste-card",
+  },
+  own: {
+    title: "Use it with the capsules you have",
+    intro:
+      "Tick the types you have in your kitchen, office or store. The quiz then recommends only from those, under the name on the box.",
+    groups: { black: "Black coffee", milk: "With milk", sweet: "Sweet", "no-coffee": "No coffee" },
+    name: "Name on the box",
+    sold: "Sold per month",
+    field: (label, type) => `${label}: ${type}`,
+    count: (n) => `Capsules ticked: ${n}`,
+    few: "Tick at least three. With fewer, the quiz uses the whole catalogue.",
+    start: "Take the quiz with these",
+    clear: "Untick all",
+    toShelf: "Build the shelf from these sales",
+    note: "The list stays in this browser. Each capsule uses the profile of the type you ticked, so two brands of the same type count as equal.",
+    active: (n) => `Recommending only from the capsules on the list: ${n}.`,
+    unavailable: "Nothing on the list meets that restriction. This recommendation uses the whole catalogue.",
+    whole: "Use the whole catalogue",
+    invite: "Use only the capsules I have",
+    save: "Save the answer and pass to the next person",
+    share: "Invite the people who will drink it",
+    shareText:
+      "The link opens the quiz with your list. Send it to customers, colleagues or guests, or print the code and leave it by the machine.",
+    copy: "Copy the quiz link",
+    qr: "QR code for the quiz with your list",
+    download: "Download the QR code",
+    file: "capsule-quiz-qr",
+    compare: (name) => `Ask them to taste the best seller too: ${name}`,
+    collect: "Collect the answers",
+    collectText:
+      "Paste the result links people send back. You can paste the whole conversation. If everyone answers on this device, use the save button at the end of each quiz.",
+    links: "Result links",
+    read: (people, ignored) => `Answers read: ${people}. Links ignored: ${ignored}.`,
+    none: "No answers yet.",
+    top: (names) => `Most recommended: ${names}.`,
+    liked: (liked, tasted) => `Tasted the recommended one: ${tasted}. Liked it: ${liked}.`,
+    pilot: (people, recommended, control, low, high) =>
+      `Also tasted the best seller: ${people}. ${recommended} liked the recommended one and ${control} liked the best seller. The difference is between ${low} and ${high} points.`,
+    early: (missing) => `To draw a conclusion, ${missing} more people are needed to reach the protocol's one hundred.`,
+    passed: "The recommended one is liked more: the whole interval is above zero.",
+    open: "It is too soon to say which one is liked more: the interval includes zero.",
+    failed: "The best seller is liked more. For this audience, the quiz does not help.",
+    collectShelf: "Build the shelf from these answers",
   },
   metrics: {
     liked: (random) => `of the simulated people like the recommended capsule. At random it would be ${random}.`,
@@ -196,6 +240,14 @@ export const en: Copy = {
     link: "How the evaluation works (in Portuguese)",
   },
   shelf: {
+    ownSales: "Your sales",
+    ownAnswers: "Answers I collected",
+    bestSelling: "Best sellers",
+    mostRecommended: "Most recommended",
+    ownReach: (n) => `To serve 9 in 10 people, ${n} complementary capsules are enough.`,
+    ownNote:
+      "The engine's estimate from the data you entered. Sales only show what was already on sale: people who wanted something else are not counted.",
+    invite: "Build it with my store's data",
     title: "The same answers can stock the shelf",
     intro:
       "When many people answer, the map stops showing one person's taste and starts showing an audience's. The store can then ask a different question: with only a few slots, which capsules leave the fewest people without an option?",
@@ -249,7 +301,7 @@ export const en: Copy = {
       ["If it fails", "I recalibrate the engine with the real answers before trying again."],
       ["What to track afterwards", "Repurchase of the capsule within 30 days, returned boxes and time to decide."],
     ],
-    tool: "The tool is ready. Each link stores answers and tastings, with no name or email, and npm run pilot reads the list of links and works out the result.",
+    tool: "The tool is already on this page: tick the capsules, share the link and paste the answers. Each link stores answers and tastings, with no name or email.",
     link: "The pilot protocol (in Portuguese)",
   },
   sheet: {

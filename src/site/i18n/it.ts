@@ -4,7 +4,7 @@ export const it: Copy = {
   lang: "it",
   locale: "it-IT",
   meta: {
-    title: "Quiz delle Capsule | Vitor Guedes",
+    title: "Quiz delle Capsule",
     description:
       "Un test da 3 a 8 domande che consiglia capsule di caffè e mostra i conti: motore deterministico, mappa del gusto e valutazione riproducibile.",
   },
@@ -12,12 +12,12 @@ export const it: Copy = {
     sections: {
       label: "In questa pagina",
       test: "Test",
+      use: "Le tue capsule",
       engine: "Motore",
       evidence: "Prove",
       shelf: "Scaffale",
       sheet: "Scheda",
     },
-    by: "Progetto di Vitor Guedes",
     project: "Quiz delle Capsule",
     language: "Lingua",
     code: "Codice",
@@ -72,6 +72,7 @@ export const it: Copy = {
         : "Un'altra risposta non cambierebbe la probabilità.") +
       (stopped ? " Per questo il test si è fermato qui." : ""),
     trio: "Assaggiane tre prima di comprare la scatola",
+    trioFew: "Assaggia prima di comprare la scatola",
     trioText: (chance) =>
       `${chance} di probabilità che almeno una ti piaccia. La seconda e la terza coprono ciò che la prima lascia fuori, per questo non sono le più simili a lei.`,
     tasted: "Le hai già provate? Dillo e il consiglio si adatta.",
@@ -92,6 +93,49 @@ export const it: Copy = {
     title: "Carta del gusto",
     scan: "Le hai provate? Apri il codice e racconta quali ti sono piaciute.",
     file: "carta-del-gusto",
+  },
+  own: {
+    title: "Usalo con le capsule che hai",
+    intro:
+      "Segna i tipi che hai in cucina, in ufficio o in negozio. Il test consiglia solo tra quelli, con il nome scritto sulla confezione.",
+    groups: { black: "Caffè nero", milk: "Con latte", sweet: "Dolci", "no-coffee": "Senza caffè" },
+    name: "Nome sulla confezione",
+    sold: "Vendite al mese",
+    field: (label, type) => `${label}: ${type}`,
+    count: (n) => `Capsule segnate: ${n}`,
+    few: "Segnane almeno tre. Con meno, il test usa tutto il catalogo.",
+    start: "Fare il test con queste",
+    clear: "Deselezionare tutte",
+    toShelf: "Comporre lo scaffale con queste vendite",
+    note: "La lista resta in questo browser. Ogni capsula usa il profilo del tipo che hai segnato, quindi due marche dello stesso tipo contano come uguali.",
+    active: (n) => `Consiglio solo tra le capsule della lista: ${n}.`,
+    unavailable: "Niente nella lista rispetta questa restrizione. Questo consiglio usa tutto il catalogo.",
+    whole: "Usare tutto il catalogo",
+    invite: "Usare solo le capsule che ho",
+    save: "Salvare la risposta e passare alla prossima persona",
+    share: "Invita chi lo berrà",
+    shareText:
+      "Il link apre il test con la tua lista. Mandalo a clienti, colleghi o ospiti, oppure stampa il codice e lascialo accanto alla macchina.",
+    copy: "Copiare il link del test",
+    qr: "Codice QR del test con la tua lista",
+    download: "Scaricare il codice QR",
+    file: "quiz-delle-capsule-qr",
+    compare: (name) => `Chiedere di assaggiare anche la più venduta: ${name}`,
+    collect: "Raccogli le risposte",
+    collectText:
+      "Incolla i link dei risultati che ti rimandano. Puoi incollare tutta la conversazione. Se tutti rispondono su questo dispositivo, usa il pulsante per salvare alla fine di ogni test.",
+    links: "Link dei risultati",
+    read: (people, ignored) => `Risposte lette: ${people}. Link ignorati: ${ignored}.`,
+    none: "Ancora nessuna risposta.",
+    top: (names) => `Più consigliate: ${names}.`,
+    liked: (liked, tasted) => `Hanno assaggiato la consigliata: ${tasted}. È piaciuta a: ${liked}.`,
+    pilot: (people, recommended, control, low, high) =>
+      `Hanno assaggiato anche la più venduta: ${people}. La consigliata è piaciuta al ${recommended} e la più venduta al ${control}. La differenza è tra ${low} e ${high} punti.`,
+    early: (missing) => `Per trarre conclusioni mancano ${missing} persone alle cento del protocollo.`,
+    passed: "La consigliata piace di più: tutto l'intervallo è sopra lo zero.",
+    open: "Non si può ancora dire quale piaccia di più: l'intervallo include lo zero.",
+    failed: "La più venduta piace di più. Con questo pubblico il quiz non aiuta.",
+    collectShelf: "Comporre lo scaffale con queste risposte",
   },
   metrics: {
     liked: (random) => `delle persone simulate apprezza la capsula consigliata. A caso sarebbe il ${random}.`,
@@ -198,6 +242,14 @@ export const it: Copy = {
     link: "Come funziona la valutazione (in portoghese)",
   },
   shelf: {
+    ownSales: "Le tue vendite",
+    ownAnswers: "Risposte raccolte",
+    bestSelling: "Più vendute",
+    mostRecommended: "Più consigliate",
+    ownReach: (n) => `Per servire 9 persone su 10 bastano ${n} capsule che si completano.`,
+    ownNote:
+      "Stima del motore con i dati che hai inserito. Le vendite mostrano solo ciò che era già in vendita: chi voleva altro non entra nel conto.",
+    invite: "Comporlo con i dati del mio negozio",
     title: "Le stesse risposte riempiono lo scaffale",
     intro:
       "Quando rispondono in tanti, la mappa smette di mostrare il gusto di una persona e mostra quello di un pubblico. Il negozio può allora farsi un'altra domanda: con pochi posti, quali capsule lasciano meno gente senza un'opzione?",
@@ -254,7 +306,7 @@ export const it: Copy = {
       ["Se non passa", "Ricalibro il motore con le risposte reali prima di riprovare."],
       ["Che cosa seguire dopo", "Riacquisto della capsula entro 30 giorni, scatole restituite e tempo per decidere."],
     ],
-    tool: "Lo strumento esiste già. Ogni link conserva risposte e assaggi, senza nome né email, e npm run pilot legge la lista dei link e calcola il risultato.",
+    tool: "Lo strumento è già in questa pagina: segna le capsule, condividi il link e incolla le risposte. Ogni link conserva risposte e assaggi, senza nome né email.",
     link: "Il protocollo del pilota (in portoghese)",
   },
   sheet: {

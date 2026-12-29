@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useSyncExternalStore } from "react";
-import { type Evidence, emptySession, type Restrictions } from "../engine/engine.ts";
+import type { Evidence, Restrictions } from "../engine/engine.ts";
 import { type Address, decodeAddress, encodeAddress } from "./session-url.ts";
 
 const CHANGED = "addresschange";
@@ -78,11 +78,12 @@ export function useAddress() {
 
   const finish = useCallback(() => go({ ...address, early: true }), [address]);
   const restart = useCallback(() => {
-    const { restrictions } = address.session;
-    go({ ...address, early: false, session: { ...emptySession, restrictions } });
+    go({ ...address, early: false, session: { ...address.session, evidence: [] } });
   }, [address]);
+  /** Troca o teste inteiro: começar com a própria lista, ou voltar ao catálogo. */
+  const open = useCallback((next: Address) => go(next), []);
 
-  return { address, add, taste, restrict, back, finish, restart };
+  return { address, add, taste, restrict, back, finish, restart, open };
 }
 
 export type AddressActions = Omit<ReturnType<typeof useAddress>, "address">;

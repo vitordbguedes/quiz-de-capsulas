@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { compare, readParticipant, summarize } from "../../evaluation/pilot.ts";
 import { capsules } from "../../src/engine/catalog.ts";
 import { runSurvey } from "../../src/engine/engine.ts";
 import { createRandom } from "../../src/population/random.ts";
+import { compare, readParticipant, summarize } from "../../src/site/pilot.ts";
 import { decodeAddress } from "../../src/site/session-url.ts";
 
 const page = "https://exemplo.org/quiz/#";

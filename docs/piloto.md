@@ -42,6 +42,8 @@ A regra não muda depois que o primeiro dado chega.
 
 ## Como ler o resultado
 
+No site, em "Suas cápsulas", basta colar os links. A conclusão só aparece com cem pessoas. Pelo terminal:
+
 ```sh
 npm run pilot -- links.txt
 ```

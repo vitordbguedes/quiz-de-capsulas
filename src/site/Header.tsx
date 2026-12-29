@@ -9,6 +9,7 @@ const names = { pt: "Português", en: "English", es: "Español", it: "Italiano",
 /** Os trechos da página, na ordem de leitura. */
 const sections = [
   ["teste", "test"],
+  ["uso", "use"],
   ["motor", "engine"],
   ["evidencia", "evidence"],
   ["prateleira", "shelf"],
@@ -42,12 +43,11 @@ export function Header() {
       <button type="button" className="top-skip" onClick={() => document.getElementById("teste")?.focus()}>
         {copy.header.skip}
       </button>
-      <Mark />
+      <a className="top-home" href={portfolioUrl(copy.lang)} aria-label={copy.footer.portfolio}>
+        <Mark />
+      </a>
       <div className="top-name">
         <span>{copy.header.project}</span>
-        <a className="byline" href={portfolioUrl(copy.lang)}>
-          {copy.header.by}
-        </a>
       </div>
       <nav className="top-sections" aria-label={copy.header.sections.label}>
         {sections.map(([id, name]) => (

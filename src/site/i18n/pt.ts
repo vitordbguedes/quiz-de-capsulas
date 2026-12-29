@@ -2,7 +2,7 @@ export const pt = {
   lang: "pt",
   locale: "pt-BR",
   meta: {
-    title: "Quiz de Cápsulas | Vitor Guedes",
+    title: "Quiz de Cápsulas",
     description:
       "Um teste de 3 a 8 perguntas que indica cápsulas de café e mostra a conta: motor determinístico, mapa de sabor e avaliação reproduzível.",
   },
@@ -10,12 +10,12 @@ export const pt = {
     sections: {
       label: "Nesta página",
       test: "Teste",
+      use: "Suas cápsulas",
       engine: "Motor",
       evidence: "Evidência",
       shelf: "Prateleira",
       sheet: "Ficha",
     },
-    by: "Projeto de Vitor Guedes",
     project: "Quiz de Cápsulas",
     language: "Idioma",
     code: "Código",
@@ -69,6 +69,7 @@ export const pt = {
         ? `A chance subiria ${points} ${stopped ? "ponto" : "pontos"} em média.`
         : "Mais uma resposta não mudaria a chance.") + (stopped ? " Por isso o teste parou aqui." : ""),
     trio: "Prove três antes de comprar a caixa",
+    trioFew: "Prove antes de comprar a caixa",
     trioText: (chance: string) =>
       `${chance} de chance de pelo menos uma agradar. A segunda e a terceira cobrem o que a primeira deixa de fora, por isso não são as mais parecidas com ela.`,
     tasted: "Já provou? Conte e a indicação se ajusta.",
@@ -89,6 +90,52 @@ export const pt = {
     title: "Carta de sabor",
     scan: "Provou? Abra o código e conte do que gostou.",
     file: "carta-de-sabor",
+  },
+  own: {
+    title: "Use com as cápsulas que você tem",
+    intro:
+      "Marque os tipos que estão na sua cozinha, no escritório ou na sua loja. O teste passa a indicar só entre eles, com o nome que estiver na embalagem.",
+    groups: { black: "Café puro", milk: "Com leite", sweet: "Doces", "no-coffee": "Sem café" } as Record<
+      string,
+      string
+    >,
+    name: "Nome na embalagem",
+    sold: "Vendas no mês",
+    field: (label: string, type: string) => `${label}: ${type}`,
+    count: (n: string) => `Cápsulas marcadas: ${n}`,
+    few: "Marque pelo menos três. Com menos, o teste usa o catálogo inteiro.",
+    start: "Fazer o teste com elas",
+    clear: "Desmarcar todas",
+    toShelf: "Montar a prateleira com estas vendas",
+    note: "A lista fica só neste navegador. Cada cápsula usa o perfil do tipo que você marcou, então duas marcas do mesmo tipo contam como iguais.",
+    active: (n: string) => `Indicando só entre as cápsulas da lista: ${n}.`,
+    unavailable: "Nada na lista atende a essa restrição. Esta indicação usa o catálogo inteiro.",
+    whole: "Usar o catálogo inteiro",
+    invite: "Usar só as cápsulas que eu tenho",
+    save: "Guardar a resposta e passar à próxima pessoa",
+    share: "Convide quem vai tomar",
+    shareText:
+      "O link abre o teste com a sua lista. Mande para clientes, colegas ou visitas, ou imprima o código e deixe ao lado da máquina.",
+    copy: "Copiar o link do teste",
+    qr: "QR code do teste com a sua lista",
+    download: "Baixar o QR code",
+    file: "quiz-de-capsulas-qr",
+    compare: (name: string) => `Pedir que provem também a mais vendida: ${name}`,
+    collect: "Junte as respostas",
+    collectText:
+      "Cole os links de resultado que as pessoas mandarem de volta. Pode colar a conversa inteira. Se todos responderem neste aparelho, use o botão de guardar no fim de cada teste.",
+    links: "Links de resultado",
+    read: (people: string, ignored: string) => `Respostas lidas: ${people}. Links ignorados: ${ignored}.`,
+    none: "Nenhuma resposta ainda.",
+    top: (names: string) => `Mais indicadas: ${names}.`,
+    liked: (liked: string, tasted: string) => `Provaram a indicada: ${tasted}. Gostaram: ${liked}.`,
+    pilot: (people: string, recommended: string, control: string, low: string, high: string) =>
+      `Provaram também a mais vendida: ${people}. Gostaram da indicada ${recommended} e da mais vendida ${control}. A diferença fica entre ${low} e ${high} pontos.`,
+    early: (missing: string) => `Para tirar conclusão, faltam ${missing} pessoas para as cem do protocolo.`,
+    passed: "A indicada agrada mais: o intervalo inteiro fica acima de zero.",
+    open: "Ainda não dá para dizer qual agrada mais: o intervalo inclui o zero.",
+    failed: "A mais vendida agrada mais. Neste público, o quiz não ajuda.",
+    collectShelf: "Montar a prateleira com estas respostas",
   },
   metrics: {
     liked: (random: string) => `das pessoas simuladas gostam da cápsula indicada. Num sorteio seriam ${random}.`,
@@ -201,6 +248,14 @@ export const pt = {
     link: "Como a avaliação funciona",
   },
   shelf: {
+    ownSales: "Suas vendas",
+    ownAnswers: "Respostas que juntei",
+    bestSelling: "Mais vendidas",
+    mostRecommended: "Mais indicadas",
+    ownReach: (n: string) => `Para atender 9 em cada 10 pessoas, bastam ${n} cápsulas que se completam.`,
+    ownNote:
+      "Estimativa do motor com os dados que você informou. Venda mostra só o que já estava à venda: quem queria outra coisa não aparece na conta.",
+    invite: "Montar com os dados da minha loja",
     title: "As mesmas respostas montam a prateleira",
     intro:
       "Quando muita gente responde, o mapa deixa de mostrar o gosto de uma pessoa e passa a mostrar o de um público. A loja pode então fazer outra pergunta: com poucos lugares, quais cápsulas deixam menos gente sem opção?",
@@ -259,7 +314,7 @@ export const pt = {
       ["Se não passar", "Recalibro o motor com as respostas reais antes de tentar de novo."],
       ["O que acompanhar depois", "Recompra da cápsula em 30 dias, caixas devolvidas e tempo até decidir."],
     ] as readonly (readonly [string, string])[],
-    tool: "A ferramenta já existe. Cada link guarda respostas e provas, sem nome nem email, e npm run pilot lê a lista de links e calcula o resultado.",
+    tool: "A ferramenta já está nesta página: marque as cápsulas, espalhe o link e cole as respostas. Cada link guarda respostas e provas, sem nome nem email.",
     link: "O protocolo do piloto",
   },
   sheet: {

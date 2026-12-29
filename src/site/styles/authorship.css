@@ -6,10 +6,12 @@
   height: 1.4rem;
 }
 
-.byline {
+.top-home {
+  display: grid;
   flex: none;
-  color: var(--ink-soft);
-  font-size: 0.8125rem;
+  min-width: 1.75rem;
+  min-height: 2.5rem;
+  place-items: center start;
 }
 
 .authorship {
@@ -42,10 +44,6 @@
 }
 
 @media (max-width: 40rem) {
-  .byline {
-    font-size: 0.75rem;
-  }
-
   .authorship-links {
     margin-left: 0;
   }

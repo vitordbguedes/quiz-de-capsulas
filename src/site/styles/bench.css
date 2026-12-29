@@ -224,6 +224,19 @@
   cursor: pointer;
 }
 
+.bench-own {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1rem;
+  margin-top: 0.75rem;
+  font-size: 0.9375rem;
+}
+
+.result-save {
+  margin-top: 1.5rem;
+}
+
 .leave-out input {
   width: 1.125rem;
   height: 1.125rem;
