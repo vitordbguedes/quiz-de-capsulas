@@ -1,6 +1,6 @@
 {
   "name": "quiz-de-capsulas",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "private": true,
   "type": "module",
   "description": "Teste adaptativo que indica cápsulas de café e mostra a conta: mapa de sabor, motor determinístico e avaliação reproduzível.",

@@ -1,5 +1,9 @@
 # Mudanças
 
+## 2.2.1, 29 de dezembro de 2026
+
+- Símbolo de autoria final no topo, no rodapé, no ícone da guia e na imagem de compartilhamento.
+
 ## 2.2.0, 29 de dezembro de 2026
 
 - Quem visita usa o quiz com as próprias cápsulas: marca os tipos que tem, escreve o nome da embalagem e o teste indica só entre elas.
