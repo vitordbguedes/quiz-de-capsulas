@@ -5,6 +5,7 @@ import { positions } from "../map/layout.ts";
 import { drawRelief, toScreen } from "../map/relief.ts";
 import { heightAt, terrain } from "../map/terrain.ts";
 import { type Copy, descriptionOf, formatPercent, nameOf, optionText } from "./copy.ts";
+import { deliverCanvas } from "./deliver.ts";
 import { drawMarkers, drawSheetWords, readPalette } from "./map/drawing.ts";
 
 /** A6 em 300 dpi: cabe numa impressora de balcão e numa tela de celular. */
@@ -167,12 +168,5 @@ export async function downloadCard(contents: Contents): Promise<void> {
   await document.fonts.load(`700 40px ${FAMILY}`);
   const canvas = document.createElement("canvas");
   drawCard(canvas, contents);
-  const image = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
-  if (!image) throw new Error("A imagem não foi gerada");
-  const address = URL.createObjectURL(image);
-  const anchor = document.createElement("a");
-  anchor.href = address;
-  anchor.download = `${contents.copy.card.file}.png`;
-  anchor.click();
-  URL.revokeObjectURL(address);
+  await deliverCanvas(canvas, contents.copy.card.file);
 }

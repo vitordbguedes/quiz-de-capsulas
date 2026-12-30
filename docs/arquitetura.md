@@ -187,6 +187,7 @@ O porquê está na [decisão 0010](decisoes/0010-cena-3d.md).
 - **HTML pronto por idioma.** O build grava cinco páginas completas. O texto existe antes do JavaScript, para gente e para buscador.
 - **Um texto, cinco idiomas.** O português define a forma e os outros são conferidos pelo TypeScript: falta de tradução não compila.
 - **Peso.** Na primeira visita, cerca de 110 kB comprimidos de texto e código, mais uma fonte de 33 kB. As maquetes em 3D somam cerca de 140 kB, baixados depois que o teste já funciona. A carta para baixar só é carregada quando alguém pede.
+- **Celular.** Em pé, a página empilha. Deitada, pergunta e relevo ficam lado a lado. Os testes de tela percorrem dez tamanhos, com toque e rotação, nos motores do Chrome, do Safari e do Firefox. São motores em navegador automático, não aparelhos reais.
 - **Nenhum pedido a terceiros.** Um teste de tela falha se a página falar com outro endereço.
 - **Caminhos relativos.** O mesmo build funciona na raiz ou dentro de outro site. `VITE_SITE_URL` troca o endereço usado por buscadores e pela imagem de compartilhamento, e `VITE_CODE_PUBLIC=false` esconde os links do código enquanto o repositório estiver fechado.
 

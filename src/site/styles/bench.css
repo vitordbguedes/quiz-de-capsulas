@@ -446,30 +446,25 @@
   color: var(--ink);
 }
 
-@media (max-width: 60rem) {
+@media (max-width: 60rem) and (orientation: portrait), (max-width: 35rem) {
   .bench {
     grid-template: "intro" auto "map" auto "work" auto / minmax(0, 1fr);
   }
 
-  .bench-intro {
-    padding-top: 1.25rem;
-  }
-
-  .bench-intro h1 {
-    font-size: clamp(1.75rem, 1rem + 3.6vw, 2.75rem);
+  /* O calor fica preso ao mapa, para não passar por trás de nenhum texto. */
+  .bench-heat {
+    position: relative;
+    grid-area: map;
+    inset: auto;
+    margin: 0 calc(-1 * var(--edge));
   }
 
   .bench-heat > div {
-    position: static;
-    height: 40rem;
-    mask-image: linear-gradient(to bottom, transparent 13rem, black 18rem, black 25rem, transparent 32rem);
-  }
-
-  /* Depois da primeira resposta o título sai, e o mapa sobe. */
-  .bench[data-started="true"] .bench-heat > div {
-    height: 26rem;
+    position: absolute;
+    inset: 0;
+    height: auto;
     min-height: 0;
-    mask-image: linear-gradient(to bottom, transparent 3rem, black 7rem, black 13rem, transparent 20rem);
+    mask-image: linear-gradient(to bottom, transparent 2rem, black 35%, black 60%, transparent calc(100% - 3rem));
   }
 
   .bench-heat canvas {
@@ -486,8 +481,18 @@
     padding: 0.75rem 0 0.5rem;
   }
 
-  .bench[data-finished="true"] .bench-work {
-    padding-top: 1rem;
+  .bench-work {
+    padding-top: 0.75rem;
+  }
+}
+
+@media (max-width: 60rem) {
+  .bench-intro {
+    padding-top: 1.25rem;
+  }
+
+  .bench-intro h1 {
+    font-size: clamp(1.75rem, 1rem + 3.6vw, 2.75rem);
   }
 
   .question h2 {

@@ -3,6 +3,8 @@
   min-width: 0;
   min-height: 0;
   touch-action: pan-y;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
   user-select: none;
 }
 
@@ -163,13 +165,14 @@
     font-size: 0.875rem;
   }
 
-  .map-status div {
-    display: flex;
-    gap: 0.35rem;
+  .map-status dt,
+  .map-status dd {
+    display: inline;
+    font-size: inherit;
   }
 
-  .map-status dt {
-    font-size: inherit;
+  .map-status dt::after {
+    content: " ";
   }
 
   .switch {

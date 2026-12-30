@@ -1,0 +1,249 @@
+/* Celular e tablet: o que muda pelo toque e pela posição do aparelho. Entra depois das outras folhas. */
+
+/* Na barra que corre de lado, a pílula é baixa e a área de toque é alta. A borda some para mostrar que há mais. */
+@media (max-width: 68rem) {
+  .top-sections {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    mask-image: linear-gradient(to right, transparent, black 0.75rem, black calc(100% - 1.75rem), transparent);
+  }
+
+  .top-sections::before,
+  .top-sections::after {
+    flex: 0 0 0.75rem;
+    content: "";
+  }
+
+  .top-sections::after {
+    flex-basis: 1.75rem;
+  }
+
+  .top-sections button {
+    position: relative;
+    z-index: 0;
+    min-height: 2.75rem;
+    padding: 0 0.85rem;
+    border-radius: 0;
+  }
+
+  .top-sections button[aria-current] {
+    background: none;
+  }
+
+  .top-sections button[aria-current]::before {
+    position: absolute;
+    z-index: -1;
+    inset: calc(50% - 1rem) 0;
+    border-radius: 1rem;
+    background: var(--ink);
+    content: "";
+  }
+}
+
+/* Em pé, a barra ganha uma segunda linha só para os trechos da página. */
+@media (max-width: 48rem) and (orientation: portrait), (max-width: 35rem) {
+  :root {
+    --top: 6.25rem;
+  }
+
+  .top {
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 0 0.5rem;
+  }
+
+  .top-tools {
+    margin-left: auto;
+  }
+
+  .top-sections {
+    flex: 1 0 100%;
+    order: 1;
+    margin: 0;
+  }
+
+  .shelf-map {
+    padding-top: 2.75rem;
+  }
+}
+
+/* Em pé e estreito não cabe tudo na primeira linha: o código continua na ficha do projeto. */
+@media (max-width: 27rem) {
+  .top-tools > a {
+    display: none;
+  }
+}
+
+@media (max-width: 23rem) {
+  .log td[data-label] {
+    flex-wrap: wrap;
+  }
+
+  .log td[data-label]::before {
+    width: 7.5rem;
+  }
+
+  .own-code {
+    align-items: flex-start;
+    gap: 1rem;
+  }
+}
+
+/* Deitado, a tela é baixa: pergunta de um lado, mapa do outro, os dois inteiros à vista. */
+@media (max-height: 32rem) and (orientation: landscape) and (min-width: 35.01rem) {
+  :root {
+    --top: 3.25rem;
+  }
+
+  .bench {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 1.5rem;
+  }
+
+  .bench-intro {
+    padding-top: 0.9rem;
+  }
+
+  .bench-intro h1 {
+    font-size: 1.625rem;
+  }
+
+  .bench-work {
+    padding-top: 0.5rem;
+  }
+
+  .bench-map {
+    min-height: 14rem;
+    padding: 0.6rem 0 0.4rem;
+  }
+
+  .bench-map .switch {
+    top: 0.5rem;
+  }
+
+  .bench-heat > div {
+    min-height: 14rem;
+    mask-image:
+      linear-gradient(to right, transparent 46%, black 68%),
+      linear-gradient(to bottom, transparent 1.5rem, black 6rem, black calc(100% - 7rem), transparent calc(100% - 2rem));
+  }
+
+  .bench-heat canvas {
+    width: 52%;
+    margin-left: 48%;
+  }
+
+  .map-status {
+    flex-direction: column;
+    gap: 0;
+    padding-right: 8.25rem;
+    font-size: 0.8125rem;
+  }
+
+  .section {
+    padding-top: 3.5rem;
+  }
+
+  .own-list {
+    columns: 2;
+    column-gap: 2rem;
+  }
+
+  .own-list fieldset:nth-child(2) {
+    break-before: column;
+  }
+
+  .engine-stage {
+    height: 30rem;
+  }
+
+  .shelf-map {
+    height: calc(100svh - var(--top) - 1rem);
+    min-height: 16rem;
+  }
+}
+
+/* Com o dedo, tudo o que se toca tem pelo menos 44 pixels, e o Safari não amplia a página ao digitar. */
+@media (pointer: coarse) {
+  .link,
+  .switch button,
+  .bench-map .switch button,
+  .tasting li button,
+  .top-sections button,
+  .top-tools > a,
+  .leave-out label,
+  .authorship a,
+  .sheet dd a {
+    min-height: 2.75rem;
+  }
+
+  .map-status {
+    min-height: 3rem;
+  }
+
+  .link {
+    padding-block: 0.6rem;
+  }
+
+  .top-language a {
+    min-width: 2rem;
+    min-height: 2.75rem;
+  }
+
+  .top-tools > a,
+  .authorship a,
+  .sheet dd a {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .leave-out input {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+
+  .log td button {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .log tr {
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+  }
+
+  .own input[type="text"],
+  .own input[type="number"],
+  .own textarea {
+    min-height: 2.75rem;
+    font-size: 1rem;
+  }
+
+  .own-row[data-marked="true"] {
+    padding-block: 0.35rem;
+  }
+
+  .slots input {
+    touch-action: pan-y;
+  }
+}
+
+@media (pointer: coarse) and (max-width: 23rem) {
+  .top {
+    gap: 0 0.25rem;
+  }
+
+  .top .top-language a {
+    min-width: 1.65rem;
+  }
+}
+
+@media (pointer: coarse) and (max-width: 27rem) {
+  .top-tools > a {
+    display: none;
+  }
+}
+
+.bottom {
+  padding-bottom: calc(2.5rem + env(safe-area-inset-bottom, 0px));
+}
