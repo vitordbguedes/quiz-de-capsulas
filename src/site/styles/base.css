@@ -17,7 +17,8 @@
   --tag-ink: #1d120c;
   --stem: #1d120c;
 
-  --edge: clamp(1rem, 3.2vw, 3rem);
+  /* Num aparelho deitado, o recorte da câmera e a barra do sistema ficam fora do texto. */
+  --edge: max(clamp(1rem, 3.2vw, 3rem), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
   --top: 3.75rem;
   --page: 80rem;
 }
@@ -99,6 +100,7 @@ input {
 
 button {
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
 a {
@@ -317,9 +319,31 @@ main {
   top: 0.35rem;
 }
 
+/* Sem largura para o centro, os trechos correm de lado entre o nome e os idiomas. */
 @media (max-width: 68rem) {
   .top-sections {
+    position: relative;
+    left: 0;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow-x: auto;
+    margin: 0 0.5rem;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    transform: none;
+  }
+
+  .top-sections::-webkit-scrollbar {
     display: none;
+  }
+
+  .top-sections button {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  .top-tools {
+    margin-left: 0;
   }
 }
 
@@ -336,24 +360,5 @@ main {
 
   .top {
     font-size: 0.875rem;
-  }
-
-  .top-name {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0;
-    line-height: 1.15;
-  }
-
-  .top-name > span {
-    max-width: 100%;
-  }
-
-  .top-tools {
-    gap: 0.6rem;
-  }
-
-  .top-language a {
-    min-width: 1.6rem;
   }
 }

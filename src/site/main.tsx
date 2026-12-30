@@ -4,6 +4,7 @@ import "./styles/bench.css";
 import "./styles/map.css";
 import "./styles/reading.css";
 import "./styles/authorship.css";
+import "./styles/phone.css";
 import { StrictMode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { App } from "./App.tsx";

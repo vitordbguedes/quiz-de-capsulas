@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { capsuleIndex, capsules, type Group } from "../../engine/catalog.ts";
 import { type Copy, formatNumber, formatPercent, joinNames, nameOf, useCopy } from "../copy.ts";
+import { deliverCanvas } from "../deliver.ts";
 import {
   changeOwnList,
   FEWEST,
@@ -203,10 +204,7 @@ function downloadCode({ size, path }: { size: number; path: string }, name: stri
   context.scale(16, 16);
   context.fillStyle = "#1d120c";
   context.fill(new Path2D(path));
-  const anchor = document.createElement("a");
-  anchor.href = canvas.toDataURL("image/png");
-  anchor.download = `${name}.png`;
-  anchor.click();
+  void deliverCanvas(canvas, name);
 }
 
 function Collect({ list, onShelf }: { readonly list: OwnList; readonly onShelf: () => void }) {

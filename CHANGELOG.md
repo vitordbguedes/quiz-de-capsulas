@@ -1,5 +1,13 @@
 # Mudanças
 
+## 2.3.0, 30 de dezembro de 2026
+
+- O quiz inteiro foi refeito para o celular, em pé e deitado: pergunta e relevo lado a lado quando o aparelho gira, sem perder as respostas.
+- A barra com os trechos da página, antes só no computador, corre de lado no celular e acompanha a leitura.
+- Botões e links com área de toque maior, campos que não disparam o zoom do iPhone e margens que respeitam o recorte da tela.
+- No celular, a carta e o QR code abrem o menu de compartilhar do aparelho. Onde ele não existe, baixam como antes.
+- Os testes de tela passam a rodar também nos motores do Safari e do Firefox.
+
 ## 2.2.1, 29 de dezembro de 2026
 
 - Símbolo de autoria final no topo, no rodapé, no ícone da guia e na imagem de compartilhamento.

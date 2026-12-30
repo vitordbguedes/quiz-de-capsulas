@@ -626,6 +626,11 @@
 }
 
 .curve text {
+  /* Um contorno da cor do fundo mantém o texto legível onde uma linha passa por trás. */
+  paint-order: stroke;
+  stroke: var(--curve-ground, var(--paper));
+  stroke-linejoin: round;
+  stroke-width: 5px;
   fill: var(--ink-soft);
   font-size: 0.8125rem;
 }
@@ -794,6 +799,7 @@
 
 /* Prateleira: uma faixa em tom de folha, para o mapa trocar de dono. */
 .shelf {
+  --curve-ground: #cdd4c0;
   --sheet: #e4e8dc;
   --sheet-side: #b4bda3;
   --line: rgb(29 18 12 / 0.24);
@@ -1156,7 +1162,8 @@
 
   .log td,
   .log td:first-child,
-  .log tfoot td {
+  .log tfoot td,
+  .log tfoot td:first-child {
     padding: 0;
     border: 0;
   }
