@@ -36,7 +36,16 @@ test("cabe em pé e deitado, e girar o aparelho não perde nada", async ({ page 
   for (const [width, height] of screens) {
     await page.setViewportSize({ width, height });
     await expect(page.locator(".result h2")).toHaveText("Flat White");
-    await expect(page.locator('.bench-map .tag[data-decided="true"]')).toHaveAttribute("data-visible", "true");
+    // A maquete se monta em 2,6 s. Sem placa de vídeo, o motor do Safari leva mais que isso.
+    const start = Date.now();
+    await expect(page.locator('.bench-map .tag[data-decided="true"]')).toHaveAttribute("data-visible", "true", {
+      timeout: 25_000,
+    });
+    console.log("DIAG", test.info().project.name, width, height, Date.now() - start, await page.evaluate(() => {
+      const map = document.querySelector<HTMLElement>(".bench-map .map");
+      const tag = map?.querySelector<HTMLElement>('.tag[data-decided="true"]');
+      return `${map?.dataset.scene} ${map?.clientWidth}x${map?.clientHeight} ${tag?.style.transform} ${tag?.offsetHeight}`;
+    }));
     expect(await outside(page), `${width} x ${height}`).toEqual([]);
     const boxes = await page.evaluate(() => {
       const box = (selector: string) => document.querySelector(selector)?.getBoundingClientRect() ?? new DOMRect();

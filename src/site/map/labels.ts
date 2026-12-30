@@ -55,10 +55,13 @@ export function placeLabels({
     const h = tag.offsetHeight;
     const left = Math.min(width - w - 4, Math.max(4, x - w / 2));
     const stems = [gap, gap + h + 6, gap + 2 * h + 12, gap + 3 * h + 18];
+    // A primeira nunca some: num mapa baixo demais, ela encosta no topo e chega perto da cápsula.
+    const first = c === priority[0];
     for (const stem of stems) {
       const top = Math.max(2, y - stem - h);
       const box = { left, top, right: left + w, bottom: top + h };
-      if (box.bottom > height || taken.some((other) => overlaps(box, other))) continue;
+      const blocked = box.bottom > height || taken.some((other) => overlaps(box, other));
+      if (blocked && !(first && stem === stems[stems.length - 1])) continue;
       taken.push({ left: box.left - 3, top: box.top - 3, right: box.right + 3, bottom: box.bottom + 3 });
       placed.add(c);
       tag.style.transform = `translate(${left.toFixed(1)}px, ${top.toFixed(1)}px)`;
