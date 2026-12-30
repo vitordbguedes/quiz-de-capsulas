@@ -2,7 +2,7 @@
 
 A quiz that recommends the coffee capsule you are most likely to enjoy, in 3 to 8 questions, and shows the maths behind it.
 
-[Open the quiz](https://vitordbguedes.github.io/vitor-guedes-portfolio/p/quiz-de-capsulas/en/) | [README em português](README.md)
+[Open the quiz](https://vitordbguedes.github.io/quiz-de-capsulas/en/) | [README em português](README.md)
 
 ![Quiz result: Espresso, 90% likely to please, next to the taste relief](docs/imagens/resultado.webp)
 

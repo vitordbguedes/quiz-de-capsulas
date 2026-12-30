@@ -3,6 +3,7 @@
 ## 2.2.1, 29 de dezembro de 2026
 
 - Símbolo de autoria final no topo, no rodapé, no ícone da guia e na imagem de compartilhamento.
+- Com o repositório aberto, o quiz passa a ter endereço próprio e os links do código voltam à página.
 
 ## 2.2.0, 29 de dezembro de 2026
 

@@ -10,7 +10,7 @@
     "it": "Consiglia la capsula di caffè che ha più probabilità di piacerti in 3-8 domande, mostra il calcolo e compone lo scaffale del negozio con le stesse risposte.",
     "fr": "Recommande la capsule de café la plus susceptible de vous plaire en 3 à 8 questions, montre le calcul et compose le rayon du magasin avec les mêmes réponses."
   },
-  "site": "https://vitordbguedes.github.io/vitor-guedes-portfolio/p/quiz-de-capsulas/",
+  "site": "https://vitordbguedes.github.io/quiz-de-capsulas/",
   "repo": "https://github.com/vitordbguedes/quiz-de-capsulas",
   "repo_publico": true,
   "dados": "simulados",
